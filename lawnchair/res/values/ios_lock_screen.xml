@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Optional Orchard lock screen "cover" shown on top of Android's own lock screen
+     (app.lawnchair.ios.lockscreen) and its "Lock Screen" settings page. -->
+<resources>
+    <!-- Settings hub row and page title -->
+    <string name="ios_lock_settings_title">Lock Screen</string>
+    <string name="ios_lock_settings_switch">Orchard Lock Screen</string>
+    <string name="ios_lock_settings_footer">Shows Orchard\'s own lock screen on top of Android\'s own lock screen. Your PIN, pattern, password, fingerprint or face unlock still protect your phone: unlocking always goes through Android.\n\nNeeds Accessibility access, which Orchard uses only to show this lock screen and for edge gestures, never to read your screen.</string>
+
+    <string name="ios_lock_settings_access_header">Permissions</string>
+    <string name="ios_lock_settings_accessibility">Accessibility Access</string>
+    <string name="ios_lock_settings_notification_access">Notification Access</string>
+    <string name="ios_lock_settings_access_footer">Notification access lets the lock screen show your notifications and what\'s playing. Everything stays on your phone.</string>
+    <string name="ios_lock_settings_turn_on">Turn On Accessibility Access…</string>
+    <string name="ios_lock_settings_app_info">Open App Info</string>
+    <string name="ios_lock_settings_restricted_footer">If Android says the setting is restricted: open App Info, tap ⋮ in the top corner, choose \"Allow restricted settings\" and try again.</string>
+
+    <string name="ios_lock_settings_options_header">On the Lock Screen</string>
+    <string name="ios_lock_settings_notifications">Show Notifications</string>
+    <string name="ios_lock_settings_notifications_desc">Follows Android\'s lock screen settings. Content you chose to hide stays hidden while the phone is locked.</string>
+    <string name="ios_lock_settings_quick_actions">Flashlight &amp; Camera Buttons</string>
+    <string name="ios_lock_settings_quick_actions_desc">Touch and hold to turn on the flashlight or open the camera.</string>
+    <string name="ios_lock_settings_preview">Preview Lock Screen</string>
+    <string name="ios_lock_settings_preview_footer">Swipe up to close the preview.</string>
+
+    <!-- Explanation shown before sending the user to Android's Accessibility settings -->
+    <string name="ios_lock_access_dialog_title">Allow Accessibility Access</string>
+    <string name="ios_lock_access_dialog_text">Orchard uses Accessibility access for two things only:\n\n• to show Orchard\'s lock screen when your screen turns off\n• for swipe gestures from the screen edges\n\nOrchard can\'t read what\'s on your screen or what you type, and nothing leaves your phone. Android shows the same general warning for every app that asks for this access.\n\nOn the next screen, tap \"Orchard Lock Screen &amp; Gestures\" and turn it on.</string>
+    <string name="ios_lock_access_dialog_continue">Continue</string>
+    <string name="ios_lock_access_dialog_not_now">Not Now</string>
+
+    <!-- The lock screen itself -->
+    <string name="ios_lock_swipe_hint">Swipe up to unlock</string>
+    <string name="ios_lock_flashlight_hint">Touch and hold to use the flashlight</string>
+    <string name="ios_lock_camera_hint">Touch and hold to open the camera</string>
+    <string name="ios_lock_flashlight">Flashlight</string>
+    <string name="ios_lock_camera">Camera</string>
+    <string name="ios_lock_unlock">Unlock</string>
+    <string name="ios_lock_locked">Locked</string>
+    <string name="ios_lock_unlocked">Unlocked</string>
+    <string name="ios_lock_open_notification">Open</string>
+    <string name="ios_lock_show_less">Show less</string>
+    <!-- Body of a notification whose content is hidden on the lock screen (like the reference design "Notification") -->
+    <string name="ios_lock_notification_hidden">Notification</string>
+    <plurals name="ios_lock_notification_count">
+        <item quantity="one">%d Notification</item>
+        <item quantity="other">%d Notifications</item>
+    </plurals>
+    <plurals name="ios_lock_notification_more">
+        <item quantity="one">%d more notification</item>
+        <item quantity="other">%d more notifications</item>
+    </plurals>
+    <string name="ios_lock_time_now">now</string>
+    <string name="ios_lock_time_minutes">%dm ago</string>
+    <string name="ios_lock_time_hours">%dh ago</string>
+    <string name="ios_lock_media_play">Play</string>
+    <string name="ios_lock_media_pause">Pause</string>
+    <string name="ios_lock_media_next">Next track</string>
+    <string name="ios_lock_media_previous">Previous track</string>
+
+    <!-- Opaque (not translucent) on purpose: windowShowWallpaper alone puts the wallpaper, also a
+         live one, behind the transparent window, like the launcher's own theme. A translucent
+         window would let the app below show through as soon as the keyguard goes away. -->
+    <style name="ios_lock_theme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

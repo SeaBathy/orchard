@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small Weather widget (2x2): city (with a location arrow when it follows the
+     device), big temperature, condition icon and text, today's high / low.
+     IosWeatherWidgetViews sets every view on each update, including the card's sky gradient
+     (setBackgroundResource), so the defaults here are only seen before the first update.
+     The picker preview is ios_widget_weather_preview.xml.
+
+     The root is transparent with no padding; the only thing drawn is the square card
+     (@android:id/background), aligned to the invisible ios_widget_card_bounds view (largest
+     centred square that fits, see ios_widget_clock_analog.xml). The card keeps the
+     ios_widget_card style (corners, padding, API 31+ outline clipping) with a gradient
+     background instead of the plain one. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ios_widget_card_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_card_bounds_small"
+        android:visibility="invisible" />
+
+    <LinearLayout
+        android:id="@android:id/background"
+        style="@style/ios_widget_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@id/ios_widget_card_bounds"
+        android:layout_alignTop="@id/ios_widget_card_bounds"
+        android:layout_alignEnd="@id/ios_widget_card_bounds"
+        android:layout_alignBottom="@id/ios_widget_card_bounds"
+        android:background="@drawable/ios_widget_weather_bg_clear_day"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/ios_widget_weather_city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="3dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/ios_widget_weather_label"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/ios_widget_weather_city_text_size" />
+
+        <!-- Fills the space between the city and the details, as large as fits (max 44sp). -->
+        <TextView
+            android:id="@+id/ios_widget_weather_temperature"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="@dimen/ios_widget_weather_temperature_text_size"
+            android:autoSizeMinTextSize="@dimen/ios_widget_weather_temperature_min_text_size"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif-light"
+            android:gravity="start|top"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/ios_widget_weather_no_temperature"
+            android:textColor="@android:color/white" />
+
+        <ImageView
+            android:id="@+id/ios_widget_weather_icon"
+            android:layout_width="@dimen/ios_widget_weather_icon_size"
+            android:layout_height="@dimen/ios_widget_weather_icon_size"
+            android:layout_marginBottom="2dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ios_weather_ic_cloud_sun" />
+
+        <TextView
+            android:id="@+id/ios_widget_weather_condition"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:text="@string/ios_widget_weather_set_location"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/ios_widget_weather_detail_text_size" />
+
+        <TextView
+            android:id="@+id/ios_widget_weather_high_low"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/ios_widget_weather_detail_text_size"
+            android:visibility="gone" />
+    </LinearLayout>
+</RelativeLayout>

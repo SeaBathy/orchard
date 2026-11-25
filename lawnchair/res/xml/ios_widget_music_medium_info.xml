@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard medium Music widget (app.lawnchair.ios.widgets.IosMusicMediumWidgetProvider): larger
+     art and a previous button. Shares the session listener of the small one, see
+     ios_widget_music_info.xml. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ios_widget_music_medium_description"
+    android:initialLayout="@layout/ios_widget_music_medium"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_music_medium_preview"
+    android:previewLayout="@layout/ios_widget_music_medium_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

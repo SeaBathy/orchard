@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard home screen widgets: API 31+ card. Clipping the background to its outline
+     opts the widget out of the launcher's rounded-corner enforcement and keeps the 22dp the reference design
+     corners (also used by the system for the widget-to-app launch animation). -->
+<resources>
+    <style name="ios_widget_card">
+        <item name="android:background">@drawable/ios_widget_background</item>
+        <item name="android:padding">@dimen/ios_widget_padding</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+</resources>

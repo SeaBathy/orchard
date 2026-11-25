@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard's own Orchard Settings pages (Display & Brightness, Sounds & Haptics, Focus, Bluetooth,
+  Wi-Fi, Battery, Screen Time, General > About / Storage / Date & Time, Wallpaper). See
+  app.lawnchair.ui.preferences.destinations and app.lawnchair.ios.settings.
+-->
+<resources>
+    <!-- Shared -->
+    <string name="ios_set_loading">Loading…</string>
+    <!-- %1$d is a whole percentage, e.g. 87 -->
+    <string name="ios_set_percent">%1$d%%</string>
+    <string name="ios_set_value_default">Default</string>
+    <string name="ios_set_open_app_settings">Open App Settings…</string>
+    <!-- Durations like the reference Screen Time: "2h 15m", "2h", "45m" -->
+    <string name="ios_set_duration_hm">%1$dh %2$dm</string>
+    <string name="ios_set_duration_h">%1$dh</string>
+    <string name="ios_set_duration_m">%1$dm</string>
+    <string name="ios_set_toast_not_allowed">Android didn\'t allow this change</string>
+    <string name="ios_set_toast_allow_first">First allow Orchard to change settings (see the card at the top)</string>
+    <string name="ios_set_toast_dnd_needed">Allow Do Not Disturb access so Orchard can change this</string>
+    <string name="ios_set_toast_volume_blocked">Android blocked this volume change, for example because Do Not Disturb is on</string>
+    <string name="ios_set_toast_focus_system">This Do Not Disturb was turned on by Android. Turn it off there.</string>
+
+    <!-- One-time permission cards -->
+    <string name="ios_set_write_card_title">Allow Orchard to Change Settings</string>
+    <string name="ios_set_write_card_action">Allow…</string>
+    <string name="ios_set_write_card_display">To change brightness, Auto-Lock and Text Size here, turn on \"Modify system settings\" for Orchard. You only need to do this once.</string>
+    <string name="ios_set_write_card_sounds">To change ringtones, Vibrate on Ring and System Haptics here, turn on \"Modify system settings\" for Orchard. Volume and Silent Mode already work.</string>
+    <string name="ios_set_write_card_time">To switch 24-Hour Time here, turn on \"Modify system settings\" for Orchard. You only need to do this once.</string>
+    <string name="ios_set_usage_card_title">Allow Usage Access</string>
+    <string name="ios_set_usage_card_screen_time">Screen Time shows how long you use each app. Turn on \"Usage access\" for Orchard so it can read this. It stays on your phone.</string>
+    <string name="ios_set_usage_card_battery">To list the apps you used most today, turn on \"Usage access\" for Orchard. It stays on your phone.</string>
+    <string name="ios_set_usage_card_storage">To show what fills your storage (apps, photos, audio), turn on \"Usage access\" for Orchard.</string>
+    <string name="ios_set_usage_none">Nothing yet</string>
+
+    <!-- Display & Brightness -->
+    <string name="ios_set_appearance">Appearance</string>
+    <string name="ios_set_appearance_light">Light</string>
+    <string name="ios_set_appearance_dark">Dark</string>
+    <string name="ios_set_appearance_automatic">Automatic</string>
+    <string name="ios_set_appearance_footer">Android switches between Light and Dark itself, so tapping these opens its Dark theme setting.</string>
+    <string name="ios_set_brightness">Brightness</string>
+    <string name="ios_set_auto_brightness">Auto-Brightness</string>
+    <string name="ios_set_brightness_footer">Auto-Brightness adjusts the screen to the light around you. Moving the slider turns it off.</string>
+    <string name="ios_set_night_shift">Night Shift</string>
+    <string name="ios_set_auto_lock">Auto-Lock</string>
+    <string name="ios_set_text_size">Text Size</string>
+    <string name="ios_set_bold_text">Bold Text</string>
+    <string name="ios_set_display_heading">Display</string>
+    <string name="ios_set_display_zoom">Display Zoom</string>
+    <string name="ios_set_display_zoom_footer">Display Zoom (bigger buttons and text everywhere) and Bold Text are set in Android\'s \"Display size and text\".</string>
+    <string name="ios_set_display_size_text">Display Size &amp; Text</string>
+    <!-- Auto-Lock choices -->
+    <string name="ios_set_autolock_seconds">%1$d seconds</string>
+    <string name="ios_set_autolock_minute">1 minute</string>
+    <string name="ios_set_autolock_minutes">%1$d minutes</string>
+    <string name="ios_set_autolock_never">Never</string>
+    <string name="ios_set_autolock_footer">The screen turns off and locks after this long without a touch. With Never it stays on until you press the side button, which uses more battery.</string>
+    <!-- Text Size -->
+    <string name="ios_set_text_size_preview">Apps that follow your text size will adjust to the reading size you choose below.</string>
+    <string name="ios_set_text_size_footer">Drag the slider and let go to apply. The screen redraws briefly with the new size.</string>
+
+    <!-- Sounds & Haptics -->
+    <string name="ios_set_silent_mode">Silent Mode</string>
+    <string name="ios_set_haptics_in_silent">Play Haptics in Silent Mode</string>
+    <string name="ios_set_silent_footer">Silent Mode mutes calls and alerts. With haptics off the phone doesn\'t vibrate either, which needs Do Not Disturb access.</string>
+    <string name="ios_set_allow_dnd">Allow Do Not Disturb Access…</string>
+    <string name="ios_set_ring_volume">Ringtone and Alert Volume</string>
+    <string name="ios_set_ring_volume_footer">The volume buttons change the volume of what\'s playing.</string>
+    <string name="ios_set_media_volume">Media Volume</string>
+    <string name="ios_set_alarm_volume">Alarm Volume</string>
+    <string name="ios_set_patterns_heading">Sounds and Haptic Patterns</string>
+    <string name="ios_set_ringtone">Ringtone</string>
+    <string name="ios_set_text_tone">Text Tone</string>
+    <string name="ios_set_alarm_sound">Alarm Sound</string>
+    <string name="ios_set_tone_none">None</string>
+    <string name="ios_set_tone_unknown">Custom</string>
+    <string name="ios_set_vibrate_on_ring">Vibrate on Ring</string>
+    <string name="ios_set_system_heading">System</string>
+    <string name="ios_set_system_haptics">System Haptics</string>
+    <string name="ios_set_touch_sounds">Touch Sounds</string>
+    <string name="ios_set_dial_pad_tones">Dial Pad Tones</string>
+    <string name="ios_set_system_haptics_footer">Play haptics and sounds when you tap buttons and controls.</string>
+    <string name="ios_set_more_sounds">More Sound Settings</string>
+    <string name="ios_set_more_sounds_footer">Opens Android\'s sound settings for everything else, like call volume and sound modes.</string>
+
+    <!-- Focus -->
+    <string name="ios_set_focus_card_title">Allow Orchard to Turn On Focus</string>
+    <string name="ios_set_focus_card_message">Turn on \"Do Not Disturb access\" for Orchard once. Then Focus turns on and off right here.</string>
+    <string name="ios_set_dnd">Do Not Disturb</string>
+    <!-- %1$s is a time, e.g. 3:45 PM -->
+    <string name="ios_set_focus_on_until">On until %1$s</string>
+    <string name="ios_set_focus_footer">Do Not Disturb silences calls, alerts and notifications. People and apps you allow in Android\'s Do Not Disturb settings can still reach you.</string>
+    <string name="ios_set_focus_turn_on">Turn On</string>
+    <string name="ios_set_focus_until_off">Until I Turn It Off</string>
+    <string name="ios_set_focus_one_hour">For 1 Hour</string>
+    <string name="ios_set_focus_evening">Until This Evening</string>
+    <string name="ios_set_focus_morning">Until Tomorrow Morning</string>
+    <string name="ios_set_focus_turn_on_footer">Orchard turns Do Not Disturb off at the chosen time. While the phone is asleep this can be a few minutes late.</string>
+    <string name="ios_set_focus_people">People, Apps &amp; Schedules</string>
+    <string name="ios_set_focus_people_footer">Choose who can still reach you and set schedules in Android\'s Do Not Disturb settings.</string>
+
+    <!-- Bluetooth -->
+    <string name="ios_set_bt_unsupported">This device has no Bluetooth</string>
+    <!-- %1$s is the phone's Bluetooth name -->
+    <string name="ios_set_bt_name_footer">Other devices see this phone as “%1$s”.</string>
+    <string name="ios_set_bt_footer">Turn Bluetooth on to use headphones, speakers, watches and cars.</string>
+    <string name="ios_set_bt_footer_dialog">Android asks you to confirm in a small window when Bluetooth is turned on or off.</string>
+    <string name="ios_set_bt_card_title">Show Your Devices</string>
+    <string name="ios_set_bt_card_message">Allow Orchard to see your paired Bluetooth devices and whether they\'re connected. Orchard never connects to or searches for devices.</string>
+    <string name="ios_set_bt_my_devices">My Devices</string>
+    <string name="ios_set_bt_devices_footer">Tap a device to connect, disconnect or forget it in Android\'s Bluetooth settings.</string>
+    <string name="ios_set_bt_no_devices">No Paired Devices</string>
+    <string name="ios_set_bt_connected">Connected</string>
+    <string name="ios_set_bt_not_connected">Not Connected</string>
+    <string name="ios_set_bt_other_devices">Other Devices</string>
+    <string name="ios_set_bt_pair">Pair New Device…</string>
+    <string name="ios_set_bt_pair_footer">Pairing a new device happens in Android\'s Bluetooth settings.</string>
+
+    <!-- Wi-Fi -->
+    <string name="ios_set_wifi_unsupported">This device has no Wi-Fi</string>
+    <string name="ios_set_wifi_footer">Android only lets its own Wi-Fi panel turn Wi-Fi on or off and join networks, so those open it at the bottom of the screen. Network names stay hidden because Orchard never asks for your precise location.</string>
+    <string name="ios_set_wifi_connected">Connected</string>
+    <string name="ios_set_wifi_not_connected">Not Connected</string>
+    <string name="ios_set_wifi_connected_network">Connected Network</string>
+    <string name="ios_set_wifi_details">Network Details</string>
+    <string name="ios_set_wifi_signal">Signal</string>
+    <string name="ios_set_wifi_signal_excellent">Excellent</string>
+    <string name="ios_set_wifi_signal_good">Good</string>
+    <string name="ios_set_wifi_signal_fair">Fair</string>
+    <string name="ios_set_wifi_signal_weak">Weak</string>
+    <string name="ios_set_wifi_band">Band</string>
+    <string name="ios_set_wifi_band_24">2.4 GHz</string>
+    <string name="ios_set_wifi_band_5">5 GHz</string>
+    <string name="ios_set_wifi_band_6">6 GHz</string>
+    <string name="ios_set_wifi_speed">Speed</string>
+    <!-- %1$d is a link speed in megabits per second -->
+    <string name="ios_set_wifi_mbps">%1$d Mbps</string>
+    <string name="ios_set_wifi_ip">IP Address</string>
+    <string name="ios_set_wifi_router">Router</string>
+    <string name="ios_set_wifi_dns">DNS</string>
+    <string name="ios_set_wifi_networks">Networks</string>
+    <string name="ios_set_wifi_other_networks">Other Networks</string>
+    <string name="ios_set_wifi_choose">Choose a Network…</string>
+    <string name="ios_set_wifi_more">More Wi-Fi Settings</string>
+
+    <!-- Battery -->
+    <string name="ios_set_battery_full">Fully Charged</string>
+    <string name="ios_set_battery_charging">Charging</string>
+    <!-- %1$s is a duration, e.g. 1h 20m -->
+    <string name="ios_set_battery_charging_time">Charging, full in %1$s</string>
+    <string name="ios_set_battery_not_charging">Plugged In, Not Charging</string>
+    <string name="ios_set_battery_on_battery">On Battery</string>
+    <string name="ios_set_battery_percentage">Battery Percentage</string>
+    <string name="ios_set_battery_percentage_footer">Show the battery level inside the battery icon in the status bar.</string>
+    <string name="ios_set_low_power">Low Power Mode</string>
+    <string name="ios_set_low_power_footer">Low Power Mode (Android\'s Battery Saver) reduces background activity until you can charge. Android turns it on and off in its own settings, so tapping opens them.</string>
+    <string name="ios_set_battery_health">Battery Health</string>
+    <string name="ios_set_battery_condition">Condition</string>
+    <string name="ios_set_battery_health_good">Normal</string>
+    <string name="ios_set_battery_health_hot">Too Hot</string>
+    <string name="ios_set_battery_health_cold">Too Cold</string>
+    <string name="ios_set_battery_health_service">Service Recommended</string>
+    <string name="ios_set_battery_health_unknown">Unknown</string>
+    <string name="ios_set_battery_temperature">Temperature</string>
+    <!-- %1$s is a number like 31.5 -->
+    <string name="ios_set_temperature_c">%1$s °C</string>
+    <string name="ios_set_temperature_f">%1$d °F</string>
+    <string name="ios_set_battery_cycles">Cycle Count</string>
+    <string name="ios_set_battery_voltage">Voltage</string>
+    <string name="ios_set_battery_technology">Technology</string>
+    <string name="ios_set_battery_source">Power Source</string>
+    <string name="ios_set_battery_source_ac">Charger</string>
+    <string name="ios_set_battery_source_usb">USB</string>
+    <string name="ios_set_battery_source_wireless">Wireless</string>
+    <string name="ios_set_battery_source_other">Dock</string>
+    <string name="ios_set_battery_usage_heading">Most Used Today</string>
+    <string name="ios_set_battery_usage_footer">How long each app was on screen today. Android doesn\'t share each app\'s battery use with other apps; you can see it in Android\'s battery usage.</string>
+    <string name="ios_set_battery_usage_android">Battery Usage by App</string>
+
+    <!-- Screen Time -->
+    <string name="ios_set_screen_time_week">Week</string>
+    <string name="ios_set_screen_time_day">Day</string>
+    <string name="ios_set_screen_time_heading">Screen Time</string>
+    <string name="ios_set_screen_time_daily_average">Daily Average</string>
+    <string name="ios_set_screen_time_today">Today</string>
+    <!-- %1$s is a duration, e.g. 2h 5m -->
+    <string name="ios_set_screen_time_today_value">Today, %1$s</string>
+    <string name="ios_set_screen_time_footer">Time apps were on screen. The Home Screen isn\'t counted.</string>
+    <string name="ios_set_screen_time_most_used">Most Used</string>
+    <string name="ios_set_screen_time_limits">Limits</string>
+    <string name="ios_set_screen_time_wellbeing">App Limits &amp; Downtime</string>
+    <string name="ios_set_screen_time_limits_footer">App limits, downtime and bedtime are set in Digital Wellbeing.</string>
+
+    <!-- General > About -->
+    <string name="ios_set_about_name">Name</string>
+    <string name="ios_set_about_android_version">Android Version</string>
+    <string name="ios_set_about_model_name">Model Name</string>
+    <string name="ios_set_about_model_number">Model Number</string>
+    <string name="ios_set_about_security_update">Security Update</string>
+    <string name="ios_set_about_build">Build Number</string>
+    <string name="ios_set_about_apps">Apps</string>
+    <string name="ios_set_about_capacity">Capacity</string>
+    <string name="ios_set_about_available">Available</string>
+    <string name="ios_set_about_orchard_version">Orchard Version</string>
+    <string name="ios_set_about_more">More Device Info</string>
+    <string name="ios_set_about_more_footer">Phone number, IMEI, serial number and legal information are in Android\'s About phone screen.</string>
+
+    <!-- General > Storage -->
+    <string name="ios_set_storage_phone">Phone</string>
+    <string name="ios_set_storage_tablet">Tablet</string>
+    <!-- %1$s used of %2$s total, e.g. 64 GB of 128 GB Used -->
+    <string name="ios_set_storage_used_of">%1$s of %2$s Used</string>
+    <string name="ios_set_storage_cat_apps">Apps</string>
+    <string name="ios_set_storage_cat_photos">Photos &amp; Videos</string>
+    <string name="ios_set_storage_cat_audio">Audio</string>
+    <string name="ios_set_storage_cat_system">System &amp; Other</string>
+    <string name="ios_set_storage_cat_used">Used</string>
+    <string name="ios_set_storage_footer">System &amp; Other includes Android itself, caches and files that aren\'t photos, videos or audio.</string>
+    <string name="ios_set_storage_apps">Apps</string>
+    <string name="ios_set_storage_calculating">Calculating…</string>
+    <string name="ios_set_storage_free_up">Free Up Space…</string>
+
+    <!-- General > Date & Time -->
+    <string name="ios_set_24_hour">24-Hour Time</string>
+    <string name="ios_set_date_auto">Set Automatically</string>
+    <string name="ios_set_date_time_zone">Time Zone</string>
+    <string name="ios_set_date_footer">Android sets the date, time and time zone. Tap to change them there.</string>
+
+    <!-- Wallpaper -->
+    <string name="ios_set_wallpaper_lock">Lock Screen</string>
+    <string name="ios_set_wallpaper_home">Home Screen</string>
+    <string name="ios_set_wallpaper_choose_photo">Choose a Photo…</string>
+    <string name="ios_set_wallpaper_photo_footer">Pick any photo; Orchard only sees the one you choose.</string>
+    <string name="ios_set_wallpaper_set_lock">Set Lock Screen</string>
+    <string name="ios_set_wallpaper_set_home">Set Home Screen</string>
+    <string name="ios_set_wallpaper_set_both">Set Both</string>
+    <string name="ios_set_wallpaper_cancel">Cancel</string>
+    <string name="ios_set_wallpaper_set_footer">The photo fills the screen, centered.</string>
+    <string name="ios_set_wallpaper_done">Wallpaper set</string>
+    <string name="ios_set_wallpaper_cant_open">Couldn\'t open this photo</string>
+    <string name="ios_set_wallpaper_dynamic">Orchard Dynamic</string>
+    <string name="ios_set_wallpaper_dynamic_footer">A gently moving wallpaper that follows Light and Dark Mode and matches the frosted Dock. Pick a look, then tap \"Use Dynamic Wallpaper\".</string>
+    <string name="ios_set_wallpaper_dynamic_footer_on">Orchard Dynamic is your wallpaper. Tap a look to switch right away.</string>
+    <string name="ios_set_wallpaper_other">Other Wallpaper Apps</string>
+    <string name="ios_set_wallpaper_other_footer">Live wallpapers and wallpaper apps installed on this phone.</string>
+</resources>

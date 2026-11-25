@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard contact without a photo: grey gradient circle with a white person silhouette.
+     Shown by the Favorites widget before its first update, in its previews and while it asks
+     to choose people. Contacts with a name get a monogram drawn in code instead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:pathData="M32,0 A32,32 0 1 1 32,64 A32,32 0 1 1 32,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FF828691"
+                android:endX="0"
+                android:endY="64"
+                android:startColor="#FFA5ABB8"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#F2FFFFFF"
+        android:pathData="M32,14 A11,11 0 1 1 32,36 A11,11 0 1 1 32,14 Z" />
+    <path
+        android:fillColor="#F2FFFFFF"
+        android:pathData="M10.8,56 C13,45 21.5,40 32,40 C42.5,40 51,45 53.2,56 A32,32 0 0 1 10.8,56 Z" />
+</vector>

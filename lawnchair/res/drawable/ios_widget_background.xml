@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard widget card: white (light) / #1C1C1E (dark), 22dp corners. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/ios_widget_corner_radius" />
+    <solid android:color="@color/ios_widget_background" />
+</shape>

@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+/*
+**
+** Copyright (c) 2021, Lawnchair
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Control Center > Screen Recording (app.lawnchair.ios.controlcenter.OrchardScreenRecorder). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- One-tap Wi-Fi / Bluetooth through the "Orchard Switches" companion app
+         (app.lawnchair.ios.system.OrchardSwitchesHelper): talking to it, and installing it. -->
+    <uses-permission android:name="app.orchard.switches.permission.SWITCH" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="com.google.android.apps.nexuslauncher.permission.QSB" />
+    <uses-permission android:name="com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.MANAGE_USERS" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.STATUS_BAR_SERVICE" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.SUSPEND_APPS" tools:ignore="ProtectedPermissions" />
+    <!-- Optional: next event in the Orchard calendar widget. Only requested when the user taps
+         the widget (app.lawnchair.ios.widgets.IosCalendarPermissionActivity). -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Optional: "My Location" in the Orchard weather widget. Approximate location only (never
+         fine), only requested when the user taps "Use Current Location" in its location screen
+         (app.lawnchair.ios.widgets.IosWeatherConfigActivity). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Optional: Settings > Bluetooth lists paired devices with Connected / Not Connected and asks
+         Android's small "turn Bluetooth on/off" dialog. Runtime permission ("Nearby devices"), only
+         requested from that page's card. Never scans (no BLUETOOTH_SCAN). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Android 11 and lower / 9 and lower still let apps switch Bluetooth / Wi-Fi directly from
+         Orchard's Settings pages (normal permissions, ignored on newer versions). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" android:maxSdkVersion="28" />
+
+    <!--override minSdk declared in it-->
+    <uses-sdk tools:overrideLibrary="com.kieronquinn.app.smartspacer.sdk" />
+
+    <permission
+        android:name="${packageName}.permission.READ_SETTINGS"
+        tools:node="remove" />
+    <permission
+        android:name="${packageName}.permission.WRITE_SETTINGS"
+        tools:node="remove" />
+    <permission
+        android:name="${packageName}.permission.HOTSEAT_EDU"
+        tools:node="remove" />
+
+    <application>
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
+
+        <activity
+            android:name="app.lawnchair.ui.preferences.PreferenceActivity"
+            android:autoRemoveFromRecents="true"
+            android:exported="true"
+            android:label="@string/settings_button_text"
+            android:theme="@style/Theme.Lawnchair"
+            android:windowSoftInputMode="adjustResize"
+            android:enableOnBackInvokedCallback="true">
+            <intent-filter android:priority="1">
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Set Up Orchard": the checklist of things Android has to be asked for
+             (app.lawnchair.ios.setup.OrchardSetup). Opened by the launcher and from Settings. -->
+        <activity
+            android:name="app.lawnchair.ios.controlcenter.ScreenRecordPermissionActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver
+            android:name="app.lawnchair.ios.system.OrchardSwitchesHelper$InstallStatusReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="app.lawnchair.ios.SWITCHES_INSTALL_STATUS" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name="app.lawnchair.ios.system.BluetoothToggleActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name="app.lawnchair.ios.controlcenter.ScreenRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
+
+        <activity
+            android:name="app.lawnchair.ios.setup.OrchardSetupActivity"
+            android:exported="false"
+            android:label="@string/ios_setup_title"
+            android:theme="@style/Theme.Lawnchair" />
+
+        <!-- Settings > Focus: ends a timed Do Not Disturb ("For 1 Hour" / "Until This Evening", an
+             inexact alarm) and sets that alarm again after a reboot or an update
+             (app.lawnchair.ios.settings.IosFocus). Not exported: only the alarm and the system's
+             boot / package-replaced broadcasts reach it. -->
+        <receiver
+            android:name="app.lawnchair.ios.settings.IosFocusTimerReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name="com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher"
+            tools:node="remove" />
+
+        <activity
+            android:name="app.lawnchair.BlankActivity"
+            android:theme="@style/Theme.Transparent" />
+
+        <activity
+            android:name="app.lawnchair.smartspace.SmartspacePreferencesShortcut"
+            android:theme="@style/Theme.Transparent" />
+
+        <receiver
+            android:name="app.lawnchair.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin"
+            android:description="@string/dt2s_admin_hint"
+            android:exported="true"
+            android:label="@string/derived_app_name"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/sleep_policy" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="app.lawnchair.LawnchairAccessibilityService"
+            android:exported="false"
+            android:label="@string/derived_app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <provider
+            android:name="app.lawnchair.bugreport.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <provider
+            android:name="app.lawnchair.search.LawnchairRecentSuggestionProvider"
+            android:authorities="${applicationId}.search.LawnchairRecentSuggestionProvider"
+            android:syncable="true"
+            android:exported="false" />
+
+        <receiver
+            android:name="app.lawnchair.bugreport.BugReportReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="${applicationId}.bugreport.COPY" />
+                <action android:name="${applicationId}.bugreport.UPLOAD" />
+                <action android:name="${applicationId}.bugreport.UPLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="app.lawnchair.bugreport.UploaderService"
+            android:enabled="true"
+            android:exported="false"
+            android:process=":bugReport"
+            android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name="app.lawnchair.smartspace.SmartspaceAppWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smartspace_appwidget_info" />
+        </receiver>
+
+        <!-- Orchard home screen widgets (app.lawnchair.ios.widgets) -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosClockWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_clock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosDigitalClockWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_clock_digital_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_clock_digital_info" />
+        </receiver>
+
+        <!-- Exported so the calendar provider (its own uid) can deliver PROVIDER_CHANGED. -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosCalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/ios_widget_calendar_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PROVIDER_CHANGED" />
+                <data
+                    android:host="com.android.calendar"
+                    android:scheme="content" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_calendar_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosBatteryWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_battery_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+                <action android:name="android.intent.action.BATTERY_LOW" />
+                <action android:name="android.intent.action.BATTERY_OKAY" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_battery_info" />
+        </receiver>
+
+        <activity
+            android:name="app.lawnchair.ios.widgets.IosCalendarPermissionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Transparent" />
+
+        <!-- Weather widgets (small and medium). Forecasts from Open-Meteo, refreshed by an
+             inexact alarm while widgets exist; see IosWeatherWidgetProvider. -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosWeatherWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_weather_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_weather_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosWeatherMediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_weather_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_weather_medium_info" />
+        </receiver>
+
+        <!-- Smart Stack widgets (small and medium): Orchard's own widgets in one widget, drawn
+             (swipeable) by the launcher itself; see IosSmartStackWidgetProvider. -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosSmartStackWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_smart_stack_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_smart_stack_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosSmartStackMediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_smart_stack_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_smart_stack_medium_info" />
+        </receiver>
+
+        <!-- Configure activity of the weather widgets (started by the system for the widget
+             host, or by the widgets' own PendingIntents), hence not exported. -->
+        <activity
+            android:name="app.lawnchair.ios.widgets.IosWeatherConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Transparent"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Favorites (contacts) widgets, small and medium. READ_CONTACTS (declared above) is only
+             requested from their people picker; calls go through the dialer (ACTION_DIAL). -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosContactsWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_contacts_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_contacts_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosContactsMediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_contacts_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_contacts_medium_info" />
+        </receiver>
+
+        <!-- People picker (configure activity) of the Favorites widgets and the Call / Message /
+             Video Call sheet of a person; only started by the system for the widget host or by
+             the widgets' own PendingIntents, hence not exported. -->
+        <activity
+            android:name="app.lawnchair.ios.widgets.IosContactsConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Transparent"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="app.lawnchair.ios.widgets.IosContactsActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Transparent" />
+
+        <!-- Photos widgets (small and medium): a featured photo every 4 hours (inexact alarm while
+             widgets exist). Photo access (READ_MEDIA_IMAGES / READ_MEDIA_VISUAL_USER_SELECTED /
+             READ_EXTERNAL_STORAGE, all declared already) is only requested by
+             IosPhotosPermissionActivity, when the user taps the widget or edits it. -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosPhotosWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_photos_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_photos_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosPhotosMediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_photos_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_photos_medium_info" />
+        </receiver>
+
+        <activity
+            android:name="app.lawnchair.ios.widgets.IosPhotosPermissionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Transparent" />
+
+        <!-- Music / Now Playing widgets (small and medium): the active media session, seen through
+             the launcher's NotificationListener (notification access), followed only while such
+             widgets exist. Their buttons are explicit broadcasts to the provider. -->
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosMusicWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_music_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_music_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.ios.widgets.IosMusicMediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/ios_widget_music_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ios_widget_music_medium_info" />
+        </receiver>
+
+        <!-- "Orchard Dynamic" live wallpaper (app.lawnchair.ios.wallpaper). In the launcher's
+             process on purpose: the dock / Search pill render the same scene, blurred. -->
+        <service
+            android:name="app.lawnchair.ios.wallpaper.OrchardWallpaperService"
+            android:exported="true"
+            android:label="@string/ios_wallpaper_dynamic_label"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/ios_live_wallpaper" />
+        </service>
+
+        <!-- Opt-in Orchard lock screen (app.lawnchair.ios.lockscreen): a purely visual cover shown
+             ON TOP of Android's real keyguard; unlocking always goes through the system
+             (KeyguardManager.requestDismissKeyguard). Own task, never in Recents, no animations.
+             No turnScreenOn: it's started when the screen turns off and must not wake it again. -->
+        <activity
+            android:name="app.lawnchair.ios.lockscreen.LockCoverActivity"
+            android:autoRemoveFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="false"
+            android:resizeableActivity="false"
+            android:showWhenLocked="true"
+            android:taskAffinity="app.lawnchair.ios.lockscreen"
+            android:theme="@style/ios_lock_theme"
+            android:windowSoftInputMode="stateAlwaysHidden"
+            tools:targetApi="o_mr1" />
+
+        <!-- Orchard's accessibility service (app.lawnchair.ios.system): receives no accessibility
+             events and can't read window content (see @xml/ios_system_accessibility_service).
+             Being bound by the system lets the lock screen above start from the background at
+             screen-off, and lets edge-gesture overlays be added. -->
+        <service
+            android:name="app.lawnchair.ios.system.OrchardAccessibilityService"
+            android:exported="false"
+            android:label="@string/ios_system_accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/ios_system_accessibility_service" />
+        </service>
+
+        <meta-data
+            android:name="xyz.paphonb.quickstepswitcher.minSdk"
+            android:value="${quickstepMinSdk}" />
+
+        <meta-data
+            android:name="xyz.paphonb.quickstepswitcher.maxSdk"
+            android:value="${quickstepMaxSdk}" />
+
+        <provider
+            android:name="org.chickenhook.restrictionbypass.BypassProvider"
+            android:authorities="${applicationId}.restrictionbypass"
+            tools:node="remove"/>
+    </application>
+</manifest>

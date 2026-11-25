@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Never drawn. Like ios_widget_card_bounds_small, but with the 2.1:1 proportions of the reference design
+     medium widget. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="2100dp"
+        android:height="1000dp" />
+    <solid android:color="@android:color/transparent" />
+</shape>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small "Batteries" widget (app.lawnchair.ios.widgets.IosBatteryWidgetProvider).
+     Live updates come from a runtime ACTION_BATTERY_CHANGED receiver; the 30 minute update is
+     the fallback and re-arms that receiver after a process restart. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ios_widget_battery_description"
+    android:initialLayout="@layout/ios_widget_battery"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_battery_preview"
+    android:previewLayout="@layout/ios_widget_battery"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

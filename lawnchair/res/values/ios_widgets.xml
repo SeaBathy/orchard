@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard home screen widgets (app.lawnchair.ios.widgets). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Widget picker labels and descriptions -->
+    <string name="ios_widget_clock_label">Clock</string>
+    <string name="ios_widget_clock_description">See the time at a glance on an analog clock.</string>
+    <string name="ios_widget_clock_digital_label">Clock (Digital)</string>
+    <string name="ios_widget_clock_digital_description">The time in large digits, with today\'s date.</string>
+    <string name="ios_widget_calendar_label">Calendar</string>
+    <string name="ios_widget_calendar_description">Today\'s date and your next event.</string>
+    <string name="ios_widget_battery_label">Batteries</string>
+    <string name="ios_widget_battery_description">Keep an eye on your phone\'s battery level.</string>
+
+    <!-- Calendar widget -->
+    <string name="ios_widget_calendar_no_events">No more events today</string>
+    <string name="ios_widget_calendar_grant_access">Tap to show events</string>
+    <string name="ios_widget_calendar_all_day">All-day</string>
+    <string name="ios_widget_calendar_untitled">(No title)</string>
+
+    <!-- Battery widget -->
+    <string name="ios_widget_battery_sample_level" formatted="false" translatable="false">80%</string>
+    <!-- Content description, e.g. "Battery 80%" -->
+    <string name="ios_widget_battery_level">Battery <xliff:g id="level" example="80%">%1$s</xliff:g></string>
+    <!-- Content description, e.g. "Battery 80%, charging" -->
+    <string name="ios_widget_battery_level_charging">Battery <xliff:g id="level" example="80%">%1$s</xliff:g>, charging</string>
+
+    <!-- Colours (light mode; dark mode overrides live in values-night/ios_widgets.xml) -->
+    <color name="ios_widget_background">#FFFFFFFF</color>
+    <color name="ios_widget_label">#FF000000</color>
+    <color name="ios_widget_secondary_label">#993C3C43</color>
+    <color name="ios_widget_clock_face">#FFFFFFFF</color>
+    <color name="ios_widget_clock_ticks">#FFA1A1A6</color>
+    <color name="ios_widget_battery_track">#FFE5E5EA</color>
+    <color name="ios_widget_red">#FFFF3B30</color>
+    <color name="ios_widget_orange">#FFFF9500</color>
+    <color name="ios_widget_green">#FF34C759</color>
+
+    <!-- Dimensions -->
+    <dimen name="ios_widget_corner_radius">22dp</dimen>
+    <dimen name="ios_widget_padding">16dp</dimen>
+    <dimen name="ios_widget_clock_padding">10dp</dimen>
+    <!-- The time zone label sits centred, shifted up by half of this margin. -->
+    <dimen name="ios_widget_clock_zone_offset">52dp</dimen>
+    <dimen name="ios_widget_clock_zone_text_size">10sp</dimen>
+    <dimen name="ios_widget_clock_time_min_text_size">24sp</dimen>
+    <dimen name="ios_widget_clock_time_max_text_size">84sp</dimen>
+    <dimen name="ios_widget_clock_date_text_size">15sp</dimen>
+    <dimen name="ios_widget_calendar_weekday_text_size">12sp</dimen>
+    <dimen name="ios_widget_calendar_day_text_size">42sp</dimen>
+    <dimen name="ios_widget_calendar_event_text_size">13sp</dimen>
+    <dimen name="ios_widget_calendar_event_time_text_size">12sp</dimen>
+    <dimen name="ios_widget_battery_phone_size">32dp</dimen>
+    <dimen name="ios_widget_battery_level_text_size">26sp</dimen>
+
+    <!-- The rounded card (@android:id/background) inside every widget layout. The layout roots
+         are transparent with no padding, so this is the only thing drawn. -->
+    <style name="ios_widget_card">
+        <item name="android:background">@drawable/ios_widget_background</item>
+        <item name="android:padding">@dimen/ios_widget_padding</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+    </style>
+</resources>

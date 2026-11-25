@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard Control Center (Orchard): the optional round controls, the long-press cards and the
+  "Controls" section of its settings screen. See app.lawnchair.ios.ControlCenterView,
+  app.lawnchair.ios.controlcenter and
+  app.lawnchair.ui.preferences.destinations.ControlCenterPreferences.
+-->
+<resources>
+    <!-- Editing Control Center in place ("+" in its top-left corner). -->
+    <string name="ios_cc_add_control">Add a Control</string>
+    <string name="ios_cc_one_tap_heading">Wi‑Fi, Bluetooth and Mobile Data</string>
+    <string name="ios_cc_switches_install">Install Orchard Switches</string>
+    <string name="ios_cc_switches_installed">Orchard Switches Is Installed</string>
+    <string name="ios_cc_switches_footer">Orchard Switches is a tiny extra app that lets Wi‑Fi and Bluetooth in Control Center switch with one tap. Android only allows this for apps built the older way, so it has to be a separate app. It has no screen, no internet access, and only listens to Orchard. Without it, a tap opens Android\'s own sheet with the switch on it.</string>
+    <string name="ios_cc_one_tap">Press Android\'s Switches for Me</string>
+    <string name="ios_cc_one_tap_footer">Android doesn\'t let apps switch these directly. Normally a tap in Control Center opens Android\'s own small sheet with the switch on it. With this on, Orchard opens that sheet behind a short message and presses the switch for you. It needs Swipe Gestures and doesn\'t work on every phone: turn it off if it misbehaves.</string>
+    <string name="ios_cc_add_control_none">Every control is already in Control Center.</string>
+
+    <!-- Optional round controls (names as in Orchard Settings > Control Center). -->
+    <string name="ios_cc_control_flashlight">Flashlight</string>
+    <string name="ios_cc_control_timer">Timer</string>
+    <string name="ios_cc_control_calculator">Calculator</string>
+    <string name="ios_cc_control_camera">Camera</string>
+    <string name="ios_cc_control_dark_mode">Dark Mode</string>
+    <string name="ios_cc_control_low_power">Low Power Mode</string>
+    <string name="ios_cc_control_silent">Silent Mode</string>
+    <string name="ios_cc_control_code_scanner">Code Scanner</string>
+    <string name="ios_cc_control_alarm">Alarm</string>
+    <string name="ios_cc_control_stopwatch">Stopwatch</string>
+    <string name="ios_cc_control_hotspot">Personal Hotspot</string>
+    <string name="ios_cc_control_text_size">Text Size</string>
+    <string name="ios_cc_control_quick_note">Quick Note</string>
+    <!-- Need Orchard's Accessibility access (only offered while it is on). -->
+    <string name="ios_cc_control_screenshot">Screenshot</string>
+    <string name="ios_cc_control_lock_screen">Lock Screen</string>
+    <string name="ios_cc_control_quick_settings">All Android Controls</string>
+    <string name="ios_cc_control_switch_user">Switch User</string>
+    <string name="ios_cc_control_screen_recording">Screen Recording</string>
+    <string name="ios_cc_control_location">Location Services</string>
+    <string name="ios_cc_control_night_shift">Night Shift</string>
+    <string name="ios_cc_control_nfc">NFC</string>
+    <string name="ios_cc_control_voice_memos">Voice Memos</string>
+    <string name="ios_cc_control_wallet">Wallet</string>
+    <string name="ios_cc_control_data_saver">Low Data Mode</string>
+    <string name="ios_cc_control_mobile_data">Mobile Data</string>
+    <string name="ios_cc_control_wifi">Wi-Fi</string>
+    <string name="ios_cc_control_bluetooth">Bluetooth</string>
+    <string name="ios_cc_control_airplane">Airplane Mode</string>
+    <string name="ios_cc_screen_recording_title">Recording the screen</string>
+    <string name="ios_cc_screen_recording_text">Tap to stop.</string>
+    <string name="ios_cc_screen_recording_saved">Screen recording saved to Photos</string>
+    <string name="ios_cc_screen_recording_failed">Couldn\'t record the screen</string>
+
+    <!-- Settings > Control Center: "Swipe from Top Edge Everywhere" (app.lawnchair.ios.system.OrchardTopEdgePanels). -->
+    <string name="ios_cc_edge_header">Top Edge</string>
+    <string name="ios_cc_edge_switch">Swipe from Top Edge Everywhere</string>
+    <string name="ios_cc_edge_footer">Swipe down from the top-right corner for Control Center, or from anywhere else along the top edge for Notification Center, on the Home Screen and in apps. Taps on the thin strips at the very top of the screen are ignored. With \"Use Orchard Notification Center\" off, the top edge left of the corner opens Android\'s notification shade instead. Orchard doesn\'t read your apps or what you type.</string>
+    <string name="ios_cc_edge_footer_off">Needs Swipe Gestures (Orchard\'s Accessibility access, set up above), which also adds the Screenshot and Lock Screen controls. Orchard doesn\'t read your apps or what you type with it.</string>
+
+    <!-- Long-press cards: captions under the circles. -->
+    <string name="ios_cc_airplane_mode">Airplane Mode</string>
+    <string name="ios_cc_mobile_data">Mobile Data</string>
+    <string name="ios_cc_wifi">Wi-Fi</string>
+    <string name="ios_cc_bluetooth">Bluetooth</string>
+    <string name="ios_cc_vpn">VPN</string>
+    <string name="ios_cc_night_light">Night Light</string>
+    <string name="ios_cc_state_on">On</string>
+    <string name="ios_cc_state_off">Off</string>
+    <string name="ios_cc_state_connected">Connected</string>
+    <string name="ios_cc_state_not_connected">Not Connected</string>
+
+    <!-- Toasts. -->
+    <string name="ios_cc_toast_silent_access">Allow Do Not Disturb access so Control Center can change Silent Mode</string>
+    <string name="ios_cc_toast_unavailable">Not available on this device</string>
+
+    <!-- Settings > Control Center: customizing the controls. -->
+    <string name="ios_cc_controls_included">Included Controls</string>
+    <string name="ios_cc_controls_more">More Controls</string>
+    <string name="ios_cc_controls_none">No Controls</string>
+    <string name="ios_cc_controls_footer">These controls fill the rows of four under the sliders, in this order. Drag the handles to reorder them. Touch and hold the connectivity or brightness module in Control Center for more options.</string>
+    <string name="ios_cc_controls_reset">Reset Controls</string>
+    <string name="ios_cc_controls_add">Add %1$s</string>
+    <string name="ios_cc_controls_remove">Remove %1$s</string>
+    <string name="ios_cc_controls_reorder">Reorder %1$s</string>
+    <string name="ios_cc_silent_haptics">Haptics in Silent Mode</string>
+    <string name="ios_cc_silent_haptics_footer">When on, Silent Mode switches the phone to vibrate. When off, it fully silences the phone; Android needs Do Not Disturb access for that and may show Do Not Disturb as on.</string>
+</resources>

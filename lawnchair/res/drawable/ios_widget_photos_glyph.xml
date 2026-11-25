@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Photos "flower": eight translucent coloured petals around the centre. Shown by the Photos
+     widget while it has no photo to show ("Tap to choose photos", "No Photos"). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group android:pivotX="24" android:pivotY="24" android:rotation="0">
+        <path android:fillColor="#E0F5A623" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="45">
+        <path android:fillColor="#E0F8D94A" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="90">
+        <path android:fillColor="#E0A9D23A" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="135">
+        <path android:fillColor="#E058BF7C" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="180">
+        <path android:fillColor="#E046B3E6" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="225">
+        <path android:fillColor="#E05B7BE3" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="270">
+        <path android:fillColor="#E09D66D7" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+    <group android:pivotX="24" android:pivotY="24" android:rotation="315">
+        <path android:fillColor="#E0E8508B" android:pathData="M18,8 A6,6 0 0 1 30,8 L30,18 A6,6 0 0 1 18,18 Z" />
+    </group>
+</vector>

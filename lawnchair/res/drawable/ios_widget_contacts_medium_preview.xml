@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview (before API 31) of the medium Favorites widget: four large people in a row.
+     API 31+ pickers use layout/ios_widget_contacts_medium_preview.xml instead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="364dp"
+    android:height="170dp"
+    android:viewportWidth="364"
+    android:viewportHeight="170">
+    <path
+        android:fillColor="@color/ios_widget_background"
+        android:pathData="M22,0 H342 A22,22 0 0 1 364,22 V148 A22,22 0 0 1 342,170 H22 A22,22 0 0 1 0,148 V22 A22,22 0 0 1 22,0 Z" />
+    <group android:translateX="20.5" android:translateY="30" android:scaleX="1.0625" android:scaleY="1.0625">
+        <path android:pathData="M32,0 A32,32 0 1 1 32,64 A32,32 0 1 1 32,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startColor="#FFA5ABB8" android:endColor="#FF828691" android:startX="0" android:startY="0" android:endX="0" android:endY="64" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#F2FFFFFF" android:pathData="M32,14 A11,11 0 1 1 32,36 A11,11 0 1 1 32,14 Z" />
+        <path android:fillColor="#F2FFFFFF" android:pathData="M10.8,56 C13,45 21.5,40 32,40 C42.5,40 51,45 53.2,56 A32,32 0 0 1 10.8,56 Z" />
+    </group>
+    <group android:translateX="105.5" android:translateY="30" android:scaleX="1.0625" android:scaleY="1.0625">
+        <path android:pathData="M32,0 A32,32 0 1 1 32,64 A32,32 0 1 1 32,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startColor="#FFA5ABB8" android:endColor="#FF828691" android:startX="0" android:startY="0" android:endX="0" android:endY="64" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#F2FFFFFF" android:pathData="M32,14 A11,11 0 1 1 32,36 A11,11 0 1 1 32,14 Z" />
+        <path android:fillColor="#F2FFFFFF" android:pathData="M10.8,56 C13,45 21.5,40 32,40 C42.5,40 51,45 53.2,56 A32,32 0 0 1 10.8,56 Z" />
+    </group>
+    <group android:translateX="190.5" android:translateY="30" android:scaleX="1.0625" android:scaleY="1.0625">
+        <path android:pathData="M32,0 A32,32 0 1 1 32,64 A32,32 0 1 1 32,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startColor="#FFA5ABB8" android:endColor="#FF828691" android:startX="0" android:startY="0" android:endX="0" android:endY="64" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#F2FFFFFF" android:pathData="M32,14 A11,11 0 1 1 32,36 A11,11 0 1 1 32,14 Z" />
+        <path android:fillColor="#F2FFFFFF" android:pathData="M10.8,56 C13,45 21.5,40 32,40 C42.5,40 51,45 53.2,56 A32,32 0 0 1 10.8,56 Z" />
+    </group>
+    <group android:translateX="275.5" android:translateY="30" android:scaleX="1.0625" android:scaleY="1.0625">
+        <path android:pathData="M32,0 A32,32 0 1 1 32,64 A32,32 0 1 1 32,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startColor="#FFA5ABB8" android:endColor="#FF828691" android:startX="0" android:startY="0" android:endX="0" android:endY="64" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#F2FFFFFF" android:pathData="M32,14 A11,11 0 1 1 32,36 A11,11 0 1 1 32,14 Z" />
+        <path android:fillColor="#F2FFFFFF" android:pathData="M10.8,56 C13,45 21.5,40 32,40 C42.5,40 51,45 53.2,56 A32,32 0 0 1 10.8,56 Z" />
+    </group>
+    <path
+        android:fillColor="@color/ios_widget_secondary_label"
+        android:pathData="M38.5,120 H70.5 A4,4 0 0 1 70.5,128 H38.5 A4,4 0 0 1 38.5,120 Z M123.5,120 H155.5 A4,4 0 0 1 155.5,128 H123.5 A4,4 0 0 1 123.5,120 Z M208.5,120 H240.5 A4,4 0 0 1 240.5,128 H208.5 A4,4 0 0 1 208.5,120 Z M293.5,120 H325.5 A4,4 0 0 1 325.5,128 H293.5 A4,4 0 0 1 293.5,120 Z" />
+</vector>

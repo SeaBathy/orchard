@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generic names shown under the system apps that get one of Orchard's built-in Orchard icons
+     (app.lawnchair.ios.IosIconTheme), e.g. "Mail" under the mail app instead of its own name.
+     Used on the home screen, dock, folders, App Library and search. A name the user picked
+     (Customize > Label) always wins, and apps keep their own name when an icon pack or a custom
+     icon replaces the built-in one.
+     Translate them like the generic name of that kind of app in the target language.
+     The browser and the app store intentionally have no entry here: they keep their own names. -->
+<resources>
+    <string name="ios_label_phone">Phone</string>
+    <string name="ios_label_messages">Messages</string>
+    <string name="ios_label_mail">Mail</string>
+    <string name="ios_label_music">Music</string>
+    <string name="ios_label_maps">Maps</string>
+    <string name="ios_label_photos">Photos</string>
+    <string name="ios_label_camera">Camera</string>
+    <string name="ios_label_clock">Clock</string>
+    <string name="ios_label_calendar">Calendar</string>
+    <string name="ios_label_notes">Notes</string>
+    <string name="ios_label_reminders">Reminders</string>
+    <string name="ios_label_contacts">Contacts</string>
+    <string name="ios_label_calculator">Calculator</string>
+    <string name="ios_label_files">Files</string>
+    <string name="ios_label_weather">Weather</string>
+    <string name="ios_label_wallet">Wallet</string>
+    <string name="ios_label_health">Health</string>
+    <string name="ios_label_voice_memos">Voice Memos</string>
+    <string name="ios_label_settings">Settings</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard widget gallery: the launcher's widget picker (WidgetsFullSheet) restyled as the reference design's
+     "Add Widget" sheet (app.lawnchair.ios.IosWidgetGallery*). Colours are resolved in code from
+     the widget sheet's theme. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Hint of the search field at the top of the widget gallery -->
+    <string name="ios_widget_gallery_search_hint">Search Widgets</string>
+    <!-- Button at the bottom of a widget page that adds the shown widget to the home screen -->
+    <string name="ios_widget_gallery_add_widget">Add Widget</string>
+    <!-- Content description of the add button, e.g. "Add Calendar widget" -->
+    <string name="ios_widget_gallery_add_widget_description">Add <xliff:g id="widget" example="Calendar">%1$s</xliff:g> widget</string>
+    <!-- Content description of the chevron going back from a widget page to the list of apps -->
+    <string name="ios_widget_gallery_back">Back</string>
+    <!-- Accessibility: position in a widget page's carousel, e.g. "Widget 2 of 3" -->
+    <string name="ios_widget_gallery_page_position">Widget <xliff:g id="position" example="2">%1$d</xliff:g> of <xliff:g id="count" example="3">%2$d</xliff:g></string>
+    <!-- Shown under a widget that has no description of its own: its size class -->
+    <string name="ios_widget_gallery_size_small">Small</string>
+    <string name="ios_widget_gallery_size_medium">Medium</string>
+    <string name="ios_widget_gallery_size_large">Large</string>
+    <string name="ios_widget_gallery_size_extra_large">Extra Large</string>
+    <!-- Shown under a home screen shortcut offered by an app in the widget gallery -->
+    <string name="ios_widget_gallery_shortcut">Shortcut</string>
+
+    <dimen name="ios_widget_gallery_sheet_corner_radius">38dp</dimen>
+    <dimen name="ios_widget_gallery_horizontal_margin">16dp</dimen>
+    <dimen name="ios_widget_gallery_grabber_width">36dp</dimen>
+    <dimen name="ios_widget_gallery_grabber_height">5dp</dimen>
+    <dimen name="ios_widget_gallery_grabber_margin">6dp</dimen>
+    <dimen name="ios_widget_gallery_search_height">36dp</dimen>
+    <dimen name="ios_widget_gallery_search_corner_radius">10dp</dimen>
+    <dimen name="ios_widget_gallery_row_height">52dp</dimen>
+    <dimen name="ios_widget_gallery_row_icon_size">30dp</dimen>
+    <dimen name="ios_widget_gallery_row_icon_margin">14dp</dimen>
+    <dimen name="ios_widget_gallery_row_corner_radius">10dp</dimen>
+    <dimen name="ios_widget_gallery_add_button_height">50dp</dimen>
+</resources>

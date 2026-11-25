@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small analog clock widget (2x2). The API 31+ copy in layout-v31 adds the
+     orange second hand. Keep both files in sync.
+
+     The root is transparent with no padding; the only thing drawn is the square card
+     (@android:id/background), sized by the invisible ios_widget_card_bounds view: an
+     adjustViewBounds ImageView with a huge 1:1 drawable measures to the largest square that
+     fits and is centred, and the card is aligned to its edges.
+
+     AnalogClock draws its dial and hands centred at their intrinsic size, scaled down (never
+     up) to fit. The face ImageView uses centerInside with a drawable of the same intrinsic
+     size so it always lines up with the dial. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ios_widget_card_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_card_bounds_small"
+        android:visibility="invisible" />
+
+    <FrameLayout
+        android:id="@android:id/background"
+        style="@style/ios_widget_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@id/ios_widget_card_bounds"
+        android:layout_alignTop="@id/ios_widget_card_bounds"
+        android:layout_alignEnd="@id/ios_widget_card_bounds"
+        android:layout_alignBottom="@id/ios_widget_card_bounds"
+        android:contentDescription="@string/ios_widget_clock_label"
+        android:padding="@dimen/ios_widget_clock_padding">
+
+        <ImageView
+            android:id="@+id/ios_widget_clock_face"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerInside"
+            android:src="@drawable/ios_widget_clock_face" />
+
+        <TextClock
+            android:id="@+id/ios_widget_clock_zone"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="@dimen/ios_widget_clock_zone_offset"
+            android:fontFamily="sans-serif-medium"
+            android:format12Hour="z"
+            android:format24Hour="z"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textAllCaps="true"
+            android:textColor="@color/ios_widget_secondary_label"
+            android:textSize="@dimen/ios_widget_clock_zone_text_size" />
+
+        <AnalogClock
+            android:id="@+id/ios_widget_clock_analog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:dial="@drawable/ios_widget_clock_dial"
+            android:hand_hour="@drawable/ios_widget_clock_hand_hour"
+            android:hand_minute="@drawable/ios_widget_clock_hand_minute" />
+    </FrameLayout>
+</RelativeLayout>

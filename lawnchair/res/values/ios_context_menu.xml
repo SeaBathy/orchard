@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard app icon context menu (app.lawnchair.ios.IosContextMenu) -->
+<resources>
+    <!-- Rounded frosted card, no arrow -->
+    <dimen name="ios_context_menu_width">250dp</dimen>
+    <dimen name="ios_context_menu_corner_radius">13dp</dimen>
+    <dimen name="ios_context_menu_elevation">10dp</dimen>
+    <!-- Gap between the icon and the menu, and minimum distance to the screen edges -->
+    <dimen name="ios_context_menu_icon_gap">10dp</dimen>
+    <dimen name="ios_context_menu_screen_margin">8dp</dimen>
+
+    <!-- Rows: title on the leading side, 24dp glyph on the trailing side -->
+    <dimen name="ios_context_menu_row_height">44dp</dimen>
+    <dimen name="ios_context_menu_row_padding">16dp</dimen>
+    <dimen name="ios_context_menu_icon_size">24dp</dimen>
+    <dimen name="ios_context_menu_text_padding_end">52dp</dimen>
+    <dimen name="ios_context_menu_text_size">17sp</dimen>
+    <!-- Thick separator between groups of rows -->
+    <dimen name="ios_context_menu_group_gap">8dp</dimen>
+
+    <string name="ios_menu_edit_home_screen">Edit Home Screen</string>
+    <string name="ios_menu_share_app">Share App</string>
+    <string name="ios_menu_app_info">App Info</string>
+    <string name="ios_menu_remove_app">Remove App</string>
+    <string name="ios_menu_remove_shortcut">Remove Shortcut</string>
+    <string name="ios_menu_delete_app">Delete App</string>
+
+    <!-- Remove / delete alerts for apps in folders and in the App Library -->
+    <string name="ios_alert_remove_title">Remove “%1$s”?</string>
+    <string name="ios_alert_remove_title_generic">Remove this item?</string>
+    <string name="ios_alert_remove_message">Removing from Home Screen will keep the app in the App Library.</string>
+    <string name="ios_alert_delete_title">Delete “%1$s”?</string>
+    <string name="ios_alert_delete_title_generic">Delete this app?</string>
+    <string name="ios_alert_delete_message">Deleting this app will also delete its data.</string>
+    <string name="ios_alert_delete_app">Delete App</string>
+    <string name="ios_alert_delete">Delete</string>
+    <string name="ios_alert_remove_from_home">Remove from Home Screen</string>
+    <string name="ios_alert_cancel">Cancel</string>
+</resources>

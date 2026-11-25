@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard settings UI (Orchard) -->
+<resources>
+    <!-- Label of the navigation bar back button when the parent screen's title isn't known/too long -->
+    <string name="ios_settings_back">Back</string>
+    <!-- Subtitle of the header card at the top of the settings dashboard. %1$s is the version. -->
+    <string name="ios_settings_header_summary">Version %1$s · About &amp; Acknowledgements</string>
+</resources>

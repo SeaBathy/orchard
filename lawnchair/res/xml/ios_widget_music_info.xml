@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small Music widget (app.lawnchair.ios.widgets.IosMusicWidgetProvider).
+     Live updates come from media session callbacks registered while music widgets exist; the
+     30 minute update is the fallback that re-registers them after a process restart. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ios_widget_music_description"
+    android:initialLayout="@layout/ios_widget_music"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_music_preview"
+    android:previewLayout="@layout/ios_widget_music_preview"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Covers the Music widget's card while something plays; the provider colours it with the
+     artwork's colour (ImageView.setColorFilter), keeping the card's 22dp corners. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/ios_widget_corner_radius" />
+    <solid android:color="@android:color/white" />
+</shape>

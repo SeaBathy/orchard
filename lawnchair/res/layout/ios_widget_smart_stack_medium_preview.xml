@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview (and initial layout) of the medium Smart Stack: the medium Weather
+     widget's sample with the stack's page dots. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        layout="@layout/ios_widget_weather_medium_preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="1dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_smart_stack_dots_preview" />
+</FrameLayout>

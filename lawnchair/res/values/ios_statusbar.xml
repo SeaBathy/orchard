@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard status bar drawn by the launcher on the home screen (app.lawnchair.ios.statusbar) -->
+<resources>
+    <!-- Time on the left: Inter SemiBold with tabular digits -->
+    <dimen name="ios_status_bar_time_text_size">16.5sp</dimen>
+
+    <!-- Horizontal layout: the time is centered in the left "ear" and the indicators in the
+         right one, around the camera cutout. Without a top cutout a virtual island of this
+         width is assumed, which gives the notched layout. -->
+    <dimen name="ios_status_bar_edge_padding">16dp</dimen>
+    <dimen name="ios_status_bar_virtual_island_width">126dp</dimen>
+    <dimen name="ios_status_bar_cutout_gap">8dp</dimen>
+    <!-- Space between the cellular, Wi-Fi and battery glyphs -->
+    <dimen name="ios_status_bar_glyph_spacing">5.5dp</dimen>
+
+    <!-- Edit mode "+" / "Done" pills in the status bar row: shrink to fit a short status bar -->
+    <dimen name="ios_status_bar_pill_min_height">24dp</dimen>
+    <dimen name="ios_status_bar_pill_vertical_margin">2dp</dimen>
+
+    <!-- Downward swipe distance from the top-left that opens the notification shade -->
+    <dimen name="ios_status_bar_notification_swipe_distance">16dp</dimen>
+
+    <!-- Battery fill colors (reference system green / red / yellow) -->
+    <color name="ios_status_bar_battery_charging">#FF34C759</color>
+    <color name="ios_status_bar_battery_low">#FFFF3B30</color>
+    <color name="ios_status_bar_battery_saver">#FFFFCC00</color>
+
+    <!-- For the settings UI (preferences iosStatusBar / iosStatusBarBatteryPercent) -->
+    <string name="ios_status_bar_label">Orchard\'s status bar on the Home Screen</string>
+    <string name="ios_status_bar_description">Draws Orchard\'s own clock, signal and battery on the Home Screen. Inside apps the bar is always Android\'s own, so with this on the clock and icons move a little each time you open or close an app.</string>
+    <string name="ios_status_bar_battery_percent_label">Battery percentage</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard's accessibility service (app.lawnchair.ios.system.OrchardAccessibilityService).
+
+  Deliberately minimal, it can't see the screen:
+  - no android:accessibilityEventTypes, so it receives no events at all (the default is 0);
+  - canRetrieveWindowContent="false": it can't read any window's content or text;
+  - no gestures, key filtering, screenshots, magnification or touch exploration.
+  The binding only lets Orchard start its lock screen from the background when the screen turns
+  off and add touch-only overlay strips at the screen edges.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canControlMagnification="false"
+    android:canPerformGestures="true"
+    android:canRequestFilterKeyEvents="false"
+    android:canRequestFingerprintGestures="false"
+    android:canRequestTouchExplorationMode="false"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="false"
+    android:description="@string/ios_system_accessibility_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="0"
+    android:summary="@string/ios_system_accessibility_summary" />

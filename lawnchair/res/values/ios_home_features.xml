@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard: Orchard home screen features. Smart Stack widget (app.lawnchair.ios.widgets.IosSmartStack*,
+     app.lawnchair.ios.IosSmartStackEditor), widget resizing (app.lawnchair.ios.IosWidgetResize)
+     and Edit Pages (app.lawnchair.ios.IosPageOverview, IosHomePages). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Smart Stack widget (widget picker) -->
+    <string name="ios_widget_smart_stack_label">Smart Stack</string>
+    <string name="ios_widget_smart_stack_description">Weather, Calendar, Batteries and Clock in one widget. Swipe up or down to switch, or let Smart Rotate pick the right one for the time of day.</string>
+    <string name="ios_widget_smart_stack_medium_description">A wide Smart Stack with Weather, Calendar, Batteries and Clock. Swipe up or down to switch.</string>
+
+    <!-- Smart Stack accessibility, e.g. "Smart Stack, Weather, 1 of 4" -->
+    <string name="ios_smart_stack_description">Smart Stack, <xliff:g id="widget" example="Weather">%1$s</xliff:g>, <xliff:g id="index" example="1">%2$d</xliff:g> of <xliff:g id="count" example="4">%3$d</xliff:g></string>
+
+    <!-- Smart Stack: long-press menu and editor -->
+    <string name="ios_menu_edit_stack">Edit Stack</string>
+    <string name="ios_smart_stack_edit_title">Edit Stack</string>
+    <string name="ios_smart_stack_done">Done</string>
+    <string name="ios_smart_stack_in_stack">In This Stack</string>
+    <string name="ios_smart_stack_more_widgets">More Widgets</string>
+    <string name="ios_smart_stack_smart_rotate">Smart Rotate</string>
+    <string name="ios_smart_stack_smart_rotate_footer">Shows Weather and Calendar in the morning, Batteries during the day and Clock in the evening. Swiping the stack yourself pauses it for a while.</string>
+    <!-- Accessibility, e.g. "Remove Weather" -->
+    <string name="ios_smart_stack_remove">Remove <xliff:g id="widget" example="Weather">%1$s</xliff:g></string>
+    <string name="ios_smart_stack_add">Add <xliff:g id="widget" example="Weather">%1$s</xliff:g></string>
+    <string name="ios_smart_stack_reorder">Reorder <xliff:g id="widget" example="Weather">%1$s</xliff:g></string>
+
+    <!-- Widget sizes (the reference widget menu, resize handle) -->
+    <string name="ios_widget_size_small">Small</string>
+    <string name="ios_widget_size_medium">Medium</string>
+    <string name="ios_widget_size_large">Large</string>
+    <string name="ios_widget_resize_no_space">Not enough space on this page</string>
+
+    <!-- Edit Pages -->
+    <string name="ios_pages_done">Done</string>
+    <!-- e.g. "Page 2" -->
+    <string name="ios_pages_page">Page <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <!-- e.g. "Page 2, hidden" -->
+    <string name="ios_pages_page_hidden">Page <xliff:g id="number" example="2">%1$d</xliff:g>, hidden</string>
+    <string name="ios_pages_show">Show page</string>
+    <string name="ios_pages_hide">Hide page</string>
+    <string name="ios_pages_delete">Delete page</string>
+    <string name="ios_pages_last_visible">At least one page has to stay visible</string>
+    <string name="ios_pages_edit">Edit Pages</string>
+</resources>

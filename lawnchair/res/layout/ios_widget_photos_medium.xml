@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard medium Photos widget (4x2): ios_widget_photos.xml with the 2.1:1 card of the reference design
+     medium widget (ios_widget_card_bounds, see ios_widget_clock_digital.xml). Keep the two in
+     sync. The picker preview is ios_widget_photos_medium_preview.xml. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ios_widget_card_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_card_bounds_medium"
+        android:visibility="invisible" />
+
+    <FrameLayout
+        android:id="@android:id/background"
+        style="@style/ios_widget_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@id/ios_widget_card_bounds"
+        android:layout_alignTop="@id/ios_widget_card_bounds"
+        android:layout_alignEnd="@id/ios_widget_card_bounds"
+        android:layout_alignBottom="@id/ios_widget_card_bounds"
+        android:padding="0dp">
+
+        <ImageView
+            android:id="@+id/ios_widget_photos_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ios_widget_photos_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/ios_widget_photos_scrim"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/ios_widget_photos_caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:orientation="vertical"
+            android:padding="@dimen/ios_widget_photos_caption_padding"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/ios_widget_photos_title"
+                style="@style/ios_widget_photos_caption_title"
+                android:text="@string/ios_widget_photos_featured" />
+
+            <TextView
+                android:id="@+id/ios_widget_photos_date"
+                style="@style/ios_widget_photos_caption_date" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ios_widget_photos_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/ios_widget_padding">
+
+            <ImageView
+                android:layout_width="@dimen/ios_widget_photos_glyph_size"
+                android:layout_height="@dimen/ios_widget_photos_glyph_size"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ios_widget_photos_glyph" />
+
+            <TextView
+                android:id="@+id/ios_widget_photos_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="3"
+                android:text="@string/ios_widget_photos_choose"
+                android:textColor="@color/ios_widget_label"
+                android:textSize="@dimen/ios_widget_photos_message_text_size" />
+        </LinearLayout>
+    </FrameLayout>
+</RelativeLayout>

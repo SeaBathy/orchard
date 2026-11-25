@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Built-in icon theme (app.lawnchair.ios.IosIconTheme, pref "pref_ios_icon_theme"). -->
+<resources>
+    <string name="ios_icon_theme_label">Orchard icons</string>
+    <string name="ios_icon_theme_description">Built-in icons for Phone, Messages, Settings, Camera and other common apps. Icon packs and custom icons still take priority.</string>
+</resources>

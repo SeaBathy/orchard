@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Clear text" button of the widget gallery's search field: an x cut out of a filled circle
+     (tinted in code). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="17dp"
+    android:height="17dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2 A10,10 0,1 0,12 22 A10,10 0,1 0,12 2 Z M9.419,15.783 L12,13.202 L14.581,15.783 L15.783,14.581 L13.202,12 L15.783,9.419 L14.581,8.217 L12,10.798 L9.419,8.217 L8.217,9.419 L10.798,12 L8.217,14.581 Z" />
+</vector>

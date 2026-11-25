@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard icon theme: notes dark-mode glyph (original artwork). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#66000000"
+        android:fillType="evenOdd"
+        android:pathData="M108,37.44l0,1.58 -108,0 0,-1.58z" />
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M108,0l0,37.44 -108,0 0,-37.44z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="0"
+                android:endX="54"
+                android:endY="37.44">
+                <item android:offset="0" android:color="#FFFFD95A" />
+                <item android:offset="1" android:color="#FFF5B800" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FF3A3A3C"
+        android:fillType="evenOdd"
+        android:pathData="M108,52.2l0,0.94 -108,0 0,-0.94z" />
+    <path
+        android:fillColor="#FF3A3A3C"
+        android:fillType="evenOdd"
+        android:pathData="M108,63l0,0.94 -108,0 0,-0.94z" />
+    <path
+        android:fillColor="#FF3A3A3C"
+        android:fillType="evenOdd"
+        android:pathData="M108,73.8l0,0.94 -108,0 0,-0.94z" />
+    <path
+        android:fillColor="#FF3A3A3C"
+        android:fillType="evenOdd"
+        android:pathData="M108,84.6l0,0.94 -108,0 0,-0.94z" />
+</vector>

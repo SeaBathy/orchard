@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard wallpaper, offered once on first launch (app.lawnchair.ios.IosWallpaper) -->
+<resources>
+    <string name="ios_wallpaper_offer_title">Use Orchard wallpaper?</string>
+    <string name="ios_wallpaper_offer_message">Orchard can set a matching wallpaper for your Home and Lock Screen.</string>
+    <string name="ios_wallpaper_offer_accept">Use Wallpaper</string>
+    <string name="ios_wallpaper_offer_decline">Keep Current</string>
+    <string name="ios_wallpaper_set_failed">Couldn\'t set the wallpaper</string>
+</resources>

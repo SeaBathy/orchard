@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Set Up Orchard" (app.lawnchair.ios.setup.OrchardSetupActivity): one screen that walks through
+  everything Android has to be asked for before all of Orchard works. Shown once at first
+  start (and after an update, if something needed is still off), and from Settings > Orchard.
+-->
+<resources>
+    <string name="ios_setup_title">Set Up Orchard</string>
+    <string name="ios_setup_subtitle">Android asks before it lets a home screen do these things. Turn them on so everything in Orchard works.</string>
+    <string name="ios_setup_all_done_subtitle">Everything Orchard needs is turned on.</string>
+
+    <string name="ios_setup_section_needed">Needed</string>
+    <string name="ios_setup_section_optional">Optional</string>
+
+    <string name="ios_setup_home_title">Home Screen</string>
+    <string name="ios_setup_home_summary">So going Home always comes back to Orchard.</string>
+    <string name="ios_setup_gestures_title">Swipe Gestures</string>
+    <string name="ios_setup_gestures_summary">Swipe down from the top for Control Center and Notification Center, also inside apps.</string>
+    <string name="ios_setup_notifications_title">Notifications</string>
+    <string name="ios_setup_notifications_summary">Shows your notifications in Notification Center. They never leave your phone.</string>
+    <string name="ios_setup_switches_title">Wi‑Fi &amp; Bluetooth Switches</string>
+    <string name="ios_setup_switches_summary">One tap in Control Center turns Wi‑Fi and Bluetooth on and off. Installs a tiny helper app.</string>
+    <string name="ios_setup_hint_switches">Android will ask to install \"Orchard Switches\". If it asks to let Orchard install apps, allow it and come back. If Google Play Protect says the app is blocked, tap More details, then Install anyway: the helper is built the older way on purpose, because that is the only way Android lets it switch Wi‑Fi.</string>
+    <string name="ios_setup_lock_title">Orchard Lock Screen</string>
+    <string name="ios_setup_lock_summary">Orchard\'s own lock screen with your notifications. Needs Swipe Gestures.</string>
+    <string name="ios_setup_hint_lock">Orchard shows its own lock screen on top of Android\'s. Your PIN, pattern or fingerprint still unlock the phone as before.</string>
+    <string name="ios_setup_brightness_title">Brightness Slider</string>
+    <string name="ios_setup_brightness_summary">Lets the slider in Control Center change the screen brightness.</string>
+    <string name="ios_setup_focus_title">Silent Mode and Focus</string>
+    <string name="ios_setup_focus_summary">Lets Control Center turn Do Not Disturb on and off.</string>
+
+    <string name="ios_setup_turn_on">Turn On</string>
+    <string name="ios_setup_on">On</string>
+
+    <string name="ios_setup_turn_on_all">Turn On All</string>
+    <string name="ios_setup_continue">Continue</string>
+    <string name="ios_setup_done">Done</string>
+    <string name="ios_setup_not_now">Not Now</string>
+
+    <!-- What to do on Android's own screen, shown right before it opens. %1$s: the name to tap. -->
+    <string name="ios_setup_hint_home">On the next screen, choose Orchard, then tap Set as default.</string>
+    <string name="ios_setup_hint_gestures">On the next screen, tap \"%1$s\" and turn it on.</string>
+    <string name="ios_setup_hint_notifications">On the next screen, find Orchard and turn on Allow notification access.</string>
+    <string name="ios_setup_hint_brightness">On the next screen, turn on Allow modifying system settings.</string>
+    <string name="ios_setup_hint_focus">On the next screen, tap Orchard and allow Do Not Disturb access.</string>
+
+    <!-- Android 13+ blocks Accessibility and Notification access for apps installed from a file. -->
+    <string name="ios_setup_restricted_title">Still Off</string>
+    <string name="ios_setup_restricted_message">If Android said the setting is restricted, allow it once:\n\n1. Tap Open App Info.\n2. Tap ⋮ in the top-right corner.\n3. Tap Allow restricted settings and confirm.\n4. Come back here and tap Try Again.\n\nIf there is no ⋮ menu, go back and try the switch once more first.</string>
+    <string name="ios_setup_restricted_open_app_info">Open App Info</string>
+    <string name="ios_setup_restricted_try_again">Try Again</string>
+    <string name="ios_setup_hint_blocked_first">This takes three short stops. Orchard brings you back after each one.\n\nFirst stop: on the next screen, tap \"%1$s\". Because Orchard was installed from a file, Android will say \"App was denied access\" or \"Restricted setting\". That is expected. Tap Close, then go back.\n\nIf the switch just works instead, turn it on and tap Allow.</string>
+    <string name="ios_setup_allow_title">Allow Orchard</string>
+    <string name="ios_setup_allow_message">Second stop. Android blocked the switch because Orchard was installed from a file. Allow it once on the next screen:\n\n1. Tap ⋮ in the top-right corner.\n2. Tap Allow restricted settings.\n3. Confirm with your PIN or fingerprint.\n4. Go back.\n\nOrchard then opens the switch for you: that is the last stop.</string>
+    <string name="ios_setup_allow_toast">Tap ⋮ at the top right, then Allow restricted settings</string>
+    <string name="ios_setup_allow_no_menu">No ⋮ Menu</string>
+
+    <string name="ios_setup_settings_row">Set Up Orchard</string>
+    <string name="ios_setup_settings_row_subtitle">Home Screen, Swipe Gestures, notifications</string>
+</resources>

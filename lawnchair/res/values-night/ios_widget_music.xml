@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard Music widgets: dark mode colours. -->
+<resources>
+    <color name="ios_widget_music_accent">#FFFC3C44</color>
+    <color name="ios_widget_music_placeholder">#FF3A3A3C</color>
+</resources>

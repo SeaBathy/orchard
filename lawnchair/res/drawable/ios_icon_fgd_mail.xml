@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard icon theme: mail dark-mode glyph (original artwork). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#24000000"
+        android:fillType="evenOdd"
+        android:pathData="M74.19,38.82l-40.35,0 -1.12,0.15 -1.01,0.43 -0.87,0.67 -0.66,0.88 -0.41,1.02 -0.14,1.06 0,24.48 0.15,1.12 0.43,1.01 0.68,0.87 0.87,0.66 1.02,0.41 1.06,0.14 40.32,0 1.12,-0.15 1.01,-0.43 0.87,-0.68 0.63,-0.82 0.43,-1.01 0.15,-1.09 0,-24.51 -0.15,-1.12 -0.4,-0.96 -0.66,-0.88 -0.92,-0.71 -1.02,-0.41z" />
+    <path
+        android:fillColor="#38000000"
+        android:fillType="evenOdd"
+        android:pathData="M74.16,38.35l-40.32,0 -1.02,0.14 -0.96,0.39 -0.82,0.63 -0.63,0.82 -0.4,0.96 -0.13,1.02 0,24.48 0.13,1.03 0.4,0.95 0.63,0.82 0.82,0.63 0.96,0.4 1.02,0.13 40.32,0 1.02,-0.13 0.96,-0.4 0.82,-0.63 0.63,-0.82 0.4,-0.95 0.13,-1.03 0,-24.48 -0.13,-1.02 -0.4,-0.96 -0.63,-0.82 -0.82,-0.63 -0.96,-0.39z" />
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M74.16,37.8l-40.32,0 -1.02,0.13 -0.96,0.4 -0.82,0.63 -0.63,0.82 -0.4,0.96 -0.13,1.02 0,24.48 0.13,1.02 0.4,0.96 0.63,0.82 0.82,0.63 0.96,0.4 1.02,0.13 40.32,0 1.02,-0.13 0.96,-0.4 0.82,-0.63 0.63,-0.82 0.4,-0.96 0.13,-1.02 0,-24.48 -0.13,-1.02 -0.4,-0.96 -0.63,-0.82 -0.82,-0.63 -0.96,-0.4z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="37.44"
+                android:endX="54"
+                android:endY="70.56">
+                <item android:offset="0" android:color="#FF38B4FF" />
+                <item android:offset="1" android:color="#FF0B6BF0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#1F000000"
+        android:fillType="evenOdd"
+        android:pathData="M49.68,56.16l-2.52,-1.8 -16.06,14.72 0.76,0.59 0.79,0.33zM58.32,56.16l17.03,13.84 0.79,-0.33 0.76,-0.59 -16.06,-14.72z" />
+    <path
+        android:fillColor="#47000000"
+        android:fillType="evenOdd"
+        android:pathData="M31.5,40.77l-0.15,0.39 0.06,0.41 0.24,0.34 19.26,16.57 2.68,1.48 0.41,0.11 0.41,-0.11 2.68,-1.48 19.26,-16.57 0.24,-0.34 0.06,-0.41 -0.15,-0.39 -0.31,-0.28 -0.4,-0.1 -43.58,0 -0.4,0.1z" />
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M31.81,39.7l-0.31,0.28 -0.15,0.39 0.06,0.41 0.24,0.34 19.26,16.56 2.68,1.49 0.41,0.11 0.41,-0.11 2.68,-1.49 19.26,-16.56 0.24,-0.34 0.06,-0.41 -0.15,-0.39 -0.31,-0.28 -0.4,-0.1 -43.58,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="38.16"
+                android:endX="54"
+                android:endY="59.76">
+                <item android:offset="0" android:color="#FF4CBEFF" />
+                <item android:offset="1" android:color="#FF2A8CF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

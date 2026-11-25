@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small analog clock widget (app.lawnchair.ios.widgets.IosClockWidgetProvider).
+     minResize* are kept small so launchers always honour the 2x2 target size on API 31+. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ios_widget_clock_description"
+    android:initialLayout="@layout/ios_widget_clock_analog"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_clock_preview"
+    android:previewLayout="@layout/ios_widget_clock_analog"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

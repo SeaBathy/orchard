@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Asking to become the phone's Home app (app.lawnchair.ios.system.OrchardDefaultHome), so the Home
+  gesture always comes back to Orchard instead of the phone's previous home screen.
+-->
+<resources>
+    <string name="ios_default_home_title">Make Orchard Your Home Screen</string>
+    <string name="ios_default_home_message">Right now, going Home takes you back to this phone\'s old home screen.\n\nTap \"Set as Home Screen\", then choose Orchard. After that, going Home always brings you here.</string>
+    <string name="ios_default_home_set">Set as Home Screen</string>
+    <string name="ios_default_home_not_now">Not Now</string>
+</resources>

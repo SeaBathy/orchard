@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard: the reference "Search Widgets" field (36dp, rounded, grey fill). Background, colours and
+     font are applied by LauncherWidgetsSearchBar / IosWidgetGallery from the sheet's theme. -->
+<com.android.launcher3.widget.picker.search.LauncherWidgetsSearchBar
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgets_search_bar"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/ios_widget_gallery_search_height"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_widgets_searchbox" >
+
+    <com.android.launcher3.ExtendedEditText
+        android:id="@+id/widgets_search_bar_edit_text"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:paddingVertical="0dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="0dp"
+        android:gravity="start|center_vertical"
+        android:drawablePadding="6dp"
+        android:drawableStart="@drawable/ios_widget_gallery_search"
+        android:background="@null"
+        android:hint="@string/ios_widget_gallery_search_hint"
+        android:textSize="17sp"
+        android:maxLines="1"
+        android:layout_weight="1"
+        android:inputType="text"
+        android:imeOptions="actionSearch"
+        android:importantForAutofill="no"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textColorHint="?attr/widgetPickerSearchTextColor" />
+
+    <ImageButton
+        android:id="@+id/widgets_search_cancel_button"
+        android:layout_height="match_parent"
+        android:layout_width="36dp"
+        android:padding="0dp"
+        android:scaleType="center"
+        android:src="@drawable/ios_widget_gallery_clear"
+        android:background="@drawable/full_rounded_transparent_ripple"
+        android:layout_gravity="center"
+        android:contentDescription="@string/widgets_full_sheet_cancel_button_description"
+        android:visibility="gone"/>
+</com.android.launcher3.widget.picker.search.LauncherWidgetsSearchBar>

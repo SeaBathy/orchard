@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard's About screen (app.lawnchair.ui.preferences.about.About): privacy summary, credits
+     and license. -->
+<resources>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_orchard_tagline">A clean, classic home screen for Android. Free and open source, with no ads and no tracking.</string>
+
+    <string name="about_privacy_heading">Privacy</string>
+    <string name="about_privacy_no_data_title">Data Not Collected</string>
+    <string name="about_privacy_no_data_summary">Orchard has no ads, no analytics, no tracking and no account. Your home screen, settings and searches stay on this phone.</string>
+    <string name="about_privacy_network_title">Internet Use</string>
+    <string name="about_privacy_network_summary">Only when you ask for it: when you search the web, if you turn on web suggestions in Search settings, and for the forecast of a Weather widget you add (from Open-Meteo).</string>
+    <string name="about_privacy_crash_title">Crash Reports</string>
+    <string name="about_privacy_crash_summary">Kept on this phone. Nothing is sent unless you tap Share or Upload in the crash notification.</string>
+
+    <string name="about_credits_heading">Credits</string>
+    <string name="about_credits_footer">Orchard is based on Lawnchair (lawnchair.app) and the Android Open Source Project. Orchard is not affiliated with Apple, Google or the Lawnchair team.</string>
+    <string name="about_credit_lawnchair" translatable="false">Lawnchair</string>
+    <string name="about_credit_lawnchair_value" translatable="false">lawnchair.app</string>
+    <string name="about_credit_lawnchair_source">Lawnchair Source Code</string>
+    <string name="about_credit_aosp">Android Open Source Project</string>
+    <string name="about_credit_aosp_value" translatable="false">source.android.com</string>
+    <string name="about_lawnchair_team_heading">Lawnchair Team</string>
+    <string name="about_lawnchair_team_footer">The people behind Lawnchair, the launcher Orchard is built on.</string>
+
+    <string name="about_license">License</string>
+    <string name="about_license_value" translatable="false">Apache 2.0 · GPLv3</string>
+    <string name="about_license_full_text">Full Text</string>
+    <string name="about_license_notice">Orchard is free, open-source software.\n\nCopyright © The Android Open Source Project\nCopyright © Lawnchair\nCopyright © Orchard contributors\n\nThe source code is licensed under the Apache License, Version 2.0 (www.apache.org/licenses/LICENSE-2.0), like Android\'s Launcher3 and Lawnchair. Some parts that come from Lawnchair are licensed under the GNU General Public License, version 3 or later (www.gnu.org/licenses/gpl-3.0.html), so the app as a whole is distributed under the GPL: you may use, study, share and change it, and whoever shares the app must also offer its source code.\n\nOrchard comes with ABSOLUTELY NO WARRANTY, to the extent permitted by law.\n\nAndroid is a trademark of Google LLC. Orchard is not affiliated with or endorsed by Apple, Google or the Lawnchair team.</string>
+
+    <!-- Where Orchard's own source code is published (shown as "Source Code" under Legal). Empty
+         hides the row; set it before releasing. -->
+    <string name="orchard_source_url" translatable="false"></string>
+    <string name="about_source_code">Source Code</string>
+</resources>

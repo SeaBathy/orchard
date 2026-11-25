@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Smart Stack's vertical page dots in widget previews: four dots, the first one current. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="6dp"
+    android:height="30dp"
+    android:viewportWidth="6"
+    android:viewportHeight="30">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,0.5a2.5,2.5 0,1 1,0 5a2.5,2.5 0,1 1,0 -5z" />
+    <path
+        android:fillColor="#66FFFFFF"
+        android:pathData="M3,8.5a2.5,2.5 0,1 1,0 5a2.5,2.5 0,1 1,0 -5z
+            M3,16.5a2.5,2.5 0,1 1,0 5a2.5,2.5 0,1 1,0 -5z
+            M3,24.5a2.5,2.5 0,1 1,0 5a2.5,2.5 0,1 1,0 -5z" />
+</vector>

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview (API 31+) of the medium Weather widget: ios_widget_weather_medium.xml
+     with sample content. Keep the two in sync. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ios_widget_card_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_card_bounds_medium"
+        android:visibility="invisible" />
+
+    <LinearLayout
+        android:id="@android:id/background"
+        style="@style/ios_widget_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@id/ios_widget_card_bounds"
+        android:layout_alignTop="@id/ios_widget_card_bounds"
+        android:layout_alignEnd="@id/ios_widget_card_bounds"
+        android:layout_alignBottom="@id/ios_widget_card_bounds"
+        android:background="@drawable/ios_widget_weather_bg_clear_day"
+        android:orientation="vertical"
+        android:padding="@dimen/ios_widget_weather_medium_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_city"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/ios_weather_ic_location_small"
+                    android:drawablePadding="3dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/ios_widget_weather_sample_city"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/ios_widget_weather_city_text_size" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_temperature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif-light"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/ios_widget_weather_sample_temperature"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/ios_widget_weather_medium_temperature_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_icon"
+                    android:layout_width="@dimen/ios_widget_weather_icon_size"
+                    android:layout_height="@dimen/ios_widget_weather_icon_size"
+                    android:layout_marginBottom="2dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ios_weather_ic_cloud_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_condition"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="end"
+                    android:maxLines="2"
+                    android:text="@string/ios_weather_condition_mostly_sunny"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/ios_widget_weather_detail_text_size" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_high_low"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:text="@string/ios_widget_weather_sample_high_low"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/ios_widget_weather_detail_text_size" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Spacer (RemoteViews can't inflate a plain View). -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/ios_widget_weather_hours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/ios_widget_weather_hour_0"
+                style="@style/ios_widget_weather_hour">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_0_time"
+                    style="@style/ios_widget_weather_hour_time"
+                    android:text="@string/ios_widget_weather_now" />
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_hour_0_icon"
+                    style="@style/ios_widget_weather_hour_icon"
+                    android:src="@drawable/ios_weather_ic_cloud_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_0_temperature"
+                    style="@style/ios_widget_weather_hour_temperature"
+                    android:text="@string/ios_widget_weather_sample_temperature" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ios_widget_weather_hour_1"
+                style="@style/ios_widget_weather_hour">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_1_time"
+                    style="@style/ios_widget_weather_hour_time"
+                    android:text="@string/ios_widget_weather_sample_hour_1" />
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_hour_1_icon"
+                    style="@style/ios_widget_weather_hour_icon"
+                    android:src="@drawable/ios_weather_ic_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_1_temperature"
+                    style="@style/ios_widget_weather_hour_temperature"
+                    android:text="@string/ios_widget_weather_sample_temp_1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ios_widget_weather_hour_2"
+                style="@style/ios_widget_weather_hour">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_2_time"
+                    style="@style/ios_widget_weather_hour_time"
+                    android:text="@string/ios_widget_weather_sample_hour_2" />
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_hour_2_icon"
+                    style="@style/ios_widget_weather_hour_icon"
+                    android:src="@drawable/ios_weather_ic_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_2_temperature"
+                    style="@style/ios_widget_weather_hour_temperature"
+                    android:text="@string/ios_widget_weather_sample_temp_2" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ios_widget_weather_hour_3"
+                style="@style/ios_widget_weather_hour">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_3_time"
+                    style="@style/ios_widget_weather_hour_time"
+                    android:text="@string/ios_widget_weather_sample_hour_3" />
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_hour_3_icon"
+                    style="@style/ios_widget_weather_hour_icon"
+                    android:src="@drawable/ios_weather_ic_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_3_temperature"
+                    style="@style/ios_widget_weather_hour_temperature"
+                    android:text="@string/ios_widget_weather_sample_temp_3" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ios_widget_weather_hour_4"
+                style="@style/ios_widget_weather_hour">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_4_time"
+                    style="@style/ios_widget_weather_hour_time"
+                    android:text="@string/ios_widget_weather_sample_hour_4" />
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_hour_4_icon"
+                    style="@style/ios_widget_weather_hour_icon"
+                    android:src="@drawable/ios_weather_ic_cloud_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_4_temperature"
+                    style="@style/ios_widget_weather_hour_temperature"
+                    android:text="@string/ios_widget_weather_sample_temp_4" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ios_widget_weather_hour_5"
+                style="@style/ios_widget_weather_hour">
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_5_time"
+                    style="@style/ios_widget_weather_hour_time"
+                    android:text="@string/ios_widget_weather_sample_hour_5" />
+
+                <ImageView
+                    android:id="@+id/ios_widget_weather_hour_5_icon"
+                    style="@style/ios_widget_weather_hour_icon"
+                    android:src="@drawable/ios_weather_ic_cloud_sun" />
+
+                <TextView
+                    android:id="@+id/ios_widget_weather_hour_5_temperature"
+                    style="@style/ios_widget_weather_hour_temperature"
+                    android:text="@string/ios_widget_weather_sample_temp_5" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

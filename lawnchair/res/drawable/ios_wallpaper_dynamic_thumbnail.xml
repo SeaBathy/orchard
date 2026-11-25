@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker thumbnail of the "Orchard Dynamic" live wallpaper ("Blue & Purple", light),
+     approximating app.lawnchair.ios.wallpaper.OrchardPalette.BLUE_PURPLE. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size
+                android:width="180dp"
+                android:height="320dp" />
+            <gradient
+                android:angle="315"
+                android:centerColor="#FFC3A9F8"
+                android:endColor="#FFFFC6DF"
+                android:startColor="#FF9DBEFF"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- vivid blue, top right -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#6B3F7CFF"
+                android:centerX="0.92"
+                android:centerY="0.10"
+                android:endColor="#003F7CFF"
+                android:gradientRadius="90%p"
+                android:startColor="#D93F7CFF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- violet, left -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#5C7B5CFF"
+                android:centerX="0.02"
+                android:centerY="0.40"
+                android:endColor="#007B5CFF"
+                android:gradientRadius="82%p"
+                android:startColor="#BF7B5CFF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- pink, bottom right -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#57FF6FB4"
+                android:centerX="0.88"
+                android:centerY="0.74"
+                android:endColor="#00FF6FB4"
+                android:gradientRadius="86%p"
+                android:startColor="#B3FF6FB4"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- sky blue, bottom left -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#5052C2FF"
+                android:centerX="0.14"
+                android:centerY="0.95"
+                android:endColor="#0052C2FF"
+                android:gradientRadius="76%p"
+                android:startColor="#A852C2FF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- soft glow, top left -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#38FFFFFF"
+                android:centerX="0.34"
+                android:centerY="0.16"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="60%p"
+                android:startColor="#73FFFFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

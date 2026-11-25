@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reference design "Liquid Glass" materials (app.lawnchair.ios.glass) -->
+<resources>
+    <!-- Settings > Home Screen & App Library -->
+    <string name="ios_glass_label">Liquid Glass</string>
+    <string name="ios_glass_description">Clear, light-bending glass with bright edges on the dock, Search, folders, menus, alerts, the App Library and the Today View. The highlights follow the tilt of your phone on the Home Screen. Turn off for the frosted look of earlier versions.</string>
+
+    <!-- Rounder, concentric corners of the glass surfaces -->
+    <dimen name="ios_glass_menu_corner_radius">24dp</dimen>
+    <dimen name="ios_glass_alert_corner_radius">30dp</dimen>
+    <dimen name="ios_glass_alert_width">300dp</dimen>
+    <dimen name="ios_glass_folder_corner_radius">38dp</dimen>
+    <dimen name="ios_glass_app_library_tile_corner_radius">28dp</dimen>
+    <!-- Cross-window blur behind alerts (Android 12+) -->
+    <dimen name="ios_glass_alert_blur_radius">28dp</dimen>
+
+    <!-- Glass alert window: translucent, so the window background blur (Android 12+) applies -->
+    <style name="ios_glass_alert" parent="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+</resources>

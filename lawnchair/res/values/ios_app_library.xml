@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard "App Library" app drawer (see app.lawnchair.ios.IosAppLibrary) -->
+<resources>
+    <!-- Placeholder of the search field at the top of the App Library -->
+    <string name="ios_app_library_search_hint">App Library</string>
+
+    <!-- Special tiles shown first -->
+    <string name="ios_app_library_suggestions">Suggestions</string>
+    <string name="ios_app_library_recently_added">Recently Added</string>
+
+    <!-- Accessibility: the small-icon cluster of a tile, which shows all its apps -->
+    <string name="ios_app_library_show_all">Show all apps in %1$s</string>
+    <!-- Accessibility: the title of an expanded category, which goes back to the tiles -->
+    <string name="ios_app_library_back">%1$s, back to App Library</string>
+
+    <!-- Category titles -->
+    <string name="ios_app_library_category_social">Social</string>
+    <string name="ios_app_library_category_entertainment">Entertainment</string>
+    <string name="ios_app_library_category_creativity">Creativity</string>
+    <string name="ios_app_library_category_productivity">Productivity</string>
+    <string name="ios_app_library_category_information_reading">Information &amp; Reading</string>
+    <string name="ios_app_library_category_travel">Travel</string>
+    <string name="ios_app_library_category_games">Games</string>
+    <string name="ios_app_library_category_utilities">Utilities</string>
+
+    <!-- App drawer settings -->
+    <string name="ios_app_library_pref_title">App Library</string>
+    <string name="ios_app_library_pref_description">Group apps into category tiles on a blurred background. Turn off for the A-Z list.</string>
+</resources>

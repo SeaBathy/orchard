@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard Settings hub (Orchard): the start screen of the launcher's settings, also opened by the
+  home screen's Settings icon. See app.lawnchair.ui.preferences.destinations.PreferencesDashboard.
+-->
+<resources>
+    <!-- Search field under the large "Settings" title -->
+    <string name="ios_hub_search_hint">Search</string>
+    <string name="ios_hub_search_cancel">Cancel</string>
+    <string name="ios_hub_search_clear">Clear text</string>
+    <!-- Shown when a search matches nothing. %1$s is what the user typed. -->
+    <string name="ios_hub_search_no_results">No Results for “%1$s”</string>
+    <string name="ios_hub_search_no_results_hint">Check the spelling or try a new search.</string>
+
+    <!-- Grey state values on the trailing side of rows -->
+    <string name="ios_hub_value_on">On</string>
+    <string name="ios_hub_value_off">Off</string>
+    <string name="ios_hub_allowed">Allowed</string>
+    <string name="ios_hub_not_allowed">Not Allowed</string>
+
+    <!-- Header card subtitle. %1$s is the Android version, e.g. 15. -->
+    <string name="ios_hub_device_phone">Phone, Android %1$s</string>
+    <string name="ios_hub_device_tablet">Tablet, Android %1$s</string>
+
+    <!-- Hub rows -->
+    <string name="ios_hub_airplane_mode">Airplane Mode</string>
+    <string name="ios_hub_wifi">Wi-Fi</string>
+    <string name="ios_hub_bluetooth">Bluetooth</string>
+    <string name="ios_hub_mobile_data">Mobile Data</string>
+    <string name="ios_hub_hotspot">Personal Hotspot</string>
+    <string name="ios_hub_notifications">Notifications</string>
+    <string name="ios_hub_sounds">Sounds &amp; Haptics</string>
+    <string name="ios_hub_focus">Focus</string>
+    <string name="ios_hub_screen_time">Screen Time</string>
+    <string name="ios_hub_general">General</string>
+    <string name="ios_hub_accessibility">Accessibility</string>
+    <string name="ios_hub_control_center">Control Center</string>
+    <string name="ios_hub_display">Display &amp; Brightness</string>
+    <string name="ios_hub_home_screen_app_library">Home Screen &amp; App Library</string>
+    <string name="ios_hub_search">Search</string>
+    <string name="ios_hub_wallpaper">Wallpaper</string>
+    <string name="ios_hub_battery">Battery</string>
+    <string name="ios_hub_privacy">Privacy &amp; Security</string>
+    <string name="ios_hub_passwords_accounts">Passwords &amp; Accounts</string>
+    <string name="ios_hub_google">Google</string>
+    <string name="ios_hub_apps">Apps</string>
+    <string name="ios_hub_all_android_settings">All Android Settings</string>
+
+    <!-- Title of the wallpaper app chooser -->
+    <string name="ios_hub_wallpaper_chooser">Choose Wallpaper</string>
+    <!-- Toast when a system settings screen can't be opened -->
+    <string name="ios_hub_not_available">Not available on this device</string>
+
+    <!-- General sub-screen -->
+    <string name="ios_hub_about">About</string>
+    <string name="ios_hub_software_update">Software Update</string>
+    <string name="ios_hub_storage">Storage</string>
+    <string name="ios_hub_date_time">Date &amp; Time</string>
+    <string name="ios_hub_keyboard">Keyboard</string>
+    <string name="ios_hub_language_region">Language &amp; Region</string>
+    <string name="ios_hub_default_apps">Default Apps</string>
+    <string name="ios_hub_developer_options">Developer Options</string>
+
+    <!-- Control Center sub-screen -->
+    <string name="ios_hub_cc_open_title">Open Control Center</string>
+    <string name="ios_hub_cc_open_subtitle">Swipe down from the top-right corner of the Home Screen</string>
+    <string name="ios_hub_cc_open_footer">Control Center gives quick access to Wi-Fi, Bluetooth, Focus, the flashlight, brightness, volume and what\'s playing. Swiping down anywhere else on the Home Screen runs the swipe-down gesture.</string>
+    <string name="ios_hub_cc_access_header">Allow Control Center to Change</string>
+    <string name="ios_hub_cc_brightness">Brightness &amp; Rotation Lock</string>
+    <string name="ios_hub_cc_focus">Focus</string>
+    <string name="ios_hub_cc_now_playing">Now Playing</string>
+    <string name="ios_hub_cc_access_footer">Android only lets Control Center change these after you allow it. Wi-Fi, Bluetooth, Mobile Data and Airplane Mode open the matching system panel instead.</string>
+    <string name="ios_hub_cc_gestures_footer">Choose what swiping down elsewhere on the Home Screen does.</string>
+
+    <!-- Home Screen & App Library sub-screen -->
+    <string name="ios_edge_report_title">Orchard Report</string>
+    <string name="ios_edge_report_subtitle">For troubleshooting: the last crash and your last swipes from the top</string>
+    <string name="ios_edge_report_copy">Copy</string>
+    <string name="ios_edge_report_copied">Report copied</string>
+    <string name="ios_hub_new_apps_heading">Newly Downloaded Apps</string>
+    <string name="ios_hub_new_apps_add">Add to Home Screen</string>
+    <string name="ios_hub_new_apps_footer">When off, new apps appear only in the App Library.</string>
+    <string name="ios_hub_app_library_heading">App Library</string>
+    <string name="ios_hub_app_library_swipe">Open by Swiping Past the Last Page</string>
+    <string name="ios_hub_app_library_swipe_footer">When on, swiping left past the last Home Screen page opens the App Library. When off, the last page just bounces and nothing opens; swiping up on the Home Screen still opens the App Library.</string>
+    <string name="ios_hub_advanced">Show Advanced Options</string>
+    <string name="ios_hub_advanced_footer">Extra layout options for the Home Screen, App Library, Dock and Folders. Most people never need these, and some change Orchard\'s look.</string>
+    <string name="ios_hub_launcher_appearance">Icons &amp; Appearance</string>
+    <string name="ios_hub_home_screen_footer">Icon style and shape, colors, fonts and notification dots are under Icons &amp; Appearance.</string>
+
+    <!-- Orchard (launcher) sub-screen -->
+    <string name="ios_hub_orchard_backup">Backup</string>
+    <string name="ios_hub_debug_menu">Debug Menu</string>
+    <string name="ios_hub_set_default_home">Set as Default Home App</string>
+    <string name="ios_hub_switch_back_home">Switch Back to Android Home Screen</string>
+    <string name="ios_hub_switch_back_home_subtitle">Opens Android\'s Home app setting, where you can choose the phone\'s own home screen again.</string>
+    <!-- Orchard: status bar + wallpaper rows in "Home Screen & App Library". -->
+    <string name="ios_hub_status_bar_heading">Status Bar</string>
+    <string name="ios_hub_wallpaper_heading">Wallpaper</string>
+    <string name="ios_hub_wallpaper_footer">Orchard\'s dynamic wallpaper drifts gently and matches the frosted Dock and Search button. Pick a look, then tap \"Use Dynamic Wallpaper\".</string>
+    <string name="ios_hub_wallpaper_selected">Selected</string>
+    <string name="ios_hub_wallpaper_use_dynamic">Use Dynamic Wallpaper</string>
+    <string name="ios_hub_today_view">Today View</string>
+    <string name="ios_hub_today_view_footer">Swipe right on the first Home Screen page to see your widgets.</string>
+</resources>

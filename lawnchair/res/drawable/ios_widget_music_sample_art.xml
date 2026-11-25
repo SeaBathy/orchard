@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample album art of the Music widget previews (layout/ios_widget_music*_preview.xml). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group android:translateX="0" android:translateY="0" android:scaleX="1" android:scaleY="1">
+        <path android:pathData="M8,0 H56 A8,8 0 0 1 64,8 V56 A8,8 0 0 1 56,64 H8 A8,8 0 0 1 0,56 V8 A8,8 0 0 1 8,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startColor="#FF1B2F5E" android:endColor="#FF4F7BC0" android:startX="0" android:startY="0" android:endX="0" android:endY="64" android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFF7E7A6" android:pathData="M40,12 A10,10 0 1 1 40,32 A10,10 0 1 1 40,12 Z" />
+        <path android:fillColor="#FF2A477F" android:pathData="M44,10 A9,9 0 1 1 44,28 A9,9 0 1 1 44,10 Z" />
+        <path android:fillColor="#9978A6E0" android:pathData="M0,46 C14,40 26,50 40,45 C50,42 58,44 64,46 V56 A8,8 0 0 1 56,64 H8 A8,8 0 0 1 0,56 Z" />
+    </group>
+</vector>

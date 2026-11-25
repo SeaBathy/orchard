@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small Favorites widget (app.lawnchair.ios.widgets.IosContactsWidgetProvider): four
+     people. Contact changes are picked up live while the widget exists (content observer); the
+     3 hour update is only a fallback that re-arms the observer after a process restart.
+     Configuration is optional (API 31+, and the launcher also honours it from API 28): the widget
+     is added right away showing the favorites (starred contacts), or "Tap to choose people" while
+     contacts access is missing; the people picker opens when it's tapped or reconfigured. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="app.lawnchair.ios.widgets.IosContactsConfigActivity"
+    android:description="@string/ios_widget_contacts_description"
+    android:initialLayout="@layout/ios_widget_contacts"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_contacts_preview"
+    android:previewLayout="@layout/ios_widget_contacts_preview"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="10800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

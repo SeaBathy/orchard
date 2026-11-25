@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reference home screen icon customization (app.lawnchair.ios.IosIconAppearance) -->
+<resources>
+    <!-- Settings > Home Screen & App Library > Customize -->
+    <string name="ios_icon_customize_heading">Customize</string>
+    <string name="ios_icon_customize_description">Large icons hide the app names on the Home Screen and in the Dock. Dark, Tinted and Clear restyle every app icon, including apps without their own dark or tinted icon. Material You themed icons take priority while they are turned on.</string>
+    <string name="ios_icon_size_small">Small</string>
+    <string name="ios_icon_size_large">Large</string>
+    <string name="ios_icon_appearance_light">Light</string>
+    <string name="ios_icon_appearance_dark">Dark</string>
+    <string name="ios_icon_appearance_automatic">Automatic</string>
+    <string name="ios_icon_appearance_tinted">Tinted</string>
+    <string name="ios_icon_appearance_clear">Clear</string>
+    <string name="ios_icon_tint_hue">Color</string>
+    <string name="ios_icon_tint_brightness">Brightness</string>
+</resources>

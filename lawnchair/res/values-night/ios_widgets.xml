@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard home screen widgets: dark mode colours. -->
+<resources>
+    <color name="ios_widget_background">#FF1C1C1E</color>
+    <color name="ios_widget_label">#FFFFFFFF</color>
+    <color name="ios_widget_secondary_label">#99EBEBF5</color>
+    <color name="ios_widget_clock_face">#FF000000</color>
+    <color name="ios_widget_clock_ticks">#FF636366</color>
+    <color name="ios_widget_battery_track">#FF3A3A3C</color>
+    <color name="ios_widget_red">#FFFF453A</color>
+    <color name="ios_widget_orange">#FFFF9F0A</color>
+    <color name="ios_widget_green">#FF30D158</color>
+</resources>

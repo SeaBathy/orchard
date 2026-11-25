@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play (white, rounded triangle). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="false"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,5.5 C8,4.7 8.9,4.2 9.6,4.6 L19.2,10.9 C19.8,11.3 19.8,12.7 19.2,13.1 L9.6,19.4 C8.9,19.8 8,19.3 8,18.5 Z" />
+</vector>

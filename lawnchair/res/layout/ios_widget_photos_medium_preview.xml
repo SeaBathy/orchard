@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview (API 31+) of the medium Photos widget: ios_widget_photos_medium.xml
+     showing a sample landscape. Keep the two in sync. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ios_widget_card_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_card_bounds_medium"
+        android:visibility="invisible" />
+
+    <FrameLayout
+        android:id="@android:id/background"
+        style="@style/ios_widget_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@id/ios_widget_card_bounds"
+        android:layout_alignTop="@id/ios_widget_card_bounds"
+        android:layout_alignEnd="@id/ios_widget_card_bounds"
+        android:layout_alignBottom="@id/ios_widget_card_bounds"
+        android:padding="0dp">
+
+        <ImageView
+            android:id="@+id/ios_widget_photos_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ios_widget_photos_sample" />
+
+        <ImageView
+            android:id="@+id/ios_widget_photos_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/ios_widget_photos_scrim" />
+
+        <LinearLayout
+            android:id="@+id/ios_widget_photos_caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:padding="@dimen/ios_widget_photos_caption_padding">
+
+            <TextView
+                android:id="@+id/ios_widget_photos_title"
+                style="@style/ios_widget_photos_caption_title"
+                android:text="@string/ios_widget_photos_featured" />
+
+            <TextView
+                android:id="@+id/ios_widget_photos_date"
+                style="@style/ios_widget_photos_caption_date"
+                android:text="@string/ios_widget_photos_sample_date" />
+        </LinearLayout>
+    </FrameLayout>
+</RelativeLayout>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard Today View: the widgets page left of the first home page (app.lawnchair.ios.today). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Accessibility pane title of the Today View -->
+    <string name="ios_today_title">Today View</string>
+    <!-- The search field at the top of the Today View -->
+    <string name="ios_today_search">Search</string>
+    <!-- Pill at the bottom of the Today View that enters edit mode -->
+    <string name="ios_today_edit">Edit</string>
+    <!-- Pill that leaves edit mode -->
+    <string name="ios_today_done">Done</string>
+    <!-- Button on a widget that still has to be allowed by the system -->
+    <string name="ios_today_add">Add</string>
+    <!-- Edit mode pill opening the widget gallery, and the gallery's title -->
+    <string name="ios_today_add_widget">Add Widget</string>
+    <!-- Content description of a widget placeholder, e.g. "Add Batteries widget" -->
+    <string name="ios_today_add_widget_description">Add <xliff:g id="widget" example="Batteries">%1$s</xliff:g> widget</string>
+    <!-- Closes the widget gallery -->
+    <string name="ios_today_cancel">Cancel</string>
+    <!-- Long-press menu of a widget -->
+    <string name="ios_today_edit_widgets">Edit Widgets</string>
+    <string name="ios_today_remove_widget">Remove Widget</string>
+    <!-- Card shown in place of a widget whose app is gone or unavailable -->
+    <string name="ios_today_widget_unavailable">Widget unavailable</string>
+    <!-- Widget sizes in the gallery -->
+    <string name="ios_today_size_small">Small</string>
+    <string name="ios_today_size_medium">Medium</string>
+    <string name="ios_today_size_large">Large</string>
+    <string name="ios_today_size_wide">Wide</string>
+    <!-- Gallery row subtitle, e.g. "Clock · Medium" -->
+    <string name="ios_today_widget_subtitle"><xliff:g id="app" example="Clock">%1$s</xliff:g> · <xliff:g id="size" example="Medium">%2$s</xliff:g></string>
+    <!-- Toast when a widget couldn't be added -->
+    <string name="ios_today_add_failed">Couldn\'t add the widget</string>
+    <!-- Shown in the gallery when no widgets are installed -->
+    <string name="ios_today_no_widgets">No widgets available</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard Switches: a tiny companion to the Orchard launcher.
+
+  Android only lets apps built for Android 9 or older switch Wi-Fi with one call, and only apps
+  built for Android 12 or older switch Bluetooth. Orchard itself is built for current Android, so
+  it can't. This helper is built for Android 9 (targetSdkVersion 28) and does those two things when
+  Orchard asks. It has no screen, no internet access, and only listens to apps signed with the same
+  key as itself (the "signature" permission below), i.e. Orchard.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.orchard.switches"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <permission
+        android:name="app.orchard.switches.permission.SWITCH"
+        android:protectionLevel="signature" />
+
+    <application
+        android:label="Orchard Switches"
+        android:allowBackup="false"
+        android:hasCode="true">
+        <receiver
+            android:name=".SwitchReceiver"
+            android:exported="true"
+            android:permission="app.orchard.switches.permission.SWITCH">
+            <intent-filter>
+                <action android:name="app.orchard.switches.SET" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

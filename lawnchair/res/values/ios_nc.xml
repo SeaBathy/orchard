@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard Notification Center over the home screen (Orchard), pulled down by a swipe from the
+  top left. See app.lawnchair.ios.notifications.NotificationCenterView.
+-->
+<resources>
+    <!-- Section header above the notifications, with the "×" / "Clear" button -->
+    <string name="ios_nc_title">Notification Center</string>
+    <string name="ios_nc_clear">Clear</string>
+    <string name="ios_nc_clear_all">Clear all notifications</string>
+    <!-- Shown when there are no notifications -->
+    <string name="ios_nc_no_older">No Older Notifications</string>
+
+    <!-- App stacks -->
+    <string name="ios_nc_show_less">Show less</string>
+    <plurals name="ios_nc_more_notifications">
+        <item quantity="one">%1$d more notification</item>
+        <item quantity="other">%1$d more notifications</item>
+    </plurals>
+
+    <!-- Buttons revealed by swiping a notification left, and the Options menu -->
+    <string name="ios_nc_options">Options</string>
+    <string name="ios_nc_snooze_hour">Snooze for 1 Hour</string>
+    <string name="ios_nc_view_settings">View Settings</string>
+
+    <!-- Inline reply under a long-pressed notification -->
+    <string name="ios_nc_reply_hint">Reply</string>
+    <string name="ios_nc_send">Send</string>
+
+    <!-- Relative times, top right of a notification -->
+    <string name="ios_nc_time_now">now</string>
+    <string name="ios_nc_time_minutes">%1$dm ago</string>
+    <string name="ios_nc_time_hours">%1$dh ago</string>
+    <string name="ios_nc_time_yesterday">Yesterday</string>
+
+    <!-- Card shown instead of the notifications while notification access is missing.
+         %1$s is the app name. -->
+    <string name="ios_nc_access_title">Allow Notification Access</string>
+    <string name="ios_nc_access_text">To show your notifications here, %1$s needs notification access. They never leave your phone.</string>
+    <string name="ios_nc_access_allow">Open Settings</string>
+    <string name="ios_nc_access_not_now">Not Now</string>
+    <!-- Small link on the same card once "Not Now" was chosen before: turns the reference Notification
+         Center off and opens Android's notification shade. -->
+    <string name="ios_nc_use_android">Use Android\'s Notifications</string>
+    <string name="ios_nc_use_android_toast">Android\'s notification shade opens from now on. You can switch back with \"Use Orchard Notification Center\" in Settings.</string>
+
+    <!-- Card shown while notification dots (which the notification listener depends on) are off.
+         %1$s is the app name. -->
+    <string name="ios_nc_dots_title">Turn On Notification Dots</string>
+    <string name="ios_nc_dots_text">%1$s receives notifications together with notification dots. Turn notification dots on to see your notifications here.</string>
+
+    <!-- Settings switch in Home Screen &amp; App Library (preference iosNotificationCenter) -->
+    <string name="ios_nc_pref_label">Use Orchard Notification Center</string>
+    <string name="ios_nc_pref_description">Swipe down from the top of the Home Screen (anywhere except the top-right corner) to see your notifications. When off, the Android notification shade opens instead.</string>
+</resources>

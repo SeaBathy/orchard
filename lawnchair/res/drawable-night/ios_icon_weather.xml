@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard icon theme: weather, dark mode (reference style). Original artwork. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ios_icon_bgd_dark" />
+    <foreground android:drawable="@drawable/ios_icon_fgd_weather" />
+</adaptive-icon>

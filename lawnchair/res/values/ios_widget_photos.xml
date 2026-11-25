@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard Photos widgets (app.lawnchair.ios.widgets.IosPhotosWidgetProvider and
+     IosPhotosMediumWidgetProvider): a "Featured Photo" from the phone's pictures that changes
+     every few hours. Photo access is asked by IosPhotosPermissionActivity, only when the user
+     taps the widget (or edits it). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Widget picker labels and descriptions -->
+    <string name="ios_widget_photos_label">Photos</string>
+    <string name="ios_widget_photos_description">A featured photo from your library that changes throughout the day.</string>
+    <string name="ios_widget_photos_medium_description">A large featured photo from your library that changes throughout the day.</string>
+
+    <!-- Widget states -->
+    <!-- Shown while the app can't read photos (or no photo was selected for it); tapping asks for access -->
+    <string name="ios_widget_photos_choose">Tap to choose photos</string>
+    <!-- Shown when the phone has no photos yet -->
+    <string name="ios_widget_photos_empty">No Photos</string>
+    <!-- Caption of the photo -->
+    <string name="ios_widget_photos_featured">Featured Photo</string>
+    <!-- Caption of a photo taken on today's date in an earlier year -->
+    <string name="ios_widget_photos_on_this_day">On This Day</string>
+    <!-- Content description of the photo, e.g. "Featured Photo, June 14, 2021" -->
+    <string name="ios_widget_photos_content_description"><xliff:g id="caption" example="Featured Photo">%1$s</xliff:g>, <xliff:g id="date" example="June 14, 2021">%2$s</xliff:g></string>
+
+    <!-- Widget previews (picker only) -->
+    <string name="ios_widget_photos_sample_date" translatable="false">June 14, 2021</string>
+
+    <dimen name="ios_widget_photos_caption_padding">14dp</dimen>
+    <dimen name="ios_widget_photos_title_text_size">16sp</dimen>
+    <dimen name="ios_widget_photos_date_text_size">14sp</dimen>
+    <dimen name="ios_widget_photos_glyph_size">52dp</dimen>
+    <dimen name="ios_widget_photos_message_text_size">16sp</dimen>
+
+    <style name="ios_widget_photos_caption_title">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:shadowColor">#66000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">@dimen/ios_widget_photos_title_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ios_widget_photos_caption_date">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:shadowColor">#66000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:textColor">#E6FFFFFF</item>
+        <item name="android:textSize">@dimen/ios_widget_photos_date_text_size</item>
+    </style>
+</resources>

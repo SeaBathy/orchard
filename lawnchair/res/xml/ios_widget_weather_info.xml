@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small Weather widget (app.lawnchair.ios.widgets.IosWeatherWidgetProvider).
+     No updatePeriodMillis: the provider refreshes itself with an inexact, non-wakeup alarm
+     (at most hourly) while weather widgets exist.
+     Configuration is optional (API 31+, and the launcher also honours it from API 28): the widget
+     is added right away showing "Tap to set location" (or the last chosen location) and the
+     location screen opens when it's tapped or reconfigured. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="app.lawnchair.ios.widgets.IosWeatherConfigActivity"
+    android:description="@string/ios_widget_weather_description"
+    android:initialLayout="@layout/ios_widget_weather"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_weather_preview"
+    android:previewLayout="@layout/ios_widget_weather_preview"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

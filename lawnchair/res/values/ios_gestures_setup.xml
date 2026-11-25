@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Swipe Gestures": setting up Orchard's accessibility service so Control Center and Notification
+  Center open from the very top edge of the screen (app.lawnchair.ios.system.OrchardGestureSetup).
+  Shown in the first-run onboarding, as a one-time tip, and in Settings > Control Center.
+  %1$s in the messages below is the service's name in Android's Accessibility settings
+  (ios_system_accessibility_label, "Orchard Lock Screen & Gestures").
+-->
+<resources>
+    <string name="ios_gestures_title">Swipe Gestures</string>
+    <string name="ios_gestures_intro_message">Turn this on so swiping down from the top of the screen opens Control Center and Notification Center, on the Home Screen and in apps.\n\nOn the next screen, tap \"%1$s\" and turn it on. Orchard can\'t see your screen or what you type.</string>
+    <string name="ios_gestures_set_up">Set Up</string>
+    <string name="ios_gestures_not_now">Not Now</string>
+
+    <string name="ios_gestures_turn_on_title">Turn On Swipe Gestures</string>
+    <string name="ios_gestures_turn_on_message">On the next screen, tap \"%1$s\" (it may be listed under Downloaded apps or Installed apps) and turn it on. Orchard can\'t see your screen or what you type.</string>
+    <string name="ios_gestures_open_accessibility">Open Accessibility Settings</string>
+
+    <!-- Back in Orchard with the service still off, on Android 13+ for an app installed from a file. -->
+    <string name="ios_gestures_restricted_title">Restricted Setting?</string>
+    <string name="ios_gestures_restricted_message">If Android said the setting is restricted, allow it once:\n\n1. Tap Open App Info.\n2. Tap ⋮ in the top-right corner.\n3. Tap Allow restricted settings and confirm.\n4. Come back here and turn Orchard on.</string>
+    <string name="ios_gestures_open_app_info">Open App Info</string>
+    <string name="ios_gestures_try_again">Try Again</string>
+
+    <!-- Back from App info. -->
+    <string name="ios_gestures_again_title">Almost There</string>
+    <string name="ios_gestures_again_message">Now open Accessibility again, tap \"%1$s\" and turn it on.</string>
+
+    <string name="ios_gestures_not_yet_title">Not Turned On Yet</string>
+    <string name="ios_gestures_not_yet_message">Orchard\'s switch in Accessibility is still off. You can set it up any time in Settings › Control Center › Swipe Gestures.</string>
+
+    <!-- Android switched the service off by itself: said on the Home Screen, at most once a day. -->
+    <string name="ios_gestures_off_title">Swipe Gestures Are Off</string>
+    <string name="ios_gestures_off_message">Android turned them off. Until they are back on, swiping down from the top inside apps opens Android\'s own panels instead of Control Center and Notification Center.</string>
+    <string name="ios_gestures_off_turn_on">Turn On</string>
+
+    <string name="ios_gestures_all_set_title">All Set</string>
+    <string name="ios_gestures_all_set_message">Swipe down from the top-right corner for Control Center, or from anywhere else along the top for Notification Center, on the Home Screen and in apps.</string>
+    <string name="ios_gestures_ok">OK</string>
+
+    <!-- One-time tip after Android's own shade took a swipe from the very top of the Home Screen. -->
+    <string name="ios_gestures_top_tip_title">Swipe from the Very Top</string>
+    <string name="ios_gestures_top_tip_message">Android\'s own notification shade took that swipe. Start just below the top edge, or turn on Swipe Gestures to open Control Center and Notification Center right from the top, also in apps.</string>
+    <string name="ios_gestures_top_tip_set_up">Set Up Swipe Gestures</string>
+
+    <!-- Settings > Control Center: the row at the top. -->
+    <string name="ios_gestures_row_on">On</string>
+    <string name="ios_gestures_row_off">Off</string>
+    <string name="ios_gestures_row_footer_off">Recommended. Lets you swipe down from the very top edge for Control Center and Notification Center, on the Home Screen and in apps. Without it, start your swipe just below the top edge of the Home Screen.</string>
+    <string name="ios_gestures_row_footer_on">Swipe down from the top-right corner for Control Center, or anywhere else along the top for Notification Center, on the Home Screen and in apps.</string>
+</resources>

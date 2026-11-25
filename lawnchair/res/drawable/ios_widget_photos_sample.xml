@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample "photo" of the Photos widget previews (layout/ios_widget_photos*_preview.xml). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="340dp"
+    android:height="340dp"
+    android:viewportWidth="340"
+    android:viewportHeight="340">
+    <path android:pathData="M0,0 H340 V340 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startColor="#FF3F7FD0" android:endColor="#FFF6C08A" android:startX="0" android:startY="0" android:endX="0" android:endY="280" android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFE9A8" android:pathData="M230,116 A34,34 0 1 1 230,184 A34,34 0 1 1 230,116 Z" />
+    <path android:fillColor="#FF7C8DB8" android:pathData="M0,228 L58,168 L104,204 L168,138 L232,200 L282,162 L340,214 L340,340 L0,340 Z" />
+    <path android:fillColor="#FF4C7A62" android:pathData="M0,256 C62,226 122,246 172,262 C232,280 292,244 340,252 L340,340 L0,340 Z" />
+    <path android:fillColor="#FF2F5644" android:pathData="M0,298 C92,282 202,308 340,292 L340,340 L0,340 Z" />
+</vector>

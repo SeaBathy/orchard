@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard medium digital clock widget (4x2): big time + date line.
+     TextClock follows the system 12/24-hour setting by itself. The date pattern is replaced
+     in code with the best localized "EEEE, MMMM d" pattern for the current locale.
+
+     The root is transparent with no padding; the card (@android:id/background) keeps the 2.1:1
+     proportions of a reference medium widget: it is aligned to the invisible ios_widget_card_bounds
+     view, an adjustViewBounds ImageView with a huge 2.1:1 drawable that measures to the largest
+     such box that fits and is centred. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ios_widget_card_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_widget_card_bounds_medium"
+        android:visibility="invisible" />
+
+    <LinearLayout
+        android:id="@android:id/background"
+        style="@style/ios_widget_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@id/ios_widget_card_bounds"
+        android:layout_alignTop="@id/ios_widget_card_bounds"
+        android:layout_alignEnd="@id/ios_widget_card_bounds"
+        android:layout_alignBottom="@id/ios_widget_card_bounds"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextClock
+            android:id="@+id/ios_widget_clock_time"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="@dimen/ios_widget_clock_time_max_text_size"
+            android:autoSizeMinTextSize="@dimen/ios_widget_clock_time_min_text_size"
+            android:autoSizeStepGranularity="2sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif"
+            android:format12Hour="h:mm"
+            android:format24Hour="H:mm"
+            android:gravity="start|bottom"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/ios_widget_label" />
+
+        <TextClock
+            android:id="@+id/ios_widget_clock_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:format12Hour="EEEE, MMMM d"
+            android:format24Hour="EEEE, MMMM d"
+            android:maxLines="1"
+            android:textColor="@color/ios_widget_secondary_label"
+            android:textSize="@dimen/ios_widget_clock_date_text_size" />
+    </LinearLayout>
+</RelativeLayout>

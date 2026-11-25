@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard Weather widgets (app.lawnchair.ios.widgets.IosWeatherWidgetProvider and
+     IosWeatherMediumWidgetProvider) and their location screen (IosWeatherConfigActivity).
+     Forecasts come from Open-Meteo (no API key, no account). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Widget picker labels and descriptions -->
+    <string name="ios_widget_weather_label">Weather</string>
+    <string name="ios_widget_weather_description">See the current conditions and temperature for a location.</string>
+    <string name="ios_widget_weather_medium_description">See the current conditions and the next hours\' forecast for a location.</string>
+
+    <!-- Weather widget -->
+    <!-- City name shown when the widget follows the device's location -->
+    <string name="ios_widget_weather_my_location">My Location</string>
+    <!-- Shown by a weather widget that has no location yet -->
+    <string name="ios_widget_weather_set_location">Tap to set location</string>
+    <!-- Shown while the first forecast for a location is being downloaded -->
+    <string name="ios_widget_weather_updating">Updating…</string>
+    <!-- Shown when there is no forecast for the location (e.g. offline since it was added) -->
+    <string name="ios_widget_weather_unavailable">Weather unavailable</string>
+    <!-- Today's high and low temperatures, e.g. "H:24° L:15°" -->
+    <string name="ios_widget_weather_high_low">H:<xliff:g id="high" example="24°">%1$s</xliff:g> L:<xliff:g id="low" example="15°">%2$s</xliff:g></string>
+    <!-- First column of the hourly forecast: the current conditions -->
+    <string name="ios_widget_weather_now">Now</string>
+    <string name="ios_widget_weather_no_temperature" translatable="false">--</string>
+
+    <!-- Widget previews (picker only) -->
+    <string name="ios_widget_weather_sample_city" translatable="false">Cupertino</string>
+    <string name="ios_widget_weather_sample_temperature" translatable="false">21°</string>
+    <string name="ios_widget_weather_sample_high_low" translatable="false">H:24° L:15°</string>
+    <string name="ios_widget_weather_sample_hour_1" translatable="false">1PM</string>
+    <string name="ios_widget_weather_sample_hour_2" translatable="false">2PM</string>
+    <string name="ios_widget_weather_sample_hour_3" translatable="false">3PM</string>
+    <string name="ios_widget_weather_sample_hour_4" translatable="false">4PM</string>
+    <string name="ios_widget_weather_sample_hour_5" translatable="false">5PM</string>
+    <string name="ios_widget_weather_sample_temp_1" translatable="false">22°</string>
+    <string name="ios_widget_weather_sample_temp_2" translatable="false">23°</string>
+    <string name="ios_widget_weather_sample_temp_3" translatable="false">24°</string>
+    <string name="ios_widget_weather_sample_temp_4" translatable="false">23°</string>
+    <string name="ios_widget_weather_sample_temp_5" translatable="false">20°</string>
+
+    <!-- Weather conditions (WMO weather codes as reported by Open-Meteo) -->
+    <string name="ios_weather_condition_sunny">Sunny</string>
+    <string name="ios_weather_condition_clear">Clear</string>
+    <string name="ios_weather_condition_mostly_sunny">Mostly Sunny</string>
+    <string name="ios_weather_condition_mostly_clear">Mostly Clear</string>
+    <string name="ios_weather_condition_partly_cloudy">Partly Cloudy</string>
+    <string name="ios_weather_condition_cloudy">Cloudy</string>
+    <string name="ios_weather_condition_foggy">Foggy</string>
+    <string name="ios_weather_condition_drizzle">Drizzle</string>
+    <string name="ios_weather_condition_freezing_drizzle">Freezing Drizzle</string>
+    <string name="ios_weather_condition_rain">Rain</string>
+    <string name="ios_weather_condition_heavy_rain">Heavy Rain</string>
+    <string name="ios_weather_condition_freezing_rain">Freezing Rain</string>
+    <string name="ios_weather_condition_showers">Showers</string>
+    <string name="ios_weather_condition_flurries">Flurries</string>
+    <string name="ios_weather_condition_snow">Snow</string>
+    <string name="ios_weather_condition_heavy_snow">Heavy Snow</string>
+    <string name="ios_weather_condition_snow_showers">Snow Showers</string>
+    <string name="ios_weather_condition_thunderstorms">Thunderstorms</string>
+    <string name="ios_weather_condition_windy">Windy</string>
+
+    <!-- Location screen (opened when adding / tapping an unconfigured widget, or to edit it) -->
+    <string name="ios_weather_config_title">Weather</string>
+    <string name="ios_weather_config_cancel">Cancel</string>
+    <string name="ios_weather_config_done">Done</string>
+    <string name="ios_weather_config_location_header">Location</string>
+    <string name="ios_weather_config_use_current_location">Use Current Location</string>
+    <string name="ios_weather_config_privacy">Only your approximate location, rounded to about 1 km, is sent to Open-Meteo to get the forecast.</string>
+    <string name="ios_weather_config_search_hint">Search for a City</string>
+    <!-- Content description of the button clearing the city search field -->
+    <string name="ios_weather_config_search_clear">Clear</string>
+    <string name="ios_weather_config_searching">Searching…</string>
+    <string name="ios_weather_config_no_results">No Results</string>
+    <string name="ios_weather_config_search_failed">Couldn\'t search for cities. Check your internet connection.</string>
+    <string name="ios_weather_config_location_unavailable">Couldn\'t determine your location. Try again in a moment, or search for your city instead.</string>
+    <string name="ios_weather_config_location_off">Location is turned off.</string>
+    <string name="ios_weather_config_permission_denied">Location access wasn\'t allowed.</string>
+    <string name="ios_weather_config_permission_blocked">Location access is turned off for this app.</string>
+    <string name="ios_weather_config_open_settings">Open Settings</string>
+    <string name="ios_weather_config_units_header">Temperature</string>
+    <string name="ios_weather_config_celsius" translatable="false">°C</string>
+    <string name="ios_weather_config_fahrenheit" translatable="false">°F</string>
+    <string name="ios_weather_config_attribution">Weather data by Open-Meteo.com</string>
+
+    <!-- Dimensions -->
+    <dimen name="ios_widget_weather_city_text_size">15sp</dimen>
+    <dimen name="ios_widget_weather_temperature_text_size">44sp</dimen>
+    <dimen name="ios_widget_weather_temperature_min_text_size">24sp</dimen>
+    <dimen name="ios_widget_weather_medium_temperature_text_size">38sp</dimen>
+    <dimen name="ios_widget_weather_detail_text_size">13sp</dimen>
+    <dimen name="ios_widget_weather_icon_size">18dp</dimen>
+    <dimen name="ios_widget_weather_hour_text_size">11sp</dimen>
+    <dimen name="ios_widget_weather_hour_temperature_text_size">13sp</dimen>
+    <dimen name="ios_widget_weather_hour_icon_size">18dp</dimen>
+    <dimen name="ios_widget_weather_medium_padding">14dp</dimen>
+
+    <!-- One column of the medium widget's hourly forecast: hour, icon, temperature. -->
+    <style name="ios_widget_weather_hour">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="ios_widget_weather_hour_time">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">#E6FFFFFF</item>
+        <item name="android:textSize">@dimen/ios_widget_weather_hour_text_size</item>
+    </style>
+
+    <style name="ios_widget_weather_hour_icon">
+        <item name="android:layout_width">@dimen/ios_widget_weather_hour_icon_size</item>
+        <item name="android:layout_height">@dimen/ios_widget_weather_hour_icon_size</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="ios_widget_weather_hour_temperature">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">@dimen/ios_widget_weather_hour_temperature_text_size</item>
+    </style>
+</resources>

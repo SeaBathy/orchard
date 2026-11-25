@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard small Smart Stack (app.lawnchair.ios.widgets.IosSmartStackWidgetProvider): Orchard's
+     own widgets in one 2x2 widget. On Orchard's home screen and Today View the launcher draws it
+     itself (IosSmartStackView: vertical swipes, page dots, Smart Rotate); other hosts get the
+     current widget as plain RemoteViews. Resizable (2x2 / 4x2 / 4x4 in edit mode). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ios_widget_smart_stack_description"
+    android:initialLayout="@layout/ios_widget_smart_stack_preview"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_weather_preview"
+    android:previewLayout="@layout/ios_widget_smart_stack_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

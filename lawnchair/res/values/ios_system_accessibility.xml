@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard's accessibility service (app.lawnchair.ios.system.OrchardAccessibilityService).
+     Shown by Android in Settings > Accessibility. -->
+<resources>
+    <string name="ios_system_accessibility_label">Orchard Lock Screen &amp; Gestures</string>
+    <string name="ios_system_accessibility_summary">Shows Orchard\'s lock screen, Control Center and Notification Center from the top edge in any app</string>
+    <string name="ios_system_accessibility_description">Orchard uses this only to show its lock screen when the screen turns off and, if you use them, for swipe gestures from the screen edges (Control Center and Notification Center, also over other apps) for the Screenshot and Lock Screen controls in Control Center, and to press Android\'s own Wi‑Fi, Bluetooth, Mobile Data and Airplane Mode switches when you tap them in Control Center.\n\nOrchard doesn\'t read your apps or what you type, gets no events from other apps, and nothing leaves your phone. Only in the moment you tap one of those four switches does it look at Android\'s own switch for it, to press it for you. A tap on the very top of the screen is passed on to Android (for example to return to a phone call). The thin strips at the top edge only notice touches on themselves. Unlocking always goes through Android\'s own lock screen, so your PIN, pattern, password, fingerprint or face unlock keep protecting your phone.</string>
+</resources>

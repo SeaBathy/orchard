@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Orchard Spotlight search over the home screen (Orchard), opened by swiping down on the home
+  screen or tapping the "Search" pill. See app.lawnchair.ios.spotlight.SpotlightView.
+-->
+<resources>
+    <!-- Search field at the top -->
+    <string name="ios_spotlight_search_hint">Search</string>
+    <string name="ios_spotlight_cancel">Cancel</string>
+    <string name="ios_spotlight_clear">Clear text</string>
+
+    <!-- Section headers (shown in capitals) -->
+    <string name="ios_spotlight_section_suggestions">Suggestions</string>
+    <string name="ios_spotlight_section_top_hit">Top Hit</string>
+    <string name="ios_spotlight_section_applications">Applications</string>
+    <string name="ios_spotlight_section_settings">Settings</string>
+    <string name="ios_spotlight_section_contacts">Contacts</string>
+    <string name="ios_spotlight_section_search_web">Search Web</string>
+
+    <!-- Subtitle of an app shown as the top hit -->
+    <string name="ios_spotlight_kind_app">Application</string>
+    <!-- Subtitle of the first "Search Web" row. %1$s is the search engine, e.g. "Google". -->
+    <string name="ios_spotlight_search_web_with">Search with %1$s</string>
+
+    <!-- Recent searches, shown while the search field is empty -->
+    <string name="ios_spotlight_section_recent_searches">Recent Searches</string>
+    <!-- Text button at the end of the "Recent Searches" header that forgets them -->
+    <string name="ios_spotlight_recent_clear">Clear</string>
+
+    <!-- Contacts: row shown (until dismissed) while Spotlight may not read contacts -->
+    <string name="ios_spotlight_contacts_allow">Allow Contacts in Search</string>
+    <string name="ios_spotlight_contacts_allow_summary">Find people and call or message them from here</string>
+    <!-- Accessibility label of the × that hides the "Allow Contacts in Search" row for good -->
+    <string name="ios_spotlight_contacts_not_now">Not Now</string>
+    <!-- Round buttons of a contact row (accessibility labels) -->
+    <string name="ios_spotlight_contact_call">Call</string>
+    <string name="ios_spotlight_contact_message">Message</string>
+    <!-- Subtitle of a contact shown as the top hit when it has no phone number -->
+    <string name="ios_spotlight_kind_contact">Contact</string>
+
+    <!-- Calculator / unit conversion top hit. %1$s is the result, e.g. "45" or "6.21 miles". -->
+    <string name="ios_spotlight_answer_result">= %1$s</string>
+    <!-- Accessibility label of the copy icon on the calculator / conversion top hit -->
+    <string name="ios_spotlight_copy">Copy</string>
+    <!-- Toast after tapping a calculator / conversion result -->
+    <string name="ios_spotlight_copied">Copied</string>
+</resources>

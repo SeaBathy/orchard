@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard medium Smart Stack (app.lawnchair.ios.widgets.IosSmartStackMediumWidgetProvider):
+     the wide (4x2) variant of ios_widget_smart_stack_info.xml, showing the medium widgets. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ios_widget_smart_stack_medium_description"
+    android:initialLayout="@layout/ios_widget_smart_stack_medium_preview"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_weather_medium_preview"
+    android:previewLayout="@layout/ios_widget_smart_stack_medium_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

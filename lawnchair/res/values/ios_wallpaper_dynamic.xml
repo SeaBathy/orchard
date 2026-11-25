@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Orchard Dynamic" live wallpaper and its palettes (app.lawnchair.ios.wallpaper) -->
+<resources>
+    <string name="ios_wallpaper_dynamic_label">Orchard Dynamic</string>
+    <string name="ios_wallpaper_dynamic_author">Orchard</string>
+    <string name="ios_wallpaper_dynamic_description">Soft, slowly drifting colour fields that follow Light and Dark Mode.</string>
+
+    <!-- Second step of the first-run wallpaper offer (app.lawnchair.ios.IosWallpaper) -->
+    <string name="ios_wallpaper_palette_title">Choose a Look</string>
+    <string name="ios_wallpaper_palette_message">The wallpaper moves gently and follows Light and Dark Mode.</string>
+    <string name="ios_wallpaper_palette_cancel">Cancel</string>
+
+    <string name="ios_wallpaper_palette_blue_purple">Blue &amp; Purple</string>
+    <string name="ios_wallpaper_palette_sunset">Sunset</string>
+    <string name="ios_wallpaper_palette_teal_green">Teal &amp; Green</string>
+    <string name="ios_wallpaper_palette_graphite">Graphite</string>
+</resources>

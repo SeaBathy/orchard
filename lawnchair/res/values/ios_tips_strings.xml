@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First-run gesture tips (app.lawnchair.ios.tips.IosGestureTips) and the Settings row that
+     plays them again. -->
+<resources>
+    <string name="ios_tips_control_center_title">Control Center</string>
+    <string name="ios_tips_control_center_text">Swipe down from the top-right corner of the screen to open Control Center.</string>
+
+    <string name="ios_tips_notifications_title">Notifications</string>
+    <string name="ios_tips_notifications_text">Swipe down from the top of the screen, anywhere except the top-right corner, to see your notifications.</string>
+
+    <string name="ios_tips_search_title">Search</string>
+    <string name="ios_tips_search_text">Swipe down anywhere on the Home Screen to search for apps, contacts and more.</string>
+
+    <string name="ios_tips_today_title">Widgets</string>
+    <string name="ios_tips_today_text">Swipe right on your first Home Screen page to see your widgets in Today View.</string>
+
+    <string name="ios_tips_app_library_title">All Your Apps</string>
+    <string name="ios_tips_app_library_text">Swipe up from the middle of the Home Screen to see all your apps in the App Library. Swiping up from the very bottom edge still takes you Home.</string>
+
+    <!-- "Tip 1 of 4" -->
+    <string name="ios_tips_counter">Tip %1$d of %2$d</string>
+    <string name="ios_tips_next">Next</string>
+    <string name="ios_tips_done">Done</string>
+    <string name="ios_tips_skip">Skip</string>
+
+    <!-- Settings → Orchard -->
+    <string name="ios_tips_settings_title">Show Gesture Tips</string>
+    <string name="ios_tips_settings_subtitle">Learn the swipes for Control Center, search and more</string>
+</resources>

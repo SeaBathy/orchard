@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard context menu: "Edit Stack" (stacked cards, like SF Symbols square.stack). Tinted in
+     code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.6"
+        android:pathData="M7.2,8.6L16.8,8.6A2.4,2.4 0,0 1,19.2 11L19.2,18.6A2.4,2.4 0,0 1,16.8 21L7.2,21A2.4,2.4 0,0 1,4.8 18.6L4.8,11A2.4,2.4 0,0 1,7.2 8.6Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6"
+        android:pathData="M6.8,5.8L17.2,5.8" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6"
+        android:pathData="M8.8,3L15.2,3" />
+</vector>

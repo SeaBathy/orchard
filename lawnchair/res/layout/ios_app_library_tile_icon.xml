@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App Library: a large, label-less app icon inside a category tile
+     (see app.lawnchair.ios.AppLibraryTileView). The size must match IosAppLibrary.TILE_ICON_DP. -->
+<com.android.launcher3.BubbleTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:launcher="http://schemas.android.com/apk/res-auto"
+    style="@style/BaseIcon"
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:includeFontPadding="false"
+    android:padding="0dp"
+    launcher:iconDisplay="all_apps"
+    launcher:iconSizeOverride="64dp" />

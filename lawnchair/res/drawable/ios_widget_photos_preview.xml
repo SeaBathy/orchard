@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview (before API 31) of the small Photos widget: a sample landscape with the
+     caption as bars. API 31+ pickers use layout/ios_widget_photos_preview.xml instead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="170dp"
+    android:height="170dp"
+    android:viewportWidth="170"
+    android:viewportHeight="170">
+    <group>
+        <clip-path android:pathData="M22,0 H148 A22,22 0 0 1 170,22 V148 A22,22 0 0 1 148,170 H22 A22,22 0 0 1 0,148 V22 A22,22 0 0 1 22,0 Z" />
+        <group android:translateX="0" android:translateY="0" android:scaleX="0.5" android:scaleY="0.5">
+            <path android:pathData="M0,0 H340 V340 H0 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:startColor="#FF3F7FD0" android:endColor="#FFF6C08A" android:startX="0" android:startY="0" android:endX="0" android:endY="280" android:type="linear" />
+                </aapt:attr>
+            </path>
+            <path android:fillColor="#FFFFE9A8" android:pathData="M230,116 A34,34 0 1 1 230,184 A34,34 0 1 1 230,116 Z" />
+            <path android:fillColor="#FF7C8DB8" android:pathData="M0,228 L58,168 L104,204 L168,138 L232,200 L282,162 L340,214 L340,340 L0,340 Z" />
+            <path android:fillColor="#FF4C7A62" android:pathData="M0,256 C62,226 122,246 172,262 C232,280 292,244 340,252 L340,340 L0,340 Z" />
+            <path android:fillColor="#FF2F5644" android:pathData="M0,298 C92,282 202,308 340,292 L340,340 L0,340 Z" />
+        </group>
+        <path android:pathData="M0,85 H170 V170 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startColor="#00000000" android:endColor="#73000000" android:startX="0" android:startY="85.0" android:endX="0" android:endY="170" android:type="linear" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18.5,127.5 H89.5 A4.5,4.5 0 0 1 89.5,136.5 H18.5 A4.5,4.5 0 0 1 18.5,127.5 Z" />
+    <path
+        android:fillColor="#D9FFFFFF"
+        android:pathData="M17.5,144.5 H70.5 A3.5,3.5 0 0 1 70.5,151.5 H17.5 A3.5,3.5 0 0 1 17.5,144.5 Z" />
+</vector>

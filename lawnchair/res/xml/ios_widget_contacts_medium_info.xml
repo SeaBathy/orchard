@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard medium Favorites widget (app.lawnchair.ios.widgets.IosContactsMediumWidgetProvider):
+     up to eight people (four larger ones when four or fewer are chosen). Shares the refresh and
+     the people picker of the small one, see ios_widget_contacts_info.xml. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="app.lawnchair.ios.widgets.IosContactsConfigActivity"
+    android:description="@string/ios_widget_contacts_medium_description"
+    android:initialLayout="@layout/ios_widget_contacts_medium"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_contacts_medium_preview"
+    android:previewLayout="@layout/ios_widget_contacts_medium_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="10800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

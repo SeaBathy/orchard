@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row of the Orchard context menu (app.lawnchair.ios.IosContextMenu): the title on the
+     leading side and a 24dp glyph on the trailing side. Used for both the app's own shortcuts
+     (filled in by PopupPopulator) and the system actions. Font, colors, icon tint and the pressed
+     highlight are applied in code, depending on the theme and on the kind of row.
+     No customFontType: Lawnchair's FontManager must not swap the Inter typeface asynchronously. -->
+<com.android.launcher3.shortcuts.DeepShortcutView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:launcher="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/ios_context_menu_row_height">
+
+    <com.android.launcher3.shortcuts.DeepShortcutTextView
+        android:id="@+id/bubble_text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="start|center_vertical"
+        android:textAlignment="viewStart"
+        android:paddingStart="@dimen/ios_context_menu_row_padding"
+        android:paddingEnd="@dimen/ios_context_menu_text_padding_end"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:textSize="@dimen/ios_context_menu_text_size"
+        android:shadowRadius="0"
+        android:defaultFocusHighlightEnabled="false"
+        launcher:layoutHorizontal="true"
+        launcher:iconDisplay="shortcut_popup"
+        launcher:iconSizeOverride="@dimen/ios_context_menu_icon_size" />
+
+    <View
+        android:id="@+id/icon"
+        android:layout_width="@dimen/ios_context_menu_icon_size"
+        android:layout_height="@dimen/ios_context_menu_icon_size"
+        android:layout_marginEnd="@dimen/ios_context_menu_row_padding"
+        android:layout_gravity="end|center_vertical"
+        android:importantForAccessibility="no" />
+</com.android.launcher3.shortcuts.DeepShortcutView>

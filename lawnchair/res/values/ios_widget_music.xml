@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard Music / Now Playing widgets (app.lawnchair.ios.widgets.IosMusicWidgetProvider and
+     IosMusicMediumWidgetProvider). What's playing comes from the active media sessions, which
+     Android only hands out to an enabled notification listener (the launcher's
+     NotificationListener, the same access Control Center and the lock screen use). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Widget picker labels and descriptions -->
+    <string name="ios_widget_music_label">Music</string>
+    <string name="ios_widget_music_description">See what\'s playing and pause or skip songs.</string>
+    <string name="ios_widget_music_medium_description">See what\'s playing, with large buttons to go back, pause or skip.</string>
+
+    <!-- Widget states -->
+    <string name="ios_widget_music_not_playing">Not Playing</string>
+    <!-- Below "Not Playing" when there is a music app to open -->
+    <string name="ios_widget_music_open_app">Tap to open your music</string>
+    <!-- Below "Not Playing" while Orchard can't see media sessions (no notification access) -->
+    <string name="ios_widget_music_grant_access">Tap to allow Orchard to show what\'s playing</string>
+    <string name="ios_widget_music_unknown_title">Unknown Title</string>
+
+    <!-- Content descriptions of the buttons -->
+    <string name="ios_widget_music_play">Play</string>
+    <string name="ios_widget_music_pause">Pause</string>
+    <string name="ios_widget_music_next">Next</string>
+    <string name="ios_widget_music_previous">Previous</string>
+    <!-- Content description of the widget while something plays, e.g. "Now Playing: Yesterday, The Beatles" -->
+    <string name="ios_widget_music_now_playing">Now Playing: <xliff:g id="title" example="Yesterday">%1$s</xliff:g>, <xliff:g id="artist" example="The Beatles">%2$s</xliff:g></string>
+
+    <!-- Widget previews (picker only) -->
+    <string name="ios_widget_music_sample_title" translatable="false">Moon River</string>
+    <string name="ios_widget_music_sample_artist" translatable="false">Audrey Hepburn</string>
+    <string name="ios_widget_music_sample_app" translatable="false">MUSIC</string>
+
+    <!-- Apple Music red (light mode; dark mode in values-night/ios_widget_music.xml) -->
+    <color name="ios_widget_music_accent">#FFFA2D48</color>
+    <!-- Empty album art square -->
+    <color name="ios_widget_music_placeholder">#FFE5E5EA</color>
+    <!-- Card colour while playing a track without artwork (artwork colours replace it) -->
+    <color name="ios_widget_music_default_tint">#FF5A5A64</color>
+
+    <dimen name="ios_widget_music_padding">14dp</dimen>
+    <dimen name="ios_widget_music_button_size">40dp</dimen>
+    <dimen name="ios_widget_music_button_size_medium">46dp</dimen>
+    <dimen name="ios_widget_music_title_text_size">15sp</dimen>
+    <dimen name="ios_widget_music_artist_text_size">13sp</dimen>
+    <dimen name="ios_widget_music_title_text_size_medium">18sp</dimen>
+    <dimen name="ios_widget_music_artist_text_size_medium">15sp</dimen>
+    <dimen name="ios_widget_music_app_text_size">12sp</dimen>
+    <dimen name="ios_widget_music_idle_title_text_size">17sp</dimen>
+    <dimen name="ios_widget_music_idle_subtitle_text_size">14sp</dimen>
+    <dimen name="ios_widget_music_idle_art_size">54dp</dimen>
+
+    <!-- Round translucent play / pause / skip buttons over the artwork-coloured card. -->
+    <style name="ios_widget_music_button">
+        <item name="android:layout_width">@dimen/ios_widget_music_button_size</item>
+        <item name="android:layout_height">@dimen/ios_widget_music_button_size</item>
+        <item name="android:background">@drawable/ios_widget_music_button_bg</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="ios_widget_music_button.Medium">
+        <item name="android:layout_width">@dimen/ios_widget_music_button_size_medium</item>
+        <item name="android:layout_height">@dimen/ios_widget_music_button_size_medium</item>
+        <item name="android:padding">11dp</item>
+    </style>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Never drawn. Source of an invisible adjustViewBounds ImageView that measures to the largest
+     1:1 box fitting the widget, which the card is then aligned to (reference small widgets are square).
+     The size only needs to exceed any real widget size. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="1000dp"
+        android:height="1000dp" />
+    <solid android:color="@android:color/transparent" />
+</shape>

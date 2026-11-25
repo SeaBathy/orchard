@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard medium Weather widget (app.lawnchair.ios.widgets.IosWeatherMediumWidgetProvider):
+     the small widget plus the next hours. Shares the settings, refresh and configuration screen
+     of the small one, see ios_widget_weather_info.xml. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="app.lawnchair.ios.widgets.IosWeatherConfigActivity"
+    android:description="@string/ios_widget_weather_medium_description"
+    android:initialLayout="@layout/ios_widget_weather_medium"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ios_widget_weather_medium_preview"
+    android:previewLayout="@layout/ios_widget_weather_medium_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

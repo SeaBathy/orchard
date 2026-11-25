@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard "Favorites" (contacts) widgets (app.lawnchair.ios.widgets.IosContactsWidgetProvider
+     and IosContactsMediumWidgetProvider), their people picker (IosContactsConfigActivity) and the
+     Call / Message / Video Call sheet opened by tapping a person (IosContactsActionActivity).
+     Text is deliberately large: the widget is meant for people who mostly call a few relatives. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Widget picker labels and descriptions -->
+    <string name="ios_widget_contacts_label">Favorites</string>
+    <string name="ios_widget_contacts_description">Call or message your favorite people with one tap.</string>
+    <string name="ios_widget_contacts_medium_description">Up to eight of your favorite people, one tap away.</string>
+
+    <!-- Widget states -->
+    <!-- Shown while the app isn't allowed to read contacts; tapping opens the people picker -->
+    <string name="ios_widget_contacts_grant_access">Tap to choose people</string>
+    <!-- Shown when no one was chosen and there are no favorites (starred contacts) -->
+    <string name="ios_widget_contacts_no_people">Tap to add your favorite people</string>
+    <!-- Content description of a person on the widget, e.g. "Anna. Call or message" -->
+    <string name="ios_widget_contacts_person_action"><xliff:g id="name" example="Anna">%1$s</xliff:g>. Call or message</string>
+
+    <!-- People picker (configure screen of the widget) -->
+    <string name="ios_widget_contacts_config_title">Favorites</string>
+    <string name="ios_widget_contacts_config_cancel">Cancel</string>
+    <string name="ios_widget_contacts_config_done">Done</string>
+    <string name="ios_widget_contacts_config_access_title">Show Your Favorite People</string>
+    <string name="ios_widget_contacts_config_access_body">To show their photos and names on your Home Screen, Orchard needs to read your contacts. Your contacts stay on this phone and are never sent anywhere.</string>
+    <string name="ios_widget_contacts_config_continue">Continue</string>
+    <string name="ios_widget_contacts_config_not_now">Not Now</string>
+    <string name="ios_widget_contacts_config_access_denied">Contacts access wasn\'t allowed. Tap Continue to try again.</string>
+    <string name="ios_widget_contacts_config_access_blocked">Contacts access is turned off for Orchard. You can turn it on in Settings, under Permissions.</string>
+    <string name="ios_widget_contacts_config_open_settings">Open Settings</string>
+    <!-- Header of the people currently on the widget, e.g. "On Your Widget (2 of 4)" -->
+    <string name="ios_widget_contacts_config_selected_header">On Your Widget (<xliff:g id="count" example="2">%1$d</xliff:g> of <xliff:g id="max" example="4">%2$d</xliff:g>)</string>
+    <string name="ios_widget_contacts_config_selected_empty">Tap people below to add them. If you don\'t choose anyone, the favorites from your Contacts app are shown.</string>
+    <!-- e.g. "You can choose up to 4 people. Remove someone first." -->
+    <string name="ios_widget_contacts_config_limit">You can choose up to <xliff:g id="max" example="4">%1$d</xliff:g> people. Remove someone first.</string>
+    <string name="ios_widget_contacts_config_favorites_header">Favorites</string>
+    <string name="ios_widget_contacts_config_all_header">All Contacts</string>
+    <string name="ios_widget_contacts_config_search_hint">Search</string>
+    <!-- Content description of the button clearing the search field -->
+    <string name="ios_widget_contacts_config_search_clear">Clear</string>
+    <string name="ios_widget_contacts_config_loading">Loading…</string>
+    <string name="ios_widget_contacts_config_no_contacts">No Contacts</string>
+    <string name="ios_widget_contacts_config_no_results">No Results</string>
+    <!-- Content description of the button removing a person from the widget, e.g. "Remove Anna" -->
+    <string name="ios_widget_contacts_config_remove">Remove <xliff:g id="name" example="Anna">%1$s</xliff:g></string>
+
+    <!-- Sheet opened by tapping a person -->
+    <string name="ios_widget_contacts_action_call">Call</string>
+    <string name="ios_widget_contacts_action_message">Message</string>
+    <string name="ios_widget_contacts_action_video">Video Call</string>
+    <!-- Video call through a specific app, e.g. "Video Call (WhatsApp)" -->
+    <string name="ios_widget_contacts_action_video_app">Video Call (<xliff:g id="app" example="WhatsApp">%1$s</xliff:g>)</string>
+    <string name="ios_widget_contacts_action_open">Open Contact</string>
+    <string name="ios_widget_contacts_action_cancel">Cancel</string>
+    <string name="ios_widget_contacts_action_no_number">No phone number</string>
+    <string name="ios_widget_contacts_action_unavailable">No app on this phone can do that.</string>
+    <string name="ios_widget_contacts_action_not_found">This contact is no longer on your phone.</string>
+
+    <!-- Widget previews (picker only) -->
+    <string name="ios_widget_contacts_sample_1" translatable="false">Mom</string>
+    <string name="ios_widget_contacts_sample_2" translatable="false">Dad</string>
+    <string name="ios_widget_contacts_sample_3" translatable="false">Anna</string>
+    <string name="ios_widget_contacts_sample_4" translatable="false">Tom</string>
+
+    <!-- reference contact monogram gradient (photo-less contacts) -->
+    <color name="ios_widget_contacts_avatar_top">#FFA5ABB8</color>
+    <color name="ios_widget_contacts_avatar_bottom">#FF828691</color>
+
+    <dimen name="ios_widget_contacts_padding">12dp</dimen>
+    <dimen name="ios_widget_contacts_name_text_size">15sp</dimen>
+    <dimen name="ios_widget_contacts_message_text_size">16sp</dimen>
+    <dimen name="ios_widget_contacts_message_icon_size">48dp</dimen>
+
+    <!-- One person on the widget: round photo above the first name. -->
+    <style name="ios_widget_contacts_slot">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">3dp</item>
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <style name="ios_widget_contacts_photo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:src">@drawable/ios_widget_contacts_avatar_placeholder</item>
+    </style>
+
+    <style name="ios_widget_contacts_name">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/ios_widget_label</item>
+        <item name="android:textSize">@dimen/ios_widget_contacts_name_text_size</item>
+    </style>
+</resources>
