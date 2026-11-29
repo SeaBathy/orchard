@@ -501,6 +501,12 @@ class SpotlightView private constructor(private val launcher: Launcher) : Abstra
                 onLaunching()
                 if (!links.launchAirplaneMode(launcher)) onLaunchFailed()
             }
+
+            HubTarget.MobileData -> {
+                val links = setting.links ?: SystemLinks.cachedOrResolve(launcher)
+                onLaunching()
+                if (!links.launchMobileData(launcher)) onLaunchFailed()
+            }
         }
     }
 

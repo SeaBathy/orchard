@@ -121,6 +121,7 @@ fun PreferencesDashboard(
                 if (route is PreferenceRootRoute) onNavigate(route) else navController.navigate(route)
             }
             HubTarget.Airplane -> links.launchAirplaneMode(context)
+            HubTarget.MobileData -> links.launchMobileData(context)
         }
     }
 
@@ -225,9 +226,14 @@ private fun HubEntryRow(
 ) {
     // Airplane Mode shows its state as a reference switch; tapping the row (or the switch) opens the
     // system panel / setting that can change it.
-    val airplane = entry.value == HubValue.AIRPLANE_MODE && status != null
+    val switchState: Boolean? = when (entry.value) {
+        HubValue.AIRPLANE_MODE -> status?.airplaneMode
+        HubValue.MOBILE_DATA -> status?.mobileData
+        else -> null
+    }
+    val airplane = switchState != null
     val airplaneSwitch: @Composable () -> Unit = {
-        IosSwitch(checked = status?.airplaneMode == true, onCheckedChange = null)
+        IosSwitch(checked = switchState == true, onCheckedChange = null)
     }
     IosHubRow(
         title = stringResource(id = entry.title),
@@ -255,6 +261,7 @@ private fun HubEntryIcon(entry: HubEntry) {
 private fun hubValue(entry: HubEntry, status: HubStatus): String? = when (entry.value) {
     // Shown as a switch instead.
     HubValue.AIRPLANE_MODE -> null
+    HubValue.MOBILE_DATA -> null
     HubValue.WIFI -> status.wifi?.let { on ->
         when {
             !on -> stringResource(id = R.string.ios_hub_value_off)

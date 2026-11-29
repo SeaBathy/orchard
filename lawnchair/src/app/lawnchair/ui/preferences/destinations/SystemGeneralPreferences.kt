@@ -65,6 +65,7 @@ fun SystemGeneralPreferences(
                                 is HubTarget.System -> links.launch(context, target.link)
                                 is HubTarget.Screen -> navController.navigate(target.route)
                                 HubTarget.Airplane -> links.launchAirplaneMode(context)
+                                HubTarget.MobileData -> links.launchMobileData(context)
                             }
                         },
                     )

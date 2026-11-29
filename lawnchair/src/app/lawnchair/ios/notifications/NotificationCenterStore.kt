@@ -359,6 +359,9 @@ internal class NotificationCenterStore(
     // Building the list (background thread)
     // ---------------------------------------------------------------------------------------------
 
+    /** Packages whose notification text is not shown (see app.lawnchair.ios.IosAppLock). */
+    private var hiddenPackages: Set<String> = emptySet()
+
     @WorkerThread
     private fun build(list: List<StatusBarNotification>, hiddenKeys: Set<String>): List<NcStack> {
         if (list.isEmpty()) return emptyList()
@@ -367,6 +370,9 @@ internal class NotificationCenterStore(
         val locked = runCatching {
             context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
         }.getOrDefault(false)
+        // Locked Apps: their notifications are listed without their text.
+        hiddenPackages = runCatching { app.lawnchair.ios.IosAppLock.packagesWithHiddenNotifications(context) }
+            .getOrDefault(emptySet())
         // Groups whose children are posted: their summary isn't shown (the children are).
         val groupsWithChildren = HashSet<String>()
         list.forEach { sbn ->
@@ -428,7 +434,13 @@ internal class NotificationCenterStore(
 
         val stackId = stackId(sbn.packageName, sbn.user)
         val appName = appName(sbn, stackId)
-        val content = if (redacted) Texts(appName, "", "") else texts(source)
+        val appLocked = sbn.packageName in hiddenPackages
+        if (appLocked) redacted = true
+        val content = when {
+            appLocked -> Texts(appName, context.getString(com.android.launcher3.R.string.ios_lock_notification_hidden), "")
+            redacted -> Texts(appName, "", "")
+            else -> texts(source)
+        }
         val title = content.title
         if (title.isEmpty() && content.body.isEmpty() && !redacted) return null
 

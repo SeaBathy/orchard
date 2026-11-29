@@ -88,6 +88,22 @@ internal object SpotlightContacts {
     fun hasPermission(context: Context): Boolean =
         context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 
+    /**
+     * True when contacts are allowed but Android hands Orchard an empty address book. That is
+     * either a phone with no contacts, or a system that keeps contacts from apps until the user
+     * picks which ones they may see (GrapheneOS "Contact Scopes"). Off the main thread.
+     */
+    fun addressBookLooksEmpty(context: Context): Boolean {
+        if (!hasPermission(context)) return false
+        return runCatching {
+            val uri = ContactsContract.Contacts.CONTENT_URI.buildUpon()
+                .appendQueryParameter(ContactsContract.LIMIT_PARAM_KEY, "1")
+                .build()
+            context.contentResolver.query(uri, arrayOf(ContactsContract.Contacts._ID), null, null, null)
+                ?.use { it.count == 0 } ?: false
+        }.getOrDefault(false)
+    }
+
     /** Whether the user said "Not Now" (or denied the prompt); reads SharedPreferences, so off the main thread. */
     fun isPromptDismissed(context: Context): Boolean =
         runCatching { prefs(context).getBoolean(KEY_PROMPT_DISMISSED, false) }.getOrDefault(false)

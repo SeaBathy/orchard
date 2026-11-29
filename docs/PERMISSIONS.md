@@ -23,7 +23,7 @@ reads stays on your phone. This is every permission in the app's merged manifest
 | Permission / access | Why |
 |---|---|
 | Notification access (notification listener) | Notification Center, notifications on the lock screen, notification dots. |
-| Accessibility service *Orchard Lock Screen & Gestures* | Showing Orchard's lock screen and edge swipe gestures. It receives no events and can't read the screen. |
+| Accessibility service *Orchard Lock Screen & Gestures* | Showing Orchard's lock screen and edge swipe gestures. It receives no events and can't read the screen. Two exceptions, both off unless you turn them on: *Press Android's Switches for Me* looks for Android's own switch for about a second when you tap Wi-Fi, Mobile Data, Bluetooth or Airplane Mode in Control Center, and the Locked Apps settings *Lock From Everywhere* / *Lock Settings and Uninstalling* make Android tell the service which app comes to the front (its name only). |
 | Accessibility service *Orchard* (from Lawnchair) | Only for gestures you set up: double-tap to lock, open Recents. Receives no events. |
 | Device admin (optional) | The older way to lock the screen with double-tap to sleep. |
 | `PACKAGE_USAGE_STATS` (Usage access) | App suggestions based on the apps you use. |

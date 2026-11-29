@@ -161,6 +161,9 @@ data object AppDrawerHiddenApps : PreferenceRoute
 data object LockedApps : PreferenceRoute
 
 @Serializable
+data object LockedAppsAdvanced : PreferenceRoute
+
+@Serializable
 data object AppDrawerFolder : PreferenceRoute
 
 @Serializable

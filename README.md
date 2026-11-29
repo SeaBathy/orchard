@@ -37,7 +37,9 @@ Lawnchair team.
 - **Edit mode** ("jiggle mode"), folders, touch-and-hold menus and dialogs.
 - **Its own status bar** on the Home Screen, a frosted-glass Dock and "Liquid Glass" surfaces.
 - **Locked Apps**: chosen apps ask for your fingerprint, face or screen lock before Orchard
-  opens them.
+  opens them, or for a PIN you choose in Orchard (one for all, or a different one per app).
+  Optionally they also ask when opened from outside Orchard, and Android's Settings and
+  uninstalling can be put behind the same lock.
 - **Optional Orchard lock screen**, shown on top of Android's own. Your PIN, pattern,
   password, fingerprint or face unlock keep protecting the phone: unlocking always goes through
   Android.

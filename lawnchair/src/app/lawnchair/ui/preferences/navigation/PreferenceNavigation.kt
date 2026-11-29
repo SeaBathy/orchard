@@ -159,6 +159,7 @@ fun PreferenceNavigation(
         composable<AppDrawer> { AppDrawerPreferences() }
         composable<AppDrawerHiddenApps> { HiddenAppsPreferences() }
         composable<LockedApps> { app.lawnchair.ui.preferences.destinations.LockedAppsPreferences() }
+        composable<LockedAppsAdvanced> { app.lawnchair.ui.preferences.destinations.LockedAppsAdvancedPreferences() }
         composable<AppDrawerAppListToFolder> { backStackEntry ->
             val args = backStackEntry.arguments!!
             val folderInfoId = args.getInt("id")

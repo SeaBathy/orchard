@@ -52,9 +52,16 @@ object OrchardToggles {
     private const val POLL_MS = 110L
     private const val TIMEOUT_MS = 4000L
     private const val CONFIRM_MS = 900L
+    private const val MAX_NODES = 400
+    private const val MAX_DEPTH = 40
 
     private val handler = Handler(Looper.getMainLooper())
     private var running = false
+
+    /** Whether Orchard is pressing one of Android's switches right now. */
+    @JvmStatic
+    val isRunning: Boolean
+        get() = running
 
     /** Whether a tap can be carried out by Orchard itself right now. */
     @JvmStatic
@@ -70,9 +77,6 @@ object OrchardToggles {
         val service = OrchardAccessibilityService.instance ?: return false
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false
         if (running) return true
-        // Turning Airplane Mode on: Android offers no switch Orchard can press dependably, so its
-        // own page opens (the caller's fallback).
-        if (kind == Kind.AIRPLANE && turnOn) return false
         if (kind == Kind.BLUETOOTH && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             service.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
         ) {
@@ -82,20 +86,27 @@ object OrchardToggles {
                 handler.postDelayed(onDone, 2500L)
             }.isSuccess
         }
+        // Airplane Mode: its tile in Android's Quick Settings, the one place outside the Settings
+        // app with a real switch for it both ways. (The Settings app hides its switches from
+        // accessibility services that aren't screen readers.)
         val intent = when (kind) {
             Kind.WIFI -> Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
             Kind.MOBILE_DATA -> Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
-            Kind.AIRPLANE -> Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
+            Kind.AIRPLANE -> null
             Kind.BLUETOOTH -> BluetoothToggleActivity.intent(service, turnOn)
-        }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+        }?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
 
         running = true
         val curtain = Curtain(service, kind.label + ": " + if (turnOn) "On" else "Off")
         curtain.show()
         setReading(service, true)
-        val started = runCatching { service.startActivity(intent) }
-            .onFailure { Log.w(TAG, "Could not open the screen for $kind", it) }
-            .isSuccess
+        val started = if (intent == null) {
+            runCatching { service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS) }.getOrDefault(false)
+        } else {
+            runCatching { service.startActivity(intent) }
+                .onFailure { Log.w(TAG, "Could not open the screen for $kind", it) }
+                .isSuccess
+        }
         if (!started) {
             finish(service, curtain, onDone)
             return false
@@ -119,7 +130,6 @@ object OrchardToggles {
                 // Android's switch widgets themselves are "not important" views (the row speaks for them).
                 AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS
             info.flags = if (on) info.flags or extra else info.flags and extra.inv()
-            info.eventTypes = 0
             service.serviceInfo = info
         }
     }
@@ -156,6 +166,11 @@ object OrchardToggles {
                                 end(350L)
                                 return
                             }
+                            Kind.AIRPLANE -> {
+                                handler.postDelayed({ closeQuickSettings(service) }, 300L)
+                                end(650L)
+                                return
+                            }
                             else -> Phase.DISMISS
                         }
                         handler.postDelayed(this, 320L)
@@ -187,8 +202,17 @@ object OrchardToggles {
                 Log.w(TAG, "Toggle step failed", e)
             }
             if (now >= deadline) {
-                // Android's screen stays up: the switch is right there to tap by hand.
                 Log.w(TAG, "Gave up on $kind in phase $phase")
+                if (kind == Kind.AIRPLANE) {
+                    // No such tile in this phone's Quick Settings: Android's own page instead.
+                    closeQuickSettings(service)
+                    runCatching {
+                        service.startActivity(
+                            Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    }
+                }
+                // Otherwise Android's screen stays up: the switch is right there to tap by hand.
                 end(0L)
                 return
             }
@@ -215,8 +239,14 @@ object OrchardToggles {
                     Kind.WIFI -> if (pkg == SYSTEM_UI) byId(root, "$SYSTEM_UI:id/wifi_toggle") else null
 
                     Kind.MOBILE_DATA -> if (pkg == SYSTEM_UI) byId(root, "$SYSTEM_UI:id/mobile_toggle") else null
-                    // Only "off": Android's internet dialog offers a "Turn off airplane mode" button.
-                    Kind.AIRPLANE -> if (pkg == SYSTEM_UI) byId(root, "$SYSTEM_UI:id/apm_button")?.let { return click(it) } else null
+                    // The "Airplane mode" tile of Android's Quick Settings.
+                    Kind.AIRPLANE -> if (pkg == SYSTEM_UI) {
+                        val tile = airplaneTile(root) ?: continue
+                        if (tile.isChecked == turnOn) return true
+                        return click(tile)
+                    } else {
+                        null
+                    }
                     Kind.BLUETOOTH -> if (pkg == SETTINGS) byId(root, "android:id/button1") else null
                 }
                 val node = found ?: continue
@@ -225,6 +255,41 @@ object OrchardToggles {
                 return click(node)
             }
             return false
+        }
+
+        /**
+         * The Quick Settings tile named like this phone's Airplane Mode (the name is read from
+         * Android's own resources, so it matches the phone's language): the tile itself is the
+         * nearest thing around that name that can be switched.
+         */
+        private fun airplaneTile(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+            // Walked by hand: Quick Settings doesn't answer a search by text.
+            val all = ArrayList<AccessibilityNodeInfo>()
+            collect(root, all, 0)
+            for (name in airplaneLabels(service)) {
+                for (node in all) {
+                    val label = (node.contentDescription ?: node.text)?.toString()?.trim() ?: continue
+                    // "Airplane mode" or "Airplane mode, On": not a longer sentence that mentions it.
+                    if (!label.startsWith(name, ignoreCase = true) || label.length > name.length + 12) continue
+                    var current: AccessibilityNodeInfo? = node
+                    repeat(4) {
+                        val candidate = current ?: return@repeat
+                        if (candidate.isCheckable && candidate.isVisibleToUser) return candidate
+                        current = candidate.parent
+                    }
+                }
+            }
+            return null
+        }
+
+        private fun collect(node: AccessibilityNodeInfo, into: MutableList<AccessibilityNodeInfo>, depth: Int) {
+            if (into.size >= MAX_NODES) return
+            if (node.contentDescription != null || node.text != null) into += node
+            if (depth >= MAX_DEPTH) return
+            for (i in 0 until node.childCount) {
+                val child = runCatching { node.getChild(i) }.getOrNull() ?: continue
+                collect(child, into, depth + 1)
+            }
         }
 
         private fun byId(root: AccessibilityNodeInfo, id: String): AccessibilityNodeInfo? =
@@ -240,6 +305,37 @@ object OrchardToggles {
             }
             return node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
         }
+    }
+
+    private fun closeQuickSettings(service: AccessibilityService) {
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+            } else {
+                @Suppress("DEPRECATION")
+                service.sendBroadcast(Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
+            }
+        }
+    }
+
+    /**
+     * What this phone calls Airplane Mode, in its language: the system UI's own name for the
+     * tile, Android's own (from the power menu), and plain English last.
+     */
+    private fun airplaneLabels(context: Context): List<String> {
+        val names = LinkedHashSet<String>()
+        runCatching {
+            val resources = context.packageManager.getResourcesForApplication(SYSTEM_UI)
+            val id = resources.getIdentifier("airplane_mode", "string", SYSTEM_UI)
+            if (id != 0) names += resources.getString(id)
+        }
+        runCatching {
+            val system = android.content.res.Resources.getSystem()
+            val id = system.getIdentifier("global_actions_toggle_airplane_mode", "string", "android")
+            if (id != 0) names += system.getString(id)
+        }
+        names += "Airplane mode"
+        return names.filter { it.isNotBlank() }
     }
 
     /** A dark sheet over everything with an Orchard "Wi-Fi: On" card, while Android's screen is up under it. */

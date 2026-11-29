@@ -224,12 +224,35 @@ fun ControlCenterPreferences(
         }
 
         PreferenceGroup(
+            heading = stringResource(id = R.string.ios_cc_one_tap_heading_other),
+            description = stringResource(
+                id = if (accessibilityOn) R.string.ios_cc_one_tap_footer else R.string.ios_cc_one_tap_footer_off,
+            ),
+        ) {
+            SwitchPreference(
+                adapter = prefs.iosOneTapSwitches.getAdapter(),
+                label = stringResource(id = R.string.ios_cc_one_tap),
+                enabled = accessibilityOn,
+            )
+        }
+
+        PreferenceGroup(
             heading = stringResource(id = R.string.ios_cc_control_silent),
             description = stringResource(id = R.string.ios_cc_silent_haptics_footer),
         ) {
             SwitchPreference(
                 adapter = silentHaptics,
                 label = stringResource(id = R.string.ios_cc_silent_haptics),
+            )
+        }
+
+        PreferenceGroup(
+            heading = stringResource(id = R.string.ios_cc_volume_heading),
+            description = stringResource(id = R.string.ios_cc_volume_hold_footer),
+        ) {
+            SwitchPreference(
+                adapter = prefs.iosControlCenterVolumeHoldOutput.getAdapter(),
+                label = stringResource(id = R.string.ios_cc_volume_hold),
             )
         }
 

@@ -97,7 +97,15 @@ object IosAppLibraryDrag {
         })
         // The whole Library, every group shown (also the ones with no apps yet), jiggling.
         val host = list.apps as AppLibraryHost
-        if (!host.collapseExpandedCategory()) host.onAppLibraryDataChanged() else list.scrollToTop()
+        // Showing the empty groups rebuilds the list, which used to leave it scrolled a little
+        // (the "App Library" title pushed off the top): it goes back to where it was.
+        val wasAtTop = !list.canScrollVertically(-1)
+        val collapsed = host.collapseExpandedCategory()
+        if (!collapsed) host.onAppLibraryDataChanged()
+        if (collapsed || wasAtTop) {
+            list.scrollToTop()
+            list.post { if (active) list.scrollToTop() }
+        }
         syncJiggle(list)
         // The "Cancel / Remove" bar belongs to dragging on the Home Screen: not shown here.
         launcher.dragLayer.post { if (active) launcher.dropTargetBar?.animateToVisibility(false) }

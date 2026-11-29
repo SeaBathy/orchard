@@ -266,6 +266,12 @@ internal class NotificationCenterPanel(
 
     private fun openNotification(item: NcNotification) {
         if (!isOpen) return
+        // A locked app's notification asks for the fingerprint / screen lock first.
+        app.lawnchair.ios.IosAppLock.whenUnlocked(context, item.packageName, item.appName) { openUnlockedNotification(item) }
+    }
+
+    private fun openUnlockedNotification(item: NcNotification) {
+        if (!isOpen) return
         val intent = item.contentIntent
         val sent = if (intent != null) sendPendingIntent(intent, null) else launchApp(item)
         if (!sent) {

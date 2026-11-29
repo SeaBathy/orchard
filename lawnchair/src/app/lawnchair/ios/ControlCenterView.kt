@@ -915,6 +915,12 @@ private fun ControlCenter(
                                     state = state.copy(volume = it)
                                     actions.setVolume(it)
                                 },
+                                // Touch and hold: where the sound plays (speaker, Bluetooth, cast).
+                                modifier = Modifier.ccLongPress {
+                                    val hold = app.lawnchair.preferences.PreferenceManager.getInstance(context)
+                                        .iosControlCenterVolumeHoldOutput.get()
+                                    if (hold) launch(actions::openSoundOutput)
+                                },
                             )
 
                             null -> entry.control?.let { control ->

@@ -46,16 +46,11 @@ class OrchardAccessibilityService : AccessibilityService() {
     private var prefs: PreferenceManager? = null
     private var screenOffReceiver: BroadcastReceiver? = null
     private val lockScreenPrefListener = PreferenceChangeListener { updateScreenOffReceiver() }
+    private val appLockPrefListener = PreferenceChangeListener { updateAppLockEvents() }
+    private var appLockScreenOffReceiver: BroadcastReceiver? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        // Belt and braces: whatever the XML says, receive no accessibility events at all.
-        serviceInfo?.let { info ->
-            if (info.eventTypes != 0) {
-                info.eventTypes = 0
-                serviceInfo = info
-            }
-        }
         instance = this
         // Turned on from "Set Up Orchard": back to it without the user having to find the way.
         app.lawnchair.ios.setup.OrchardSetup.onTurnedOn(this, true)
@@ -63,6 +58,9 @@ class OrchardAccessibilityService : AccessibilityService() {
         this.prefs = prefs
         prefs.iosLockScreen.addListener(lockScreenPrefListener)
         updateScreenOffReceiver()
+        prefs.iosAppLockEverywhere.addListener(appLockPrefListener)
+        prefs.iosAppLockProtect.addListener(appLockPrefListener)
+        updateAppLockEvents()
         OrchardEdgeGestures.attach(this)
         OrchardTopEdgePanels.attach(this)
     }
@@ -93,6 +91,41 @@ class OrchardAccessibilityService : AccessibilityService() {
         }
     }
 
+    /**
+     * Whatever the XML says, the service receives no accessibility events at all, unless the user
+     * turned on "Lock From Everywhere" or "Lock Settings and Uninstalling" for Locked Apps: then it is told when another window comes
+     * to the front (which app, never what is in it), see [app.lawnchair.ios.IosAppLockGuard].
+     */
+    @MainThread
+    private fun updateAppLockEvents() {
+        val wanted = prefs?.iosAppLockEverywhere?.get() == true || prefs?.iosAppLockProtect?.get() == true
+        val types = if (wanted) AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED else 0
+        serviceInfo?.let { info ->
+            if (info.eventTypes != types) {
+                info.eventTypes = types
+                serviceInfo = info
+            }
+        }
+        val current = appLockScreenOffReceiver
+        if (wanted && current == null) {
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    app.lawnchair.ios.IosAppLockGuard.onScreenOff()
+                }
+            }
+            ContextCompat.registerReceiver(
+                this,
+                receiver,
+                IntentFilter(Intent.ACTION_SCREEN_OFF),
+                ContextCompat.RECEIVER_EXPORTED,
+            )
+            appLockScreenOffReceiver = receiver
+        } else if (!wanted && current != null) {
+            runCatching { unregisterReceiver(current) }
+            appLockScreenOffReceiver = null
+        }
+    }
+
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         OrchardEdgeGestures.onDisplayChanged()
@@ -111,6 +144,10 @@ class OrchardAccessibilityService : AccessibilityService() {
 
     private fun tearDown() {
         prefs?.iosLockScreen?.removeListener(lockScreenPrefListener)
+        prefs?.iosAppLockEverywhere?.removeListener(appLockPrefListener)
+        prefs?.iosAppLockProtect?.removeListener(appLockPrefListener)
+        appLockScreenOffReceiver?.let { runCatching { unregisterReceiver(it) } }
+        appLockScreenOffReceiver = null
         prefs = null
         screenOffReceiver?.let { runCatching { unregisterReceiver(it) } }
         screenOffReceiver = null
@@ -120,8 +157,15 @@ class OrchardAccessibilityService : AccessibilityService() {
         if (instance === this) instance = null
     }
 
-    /** Never called: the service subscribes to no events. Intentionally ignored, never logged. */
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
+    /**
+     * Only called while one of the two Locked Apps protections is on, and only for a window coming to the front.
+     * The app's package and the window's class name are all that is looked at; nothing is logged.
+     */
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        val packageName = event.packageName?.toString() ?: return
+        app.lawnchair.ios.IosAppLockGuard.onWindow(this, packageName, event.className?.toString())
+    }
 
     override fun onInterrupt() = Unit
 

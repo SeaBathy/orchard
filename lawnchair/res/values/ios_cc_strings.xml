@@ -13,7 +13,9 @@
     <string name="ios_cc_switches_installed">Orchard Switches Is Installed</string>
     <string name="ios_cc_switches_footer">Orchard Switches is a tiny extra app that lets Wi‑Fi and Bluetooth in Control Center switch with one tap. Android only allows this for apps built the older way, so it has to be a separate app. It has no screen, no internet access, and only listens to Orchard. Without it, a tap opens Android\'s own sheet with the switch on it.</string>
     <string name="ios_cc_one_tap">Press Android\'s Switches for Me</string>
-    <string name="ios_cc_one_tap_footer">Android doesn\'t let apps switch these directly. Normally a tap in Control Center opens Android\'s own small sheet with the switch on it. With this on, Orchard opens that sheet behind a short message and presses the switch for you. It needs Swipe Gestures and doesn\'t work on every phone: turn it off if it misbehaves.</string>
+    <string name="ios_cc_one_tap_heading_other">Airplane Mode and Mobile Data</string>
+    <string name="ios_cc_one_tap_footer_off">Needs Swipe Gestures turned on. Without it, a tap in Control Center opens Android\'s own screen with the switch on it.</string>
+    <string name="ios_cc_one_tap_footer">Android doesn\'t let apps switch these directly. With this on, one tap in Control Center switches Airplane Mode and Mobile Data (and Wi‑Fi and Bluetooth without Orchard Switches): Orchard opens Android\'s own screen behind a short message and presses the switch for you. When off, a tap opens that screen for you to press it. It doesn\'t work on every phone: turn it off if it misbehaves.</string>
     <string name="ios_cc_add_control_none">Every control is already in Control Center.</string>
 
     <!-- Optional round controls (names as in Orchard Settings > Control Center). -->
@@ -84,5 +86,8 @@
     <string name="ios_cc_controls_remove">Remove %1$s</string>
     <string name="ios_cc_controls_reorder">Reorder %1$s</string>
     <string name="ios_cc_silent_haptics">Haptics in Silent Mode</string>
+    <string name="ios_cc_volume_heading">Volume</string>
+    <string name="ios_cc_volume_hold">Touch and Hold for Sound Output</string>
+    <string name="ios_cc_volume_hold_footer">Touch and hold the volume slider to choose where sound plays: the speaker, Bluetooth headphones or a cast device.</string>
     <string name="ios_cc_silent_haptics_footer">When on, Silent Mode switches the phone to vibrate. When off, it fully silences the phone; Android needs Do Not Disturb access for that and may show Do Not Disturb as on.</string>
 </resources>

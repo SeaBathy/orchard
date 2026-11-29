@@ -106,14 +106,17 @@ internal sealed interface HubTarget {
     data class Screen(val route: PreferenceRoute) : HubTarget
 
     /**
-     * Airplane Mode: apps can't switch it. Opens the Internet panel (which can turn it off) or
-     * Android's airplane setting; the row shows the state with a switch.
+     * Airplane Mode: the row shows the state with a switch. One tap where Orchard can press
+     * Android's switch (SystemLinks.launchAirplaneMode), otherwise Android's panel / setting opens.
      */
     data object Airplane : HubTarget
+
+    /** Mobile Data: a switch row like [Airplane] (SystemLinks.launchMobileData). */
+    data object MobileData : HubTarget
 }
 
 /** Which live state (if any) a row shows as its grey trailing value. */
-internal enum class HubValue { AIRPLANE_MODE, WIFI, BLUETOOTH, FOCUS, BATTERY }
+internal enum class HubValue { AIRPLANE_MODE, MOBILE_DATA, WIFI, BLUETOOTH, FOCUS, BATTERY }
 
 @Immutable
 internal data class HubEntry(
@@ -150,6 +153,7 @@ private fun HubEntry.availableIn(links: SystemLinks): HubEntry? = when (val t = 
     HubTarget.Airplane -> takeIf {
         links.isAvailable(SystemLink.AIRPLANE_MODE) || links.isAvailable(SystemLink.INTERNET_PANEL)
     }
+    HubTarget.MobileData -> takeIf { links.isAvailable(SystemLink.MOBILE_DATA) }
 }
 
 /** The groups (cards) of the hub, top to bottom. Rows whose system screen is missing are left out. */
@@ -187,8 +191,9 @@ internal fun hubSections(links: SystemLinks, conditions: HubConditions): List<Li
             title = R.string.ios_hub_mobile_data,
             icon = hubVector(Icons.Rounded.CellTower),
             color = IosColors.Green,
-            target = hubSystem(SystemLink.MOBILE_DATA),
+            target = HubTarget.MobileData,
             keywords = "cellular sim network roaming data usage",
+            value = HubValue.MOBILE_DATA,
         ).takeIf { conditions.hasTelephony },
         HubEntry(
             key = "hotspot",

@@ -163,9 +163,22 @@ class PreferenceManager private constructor(private val context: Context) :
     // Control Center: Orchard presses Android's own Wi-Fi / Bluetooth / Mobile Data switch for the
     // user (app.lawnchair.ios.system.OrchardToggles). Off by default: it depends on how each
     // phone's Android lays those screens out. Off = Android's own small sheet opens instead.
-    val iosOneTapSwitches = BoolPref("pref_ios_one_tap_switches", false)
+    val iosOneTapSwitches = BoolPref("pref_ios_one_tap_switches", true)
 
     val iosControlCenterSilentHaptics = BoolPref("pref_ios_cc_silent_haptics", true)
+
+    // Touch and hold the volume slider in Control Center for Android's sound output sheet.
+    val iosControlCenterVolumeHoldOutput = BoolPref("pref_ios_cc_volume_hold_output", true)
+
+    // Locked Apps: their notifications show "Notification" instead of their text in Orchard's
+    // Notification Center and lock screen (app.lawnchair.ios.IosAppLock).
+    val iosAppLockHideNotifications = BoolPref("pref_ios_app_lock_hide_notifications", true)
+
+    // Locked Apps, both off by default and both need Orchard's accessibility service:
+    // ask also when a locked app is opened from outside Orchard, and put Android's Settings and
+    // the uninstall dialog behind the same lock (app.lawnchair.ios.IosAppLockGuard).
+    val iosAppLockEverywhere = BoolPref("pref_ios_app_lock_everywhere", false)
+    val iosAppLockProtect = BoolPref("pref_ios_app_lock_protect", false)
 
     val hotseatColumns = IntPref("pref_hotseatColumns", 4, reloadGrid)
     val workspaceColumns = IntPref("pref_workspaceColumns", 4)

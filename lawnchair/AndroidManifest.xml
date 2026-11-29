@@ -497,6 +497,17 @@
              (KeyguardManager.requestDismissKeyguard). Own task, never in Recents, no animations.
              No turnScreenOn: it's started when the screen turns off and must not wake it again. -->
         <activity
+            android:name="app.lawnchair.ios.AppLockActivity"
+            android:autoRemoveFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity="app.lawnchair.ios.applock"
+            android:theme="@style/ios_app_lock_theme"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
             android:name="app.lawnchair.ios.lockscreen.LockCoverActivity"
             android:autoRemoveFromRecents="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"

@@ -72,6 +72,9 @@ internal class LockNotificationSource(private val context: Context) {
             }
     }
 
+    /** Packages whose notification text is not shown (see app.lawnchair.ios.IosAppLock). */
+    private var hiddenPackages: Set<String> = emptySet()
+
     private fun build(all: List<StatusBarNotification>, publicMode: Boolean): List<LockNotificationGroup> {
         if (all.isEmpty()) return emptyList()
         val policy = LockscreenPolicy.read(context)
@@ -80,6 +83,9 @@ internal class LockNotificationSource(private val context: Context) {
         val ranking = NotificationListenerService.Ranking()
         val groupsWithChildren = all.filterNot { it.isGroupSummary() }.mapTo(HashSet()) { it.groupKey }
         val me = Process.myUserHandle()
+        // Locked Apps: their notifications are listed without their text, also while unlocked.
+        hiddenPackages = runCatching { app.lawnchair.ios.IosAppLock.packagesWithHiddenNotifications(context) }
+            .getOrDefault(emptySet())
         val items = ArrayList<Pair<StatusBarNotification, LockNotification>>()
         for (sbn in all) {
             val rank = if (rankingMap?.getRanking(sbn.key, ranking) == true) ranking else null
@@ -140,7 +146,10 @@ internal class LockNotificationSource(private val context: Context) {
 
         val title: String
         val text: String
-        if (redact) {
+        if (sbn.packageName in hiddenPackages) {
+            title = appName(sbn)
+            text = context.getString(R.string.ios_lock_notification_hidden)
+        } else if (redact) {
             val publicExtras = notification.publicVersion?.extras
             title = publicExtras.text(Notification.EXTRA_TITLE) ?: appName(sbn)
             text = publicExtras.text(Notification.EXTRA_TEXT) ?: context.getString(R.string.ios_lock_notification_hidden)

@@ -35,6 +35,8 @@
     <!-- Contacts: row shown (until dismissed) while Spotlight may not read contacts -->
     <string name="ios_spotlight_contacts_allow">Allow Contacts in Search</string>
     <string name="ios_spotlight_contacts_allow_summary">Find people and call or message them from here</string>
+    <string name="ios_spotlight_contacts_none">No Contacts to Search</string>
+    <string name="ios_spotlight_contacts_none_summary">This phone shows Orchard no contacts. Tap to check what Orchard may see.</string>
     <!-- Accessibility label of the × that hides the "Allow Contacts in Search" row for good -->
     <string name="ios_spotlight_contacts_not_now">Not Now</string>
     <!-- Round buttons of a contact row (accessibility labels) -->

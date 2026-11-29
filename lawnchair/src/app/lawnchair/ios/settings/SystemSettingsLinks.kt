@@ -313,13 +313,34 @@ class SystemLinks private constructor(
     }
 
     /**
-     * Apps can't switch Airplane Mode. Android 10 and 11's Internet panel switches it both ways,
-     * Android 12+'s can only turn it off: otherwise Android's airplane setting opens.
+     * With "Press Android's Switches for Me" and Orchard's accessibility service on, Orchard
+     * presses Android's own switch behind a short curtain (app.lawnchair.ios.system.OrchardToggles):
+     * one tap. False when that is off or can't start; the caller then opens Android's screen.
+     */
+    private fun pressSwitch(context: Context, kind: app.lawnchair.ios.system.OrchardToggles.Kind, turnOn: Boolean): Boolean {
+        val wanted = runCatching {
+            app.lawnchair.preferences.PreferenceManager.getInstance(context).iosOneTapSwitches.get()
+        }.getOrDefault(false)
+        return wanted && app.lawnchair.ios.system.OrchardToggles.toggle(kind, turnOn) { }
+    }
+
+    /** Mobile Data: one tap where Orchard can press Android's switch, otherwise Android's sheet. */
+    fun launchMobileData(context: Context): Boolean {
+        val on = HubStatus.mobileDataOn(context)
+        if (on != null && pressSwitch(context, app.lawnchair.ios.system.OrchardToggles.Kind.MOBILE_DATA, !on)) return true
+        return launch(context, SystemLink.MOBILE_DATA)
+    }
+
+    /**
+     * Airplane Mode: one tap where Orchard can press Android's switch. Otherwise Android 10 and
+     * 11's Internet panel switches it both ways, Android 12+'s can only turn it off, and to turn
+     * it on Android's airplane setting opens.
      */
     fun launchAirplaneMode(context: Context): Boolean {
         val on = runCatching {
             Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) == 1
         }.getOrDefault(false)
+        if (pressSwitch(context, app.lawnchair.ios.system.OrchardToggles.Kind.AIRPLANE, !on)) return true
         val panelSwitchesIt = on ||
             Build.VERSION.SDK_INT == Build.VERSION_CODES.Q || Build.VERSION.SDK_INT == Build.VERSION_CODES.R
         val link = when {
@@ -460,14 +481,24 @@ data class HubStatus(
     val focus: Boolean = false,
     /** Battery level in percent, null if unknown. */
     val batteryLevel: Int? = null,
+    /** Mobile data is switched on; null without a SIM radio or when Android won't say. */
+    val mobileData: Boolean? = null,
 ) {
     companion object {
         private const val WIFI_ON = "wifi_on"
+        private const val MOBILE_DATA = "mobile_data"
+
+        fun mobileDataOn(context: Context): Boolean? {
+            if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) return null
+            return runCatching {
+                context.getSystemService(android.telephony.TelephonyManager::class.java)?.isDataEnabled
+            }.getOrNull()
+        }
         private const val UNKNOWN_SSID = "<unknown ssid>"
 
         /** Settings.Global entries whose changes should refresh the status. */
         val observedUris: List<Uri>
-            get() = listOf(Settings.Global.AIRPLANE_MODE_ON, WIFI_ON, Settings.Global.BLUETOOTH_ON)
+            get() = listOf(Settings.Global.AIRPLANE_MODE_ON, WIFI_ON, Settings.Global.BLUETOOTH_ON, MOBILE_DATA)
                 .map { Settings.Global.getUriFor(it) }
 
         /** Broadcasts that should refresh the status (battery, Do Not Disturb, connectivity). */
@@ -534,6 +565,7 @@ data class HubStatus(
                 wifiName = wifiName,
                 focus = focus,
                 batteryLevel = battery,
+                mobileData = mobileDataOn(context),
             )
         }
     }

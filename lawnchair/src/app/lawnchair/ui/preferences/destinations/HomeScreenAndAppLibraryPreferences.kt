@@ -106,6 +106,14 @@ fun HomeScreenAndAppLibraryPreferences(
                         .getQuantityString(R.plurals.apps_count, lockedApps.size, lockedApps.size),
                     destination = app.lawnchair.ui.preferences.navigation.LockedApps,
                 )
+                SwitchPreference(
+                    adapter = preferenceManager().iosAppLockHideNotifications.getAdapter(),
+                    label = stringResource(id = R.string.ios_app_lock_hide_notifications),
+                )
+                app.lawnchair.ui.preferences.components.NavigationActionPreference(
+                    label = stringResource(id = R.string.ios_app_lock_advanced),
+                    destination = app.lawnchair.ui.preferences.navigation.LockedAppsAdvanced,
+                )
             }
         }
 

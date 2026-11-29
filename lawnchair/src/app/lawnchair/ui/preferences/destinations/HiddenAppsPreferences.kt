@@ -51,7 +51,50 @@ import java.util.Comparator.comparing
 fun LockedAppsPreferences(
     modifier: Modifier = Modifier,
 ) {
-    HiddenAppsPreferences(modifier = modifier, locked = true)
+    AppLockGate(title = stringResource(id = R.string.ios_app_lock_title), modifier = modifier) {
+        HiddenAppsPreferences(modifier = modifier, locked = true)
+    }
+}
+
+/**
+ * Shows [content] only after the Orchard PIN / the phone's lock was given, once there is
+ * something to protect: locked apps, a PIN, or the lock on Settings.
+ */
+@Composable
+fun AppLockGate(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val needsUnlock = remember {
+        val inUse = app.lawnchair.ios.IosAppLock.lockedPackages(context).isNotEmpty() ||
+            app.lawnchair.ios.IosAppLockPins.hasMainPin(context) ||
+            app.lawnchair.preferences.PreferenceManager.getInstance(context).iosAppLockProtect.get()
+        inUse && app.lawnchair.ios.IosAppLock.canAuthenticate(context)
+    }
+    val unlocked = remember { androidx.compose.runtime.mutableStateOf(!needsUnlock) }
+    val back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (!unlocked.value) {
+            app.lawnchair.ios.IosAppLock.authenticate(
+                context,
+                title,
+                { back?.onBackPressed() },
+            ) { unlocked.value = true }
+        }
+    }
+    if (unlocked.value) {
+        content()
+    } else {
+        PreferenceScaffold(
+            label = title,
+            modifier = modifier,
+            isExpandedScreen = LocalIsExpandedScreen.current,
+        ) {
+            PreferenceLazyColumn(it, enabled = false) { }
+        }
+    }
 }
 
 @Composable

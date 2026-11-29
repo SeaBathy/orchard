@@ -317,6 +317,12 @@ internal fun SpotlightScreen(
     var recents by remember { mutableStateOf<List<String>>(emptyList()) }
     // What apps publish to the home app (conversations, shortcuts), read once per opening.
     var shortcutIndex by remember { mutableStateOf<List<SpotlightShortcut>>(emptyList()) }
+    // Contacts are allowed but Android shows Orchard none: say so instead of showing nothing.
+    var contactsEmpty by remember { mutableStateOf(false) }
+    LaunchedEffect(session, config?.contactsGranted) {
+        contactsEmpty = config?.contactsGranted == true &&
+            withContext(Dispatchers.IO) { SpotlightContacts.addressBookLooksEmpty(context) }
+    }
     // Apps that take a search from outside ("Search in YouTube"), read once per opening.
     var searchableApps by remember { mutableStateOf<List<SpotlightSearchableApp>>(emptyList()) }
     val topHitBounds = remember { IconBounds() }
@@ -611,7 +617,29 @@ internal fun SpotlightScreen(
                         },
                     )
                 } else {
-                    resultsSections(results, trimmed, config, contactsPrompt, topHitBounds, resultActions)
+                    resultsSections(
+                        results,
+                        trimmed,
+                        config,
+                        contactsPrompt,
+                        topHitBounds,
+                        resultActions,
+                        if (contactsEmpty) {
+                            {
+                                runCatching {
+                                    context.startActivity(
+                                        android.content.Intent(
+                                            android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                            android.net.Uri.fromParts("package", context.packageName, null),
+                                        ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                                    )
+                                }
+                                Unit
+                            }
+                        } else {
+                            null
+                        },
+                    )
                 }
             }
             // The reference design: the field is at the bottom, riding on top of the keyboard.
@@ -842,6 +870,8 @@ private fun LazyListScope.resultsSections(
     contactsPrompt: ContactsPrompt?,
     topHitBounds: IconBounds,
     actions: SpotlightActions,
+    /** Not null when contacts are allowed but none are visible: opens Orchard's App info. */
+    onNoContacts: (() -> Unit)? = null,
 ) {
     results.topHit?.let { hit ->
         item(key = "top_hit_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_top_hit)) }
@@ -853,6 +883,33 @@ private fun LazyListScope.resultsSections(
         item(key = "contacts_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_contacts)) }
         item(key = "contacts_prompt") {
             SpotlightCard { ContactsPromptRow(contactsPrompt) }
+        }
+    } else if (onNoContacts != null) {
+        item(key = "contacts_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_contacts)) }
+        item(key = "contacts_none") {
+            SpotlightCard {
+                ResultRow(onClick = onNoContacts, verticalPadding = 6.dp) {
+                    Box(
+                        modifier = Modifier
+                            .size(AvatarSize)
+                            .clip(CircleShape)
+                            .background(Brush.verticalGradient(AvatarGradient)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Person,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(RowLeadingGap))
+                    RowTexts(
+                        title = stringResource(R.string.ios_spotlight_contacts_none),
+                        subtitle = stringResource(R.string.ios_spotlight_contacts_none_summary),
+                    )
+                }
+            }
         }
     } else if (results.contacts.isNotEmpty()) {
         item(key = "contacts_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_contacts)) }
