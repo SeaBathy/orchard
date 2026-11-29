@@ -66,7 +66,7 @@ internal data class NcNotification(
     val title: String,
     /** Collapsed card text (shown up to four lines). */
     val body: String,
-    /** Long-pressed card text: the full big text, or the last messages of a conversation. */
+    /** Expanded card text: the full big text, or the last messages of a conversation. */
     val expandedBody: String,
     val time: Long,
     val clearable: Boolean,
@@ -524,9 +524,15 @@ internal class NotificationCenterStore(
             } else if (title.isEmpty()) {
                 title = last.person?.name?.toString()?.trim().orEmpty()
             }
+            // Collapsed: the last few messages, one line each, so several new messages can be
+            // read at a glance. Expanded: the recent conversation in full.
+            fun short(text: String) = text.replace('\n', ' ').let {
+                if (it.length > COLLAPSED_MESSAGE_CHARS) it.take(COLLAPSED_MESSAGE_CHARS).trimEnd() + "\u2026" else it
+            }
+            val recent = messages.takeLast(COLLAPSED_MESSAGES)
             return Texts(
                 title = title,
-                body = line(last),
+                body = if (recent.size == 1) line(last) else recent.joinToString("\n") { short(line(it)) },
                 expanded = messages.takeLast(MAX_EXPANDED_MESSAGES).joinToString("\n") { line(it) },
             )
         }
@@ -547,7 +553,11 @@ internal class NotificationCenterStore(
 
         /** NotificationManager.VISIBILITY_NO_OVERRIDE (a channel without its own visibility). */
         private const val VISIBILITY_NO_OVERRIDE = -1000
-        private const val MAX_EXPANDED_MESSAGES = 6
+        private const val MAX_EXPANDED_MESSAGES = 12
+
+        /** Messages of a conversation shown on its collapsed card, and how long each may be. */
+        private const val COLLAPSED_MESSAGES = 3
+        private const val COLLAPSED_MESSAGE_CHARS = 48
 
         fun stackId(packageName: String, user: UserHandle) = "$packageName|${user.hashCode()}"
     }

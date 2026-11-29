@@ -147,7 +147,13 @@ internal class LockNotificationSource(private val context: Context) {
         } else {
             val extras = notification.extras
             val rawTitle = extras.text(Notification.EXTRA_TITLE) ?: extras.text(Notification.EXTRA_TITLE_BIG)
-            val rawText = extras.text(Notification.EXTRA_BIG_TEXT) ?: extras.text(Notification.EXTRA_TEXT)
+            // A conversation shows its last few messages, not only the newest one.
+            val messages = runCatching {
+                androidx.core.app.NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification)
+                    ?.messages.orEmpty().mapNotNull { it.text?.toString()?.trim()?.takeIf(String::isNotEmpty) }
+            }.getOrDefault(emptyList())
+            val rawText = messages.takeLast(3).takeIf { it.size > 1 }?.joinToString("\n")
+                ?: extras.text(Notification.EXTRA_BIG_TEXT) ?: extras.text(Notification.EXTRA_TEXT)
             if (rawTitle == null && rawText == null) return null
             title = rawTitle ?: appName(sbn)
             text = rawText.orEmpty()

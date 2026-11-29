@@ -15,6 +15,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -88,6 +90,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -290,8 +293,11 @@ private class NcUi(
     /** The card (swipe key) whose Options menu is showing. */
     var optionsKey by mutableStateOf<String?>(null)
 
-    /** The notification expanded by a long press (showing its full text and actions). */
+    /** The expanded notification (showing its full text and actions). */
     var longPressedKey by mutableStateOf<String?>(null)
+
+    /** Whether the list is at its top, where a pull down on a card expands it instead of scrolling. */
+    var atTop: () -> Boolean = { true }
 
     fun reset() {
         revealedKey = null
@@ -322,6 +328,7 @@ internal fun NotificationCenterScreen(
     val state = store.state
     val now by rememberNow()
     val listState = rememberLazyListState()
+    ui.atTop = { !listState.canScrollBackward }
     val scrollConnection = remember(actions) { CloseScrollConnection(actions) }
     // An overlay window over other apps gets no system bar insets: LocalPanelInsets has them.
     val panelInsets = LocalPanelInsets.current
@@ -620,7 +627,8 @@ private fun EmptyState(modifier: Modifier = Modifier) {
 /**
  * One list entry: a single notification, or a collapsed app stack ([stacked]: [item] is the
  * newest, with up to two slivers behind it). Swipe left for Options / Clear, tap to open (or to
- * expand a stack), long-press for the full text and the notification's actions.
+ * expand a stack). Pulling the card down, tapping its arrow or a long press expands it: a stack
+ * opens into its notifications, a single notification shows its full text and actions.
  */
 @Composable
 private fun CardItem(
@@ -641,12 +649,54 @@ private fun CardItem(
     }
     val optionKeys = if (stacked) stack.keys else listOf(item.key)
     val expanded = ui.longPressedKey == item.key
+    // There is more to see than the collapsed card shows: more notifications behind it, more
+    // messages, actions, or simply text that did not fit.
+    var cutOff by remember(item.key) { mutableStateOf(false) }
+    val expandable = more > 0 || cutOff || item.expandedBody != item.body || item.actions.isNotEmpty()
+    val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val expand = {
+        ui.revealedKey = null
+        ui.optionsKey = null
+        if (more > 0) {
+            ui.expandedStacks = ui.expandedStacks + stack.id
+            ui.longPressedKey = null
+        } else {
+            ui.longPressedKey = item.key
+        }
+    }
+    val currentExpand by androidx.compose.runtime.rememberUpdatedState(expand)
+    val canPull by androidx.compose.runtime.rememberUpdatedState(expandable && !expanded)
 
     Column(
         modifier = modifier
             .contentWidth()
             .padding(horizontal = CardMargin)
-            .padding(bottom = CardGap),
+            .padding(bottom = CardGap)
+            // Android's "pull a notification down to open it up". Only at the top of the list,
+            // where a downward pull has nothing to scroll.
+            .pointerInput(swipeKey) {
+                val threshold = 28.dp.toPx()
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    var dx = 0f
+                    var dy = 0f
+                    var done = false
+                    while (!done) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (!change.pressed) break
+                        dx += change.position.x - change.previousPosition.x
+                        dy += change.position.y - change.previousPosition.y
+                        if (kotlin.math.abs(dx) > threshold || dy < -threshold) break
+                        if (dy > threshold && canPull && ui.atTop()) {
+                            change.consume()
+                            haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            currentExpand()
+                            done = true
+                        }
+                    }
+                }
+            },
     ) {
         SwipeToReveal(
             swipeKey = swipeKey,
@@ -664,6 +714,12 @@ private fun CardItem(
                     more = more,
                     expanded = expanded,
                     now = now,
+                    onToggle = if (!expandable) {
+                        null
+                    } else {
+                        { if (expanded) ui.longPressedKey = null else expand() }
+                    },
+                    onCutOff = { cutOff = it },
                     onClick = {
                         when {
                             ui.revealedKey == swipeKey -> {
@@ -708,6 +764,8 @@ private fun NotificationCard(
     more: Int,
     expanded: Boolean,
     now: Long,
+    onToggle: (() -> Unit)?,
+    onCutOff: (Boolean) -> Unit,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
@@ -758,6 +816,7 @@ private fun NotificationCard(
                     maxLines = 1,
                     modifier = Modifier.alignByBaseline(),
                 )
+                if (onToggle != null) ExpandArrow(expanded = expanded, color = colors.secondary, onClick = onToggle)
             }
             if (body.isNotEmpty() && body != title) {
                 Text(
@@ -765,6 +824,7 @@ private fun NotificationCard(
                     style = BodyStyle.copy(color = colors.body),
                     maxLines = if (expanded) EXPANDED_BODY_LINES else BODY_LINES,
                     overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { if (!expanded) onCutOff(it.hasVisualOverflow) },
                 )
             }
             if (more > 0 && !expanded) {
@@ -777,6 +837,30 @@ private fun NotificationCard(
             }
         }
     }
+}
+
+/** The small arrow on a card that has more to show: tap to open it up, tap again to close it. */
+@Composable
+private fun ExpandArrow(expanded: Boolean, color: Color, onClick: () -> Unit) {
+    val turn by androidx.compose.animation.core.animateFloatAsState(if (expanded) 180f else 0f, label = "expand arrow")
+    val description = stringResource(if (expanded) R.string.ios_nc_show_less else R.string.ios_nc_show_more)
+    Box(
+        modifier = Modifier
+            .padding(start = 6.dp)
+            .size(22.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClickLabel = description, onClick = onClick)
+            .graphicsLayer { rotationZ = turn }
+            .drawBehind {
+                val stroke = 1.8.dp.toPx()
+                val half = size.width * 0.22f
+                val cx = size.width / 2f
+                val cy = size.height / 2f
+                val cap = androidx.compose.ui.graphics.StrokeCap.Round
+                drawLine(color, androidx.compose.ui.geometry.Offset(cx - half, cy - half / 2f), androidx.compose.ui.geometry.Offset(cx, cy + half / 2f), stroke, cap)
+                drawLine(color, androidx.compose.ui.geometry.Offset(cx + half, cy - half / 2f), androidx.compose.ui.geometry.Offset(cx, cy + half / 2f), stroke, cap)
+            },
+    )
 }
 
 /** The app's icon (the launcher's own when possible), loaded off the main thread otherwise. */

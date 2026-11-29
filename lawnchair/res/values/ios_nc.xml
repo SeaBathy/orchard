@@ -13,6 +13,7 @@
 
     <!-- App stacks -->
     <string name="ios_nc_show_less">Show less</string>
+    <string name="ios_nc_show_more">Show more</string>
     <plurals name="ios_nc_more_notifications">
         <item quantity="one">%1$d more notification</item>
         <item quantity="other">%1$d more notifications</item>
