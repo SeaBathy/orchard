@@ -20,6 +20,8 @@
     <string name="ios_lock_settings_notifications_desc">Follows Android\'s lock screen settings. Content you chose to hide stays hidden while the phone is locked.</string>
     <string name="ios_lock_settings_quick_actions">Flashlight &amp; Camera Buttons</string>
     <string name="ios_lock_settings_quick_actions_desc">Touch and hold to turn on the flashlight or open the camera.</string>
+    <string name="ios_lock_settings_swipe_camera">Swipe Left for Camera</string>
+    <string name="ios_lock_settings_swipe_camera_desc">Swipe left on the lock screen to open the camera.</string>
     <string name="ios_lock_settings_preview">Preview Lock Screen</string>
     <string name="ios_lock_settings_preview_footer">Swipe up to close the preview.</string>
 

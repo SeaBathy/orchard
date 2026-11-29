@@ -158,6 +158,9 @@ data object DockSearchProvider : PreferenceRoute
 data object AppDrawerHiddenApps : PreferenceRoute
 
 @Serializable
+data object LockedApps : PreferenceRoute
+
+@Serializable
 data object AppDrawerFolder : PreferenceRoute
 
 @Serializable

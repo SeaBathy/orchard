@@ -128,6 +128,17 @@ class PreferenceManager private constructor(private val context: Context) :
     // Flashlight and camera buttons on the Orchard lock screen. Read when it shows.
     val iosLockScreenQuickActions = BoolPref("pref_ios_lock_screen_quick_actions", true)
 
+    // Swiping left on the Orchard lock screen opens the camera. Read when it shows.
+    val iosLockScreenSwipeCamera = BoolPref("pref_ios_lock_screen_swipe_camera", true)
+
+    // Search: the "In Apps" section (conversations and shortcuts apps publish to the home app)
+    // and the "Search in <app>" rows. Read when Search opens.
+    val iosSearchAppShortcuts = BoolPref("pref_ios_search_app_shortcuts", true)
+    val iosSearchInApps = BoolPref("pref_ios_search_in_apps", true)
+
+    // The "-" badge on Home Screen widgets while editing. Read when edit mode starts.
+    val iosWidgetRemoveBadge = BoolPref("pref_ios_widget_remove_badge", true)
+
     // "Swipe from Top Edge Everywhere": thin strips at the top-left / top-right screen edge open
     // Notification Center / Control Center on the home screen and in apps
     // (app.lawnchair.ios.system.OrchardTopEdgePanels). Only does anything while

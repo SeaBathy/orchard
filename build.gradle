@@ -141,7 +141,7 @@ final def buildCommit = providers.exec {
 
 // Orchard's own version: shown in Settings (About) and used in the APK file name. Bump it for
 // every release, together with versionCode below (which must always increase).
-final def orchardVersion = "1.0.1"
+final def orchardVersion = "1.0.2"
 // The Lawnchair release Orchard is based on (written into crash reports).
 final def upstreamVersion = "Lawnchair 15 Beta 3"
 final def versionDisplayName = orchardVersion
@@ -155,7 +155,7 @@ android {
     defaultConfig {
         // Increase it by one for every Orchard release: Android only installs an update whose
         // versionCode is higher than the installed one.
-        versionCode 2
+        versionCode 3
         versionName "${versionDisplayName}"
         buildConfigField "String", "VERSION_DISPLAY_NAME", "\"${versionDisplayName}\""
         buildConfigField "String", "MAJOR_VERSION", "\"${majorVersion}\""

@@ -46,14 +46,30 @@ import app.lawnchair.util.appsState
 import com.android.launcher3.R
 import java.util.Comparator.comparing
 
+/** The same app picker for Orchard's "Locked Apps" (see app.lawnchair.ios.IosAppLock). */
+@Composable
+fun LockedAppsPreferences(
+    modifier: Modifier = Modifier,
+) {
+    HiddenAppsPreferences(modifier = modifier, locked = true)
+}
+
 @Composable
 fun HiddenAppsPreferences(
     modifier: Modifier = Modifier,
+    locked: Boolean = false,
 ) {
-    val adapter = preferenceManager2().hiddenApps.getAdapter()
+    val prefs2 = preferenceManager2()
+    val adapter = (if (locked) prefs2.lockedApps else prefs2.hiddenApps).getAdapter()
     val hiddenApps by adapter.state
     val pageTitle =
-        if (hiddenApps.isEmpty()) {
+        if (locked) {
+            if (hiddenApps.isEmpty()) {
+                stringResource(id = R.string.ios_app_lock_title)
+            } else {
+                stringResource(id = R.string.ios_app_lock_title_with_count, hiddenApps.size)
+            }
+        } else if (hiddenApps.isEmpty()) {
             stringResource(id = R.string.hidden_apps_label)
         } else {
             stringResource(id = R.string.hidden_apps_label_with_count, hiddenApps.size)

@@ -70,6 +70,45 @@ fun HomeScreenAndAppLibraryPreferences(
             )
         }
 
+        PreferenceGroup(
+            heading = stringResource(id = R.string.ios_hub_search_heading),
+            description = stringResource(id = R.string.ios_hub_search_footer),
+        ) {
+            SwitchPreference(
+                adapter = preferenceManager().iosSearchAppShortcuts.getAdapter(),
+                label = stringResource(id = R.string.ios_hub_search_app_shortcuts),
+            )
+            SwitchPreference(
+                adapter = preferenceManager().iosSearchInApps.getAdapter(),
+                label = stringResource(id = R.string.ios_hub_search_in_apps),
+            )
+        }
+
+        PreferenceGroup(
+            heading = stringResource(id = R.string.ios_hub_widgets_heading),
+            description = stringResource(id = R.string.ios_hub_widget_remove_badge_footer),
+        ) {
+            SwitchPreference(
+                adapter = preferenceManager().iosWidgetRemoveBadge.getAdapter(),
+                label = stringResource(id = R.string.ios_hub_widget_remove_badge),
+            )
+        }
+
+        if (app.lawnchair.ios.IosAppLock.isSupported()) {
+            PreferenceGroup(
+                heading = stringResource(id = R.string.ios_app_lock_heading),
+                description = stringResource(id = R.string.ios_app_lock_footer),
+            ) {
+                val lockedApps = app.lawnchair.preferences2.preferenceManager2().lockedApps.getAdapter().state.value
+                app.lawnchair.ui.preferences.components.NavigationActionPreference(
+                    label = stringResource(id = R.string.ios_app_lock_title),
+                    subtitle = androidx.compose.ui.platform.LocalContext.current.resources
+                        .getQuantityString(R.plurals.apps_count, lockedApps.size, lockedApps.size),
+                    destination = app.lawnchair.ui.preferences.navigation.LockedApps,
+                )
+            }
+        }
+
         // The reference design "Customize": Small | Large icons, Light / Dark / Automatic / Tinted / Clear.
         IosIconCustomizePreferences()
 

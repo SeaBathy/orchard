@@ -35,6 +35,7 @@
     <string name="ios_cc_control_lock_screen">Lock Screen</string>
     <string name="ios_cc_control_quick_settings">All Android Controls</string>
     <string name="ios_cc_control_switch_user">Switch User</string>
+    <string name="ios_cc_control_sound_output">Sound Output</string>
     <string name="ios_cc_control_screen_recording">Screen Recording</string>
     <string name="ios_cc_control_location">Location Services</string>
     <string name="ios_cc_control_night_shift">Night Shift</string>

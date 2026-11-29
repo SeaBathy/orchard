@@ -474,6 +474,26 @@ class ControlCenterActions(private val context: Context) {
         Intent(Settings.ACTION_DISPLAY_SETTINGS),
     )
 
+    /**
+     * Android's sound output sheet (speaker, Bluetooth headphones, cast devices). Android 14 and
+     * newer have a call for it; older versions get the settings panel, then Bluetooth settings.
+     */
+    fun openSoundOutput(): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            beforeOpen?.invoke()
+            val shown = runCatching {
+                android.media.MediaRouter2.getInstance(context).showSystemOutputSwitcher()
+            }.getOrDefault(false)
+            if (shown) return true
+        }
+        return openFirst(
+            Intent("com.android.settings.panel.action.MEDIA_OUTPUT")
+                .putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.packageName),
+            Intent(Settings.ACTION_BLUETOOTH_SETTINGS),
+            Intent(Settings.ACTION_SOUND_SETTINGS),
+        )
+    }
+
     /** Android's Users page: tap a user or profile there to switch to it. */
     fun openUsers() = openFirst(
         Intent("android.settings.USER_SETTINGS"),

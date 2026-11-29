@@ -249,6 +249,16 @@ private class RecordingActions(
         base.openSetting(setting)
     }
 
+    override fun openShortcut(shortcut: SpotlightShortcut) {
+        record()
+        base.openShortcut(shortcut)
+    }
+
+    override fun searchInApp(target: SpotlightSearchableApp, query: String) {
+        record()
+        base.searchInApp(target, query)
+    }
+
     override fun openContact(contact: SpotlightContact) {
         record()
         base.openContact(contact)
@@ -305,6 +315,10 @@ internal fun SpotlightScreen(
     var apps by remember { mutableStateOf<List<AppInfo>>(emptyList()) }
     var suggestions by remember { mutableStateOf<List<AppInfo>>(emptyList()) }
     var recents by remember { mutableStateOf<List<String>>(emptyList()) }
+    // What apps publish to the home app (conversations, shortcuts), read once per opening.
+    var shortcutIndex by remember { mutableStateOf<List<SpotlightShortcut>>(emptyList()) }
+    // Apps that take a search from outside ("Search in YouTube"), read once per opening.
+    var searchableApps by remember { mutableStateOf<List<SpotlightSearchableApp>>(emptyList()) }
     val topHitBounds = remember { IconBounds() }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
 
@@ -332,6 +346,15 @@ internal fun SpotlightScreen(
         recents = SpotlightRecentSearches.load(context)
     }
 
+    LaunchedEffect(session, apps) {
+        if (apps.isEmpty()) return@LaunchedEffect
+        val names = HashMap<String, String>()
+        apps.forEach { app -> app.targetPackage?.let { names.getOrPut(it) { app.title?.toString().orEmpty() } } }
+        val prefs = app.lawnchair.preferences.PreferenceManager.getInstance(context)
+        shortcutIndex = if (prefs.iosSearchAppShortcuts.get()) SpotlightShortcuts.load(context, names) else emptyList()
+        searchableApps = if (prefs.iosSearchInApps.get()) SpotlightInAppSearch.load(context, apps) else emptyList()
+    }
+
     LaunchedEffect(focusToken) {
         if (focusToken == 0) return@LaunchedEffect
         runCatching { focusRequester.requestFocus() }
@@ -339,7 +362,7 @@ internal fun SpotlightScreen(
     }
 
     val trimmed = query.trim()
-    val results by produceState(SpotlightResults(), trimmed, config, apps) {
+    val results by produceState(SpotlightResults(), trimmed, config, apps, shortcutIndex, searchableApps) {
         val cfg = config
         val appList = apps
         if (cfg == null || trimmed.isEmpty()) {
@@ -353,8 +376,24 @@ internal fun SpotlightScreen(
         // Keep what still fits the longer query until the fresh contacts / suggestions arrive.
         var contacts = if (searchContacts) SpotlightContacts.rerank(value.allContacts, trimmed) else emptyList()
         var webSuggestions = value.webSuggestions.filter { it.startsWith(trimmed, ignoreCase = true) }
+        val shortcuts = if (base.topHit is SpotlightTopHit.Answer) {
+            emptyList()
+        } else {
+            withContext(Dispatchers.Default) {
+                SpotlightShortcuts.search(shortcutIndex, trimmed, SpotlightSearch.MAX_SHORTCUTS)
+            }
+        }
+        // "Search in <app>": apps the query names come first, then the launcher's order.
+        val searchIn = if (base.topHit is SpotlightTopHit.Answer || trimmed.length < 2) {
+            emptyList()
+        } else {
+            val named = (listOfNotNull((base.topHit as? SpotlightTopHit.App)?.app) + base.apps)
+                .mapNotNullTo(HashSet()) { it.targetPackage }
+            SpotlightInAppSearch.pick(searchableApps, named, SpotlightSearch.MAX_SEARCH_IN)
+        }
         val publish = {
-            value = search.withContacts(base, contacts).copy(webSuggestions = webSuggestions)
+            value = search.withContacts(base, contacts)
+                .copy(shortcuts = shortcuts, searchIn = searchIn, webSuggestions = webSuggestions)
         }
         publish()
         // Restarted (and so cancelled, provider query included) on every keystroke.
@@ -500,6 +539,21 @@ internal fun SpotlightScreen(
     }
     // A keyboard taller than the held place pushes the field up with it, frame by frame.
     val bottomInset = maxOf(insetAnim.value.dp, realBottomInset)
+
+    // New results start from the top. (The list otherwise keeps the row it was showing in place
+    // while sections arrive above it, and the best results end up off screen.) Not while the
+    // user is scrolling.
+    LaunchedEffect(
+        results.query,
+        results.topHit != null,
+        results.apps.size,
+        results.settings.size,
+        results.contacts.size,
+        results.shortcuts.size,
+        results.searchIn.size,
+    ) {
+        if (!listState.isScrollInProgress) runCatching { listState.scrollToItem(0) }
+    }
 
     // The keyboard's search key opens the top hit (copies a calculation), or searches the web
     // when there is none.
@@ -813,6 +867,23 @@ private fun LazyListScope.resultsSections(
             }
         }
     }
+    if (results.shortcuts.isNotEmpty()) {
+        item(key = "shortcuts_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_in_apps)) }
+        item(key = "shortcuts") {
+            SpotlightCard {
+                results.shortcuts.forEachIndexed { index, shortcut ->
+                    key(shortcut.key) {
+                        if (index > 0) RowSeparator(start = RowHorizontalPadding + AvatarSize + RowLeadingGap)
+                        ResultRow(onClick = { actions.openShortcut(shortcut) }) {
+                            ShortcutIcon(shortcut = shortcut, size = AvatarSize)
+                            Spacer(Modifier.width(RowLeadingGap))
+                            RowTexts(title = shortcut.title, subtitle = shortcut.appName)
+                        }
+                    }
+                }
+            }
+        }
+    }
     if (results.apps.isNotEmpty()) {
         item(key = "apps_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_applications)) }
         item(key = "apps") {
@@ -829,6 +900,31 @@ private fun LazyListScope.resultsSections(
                         SettingIcon(setting.entry, TileSize)
                         Spacer(Modifier.width(RowLeadingGap))
                         RowTexts(title = setting.title, subtitle = setting.parent)
+                    }
+                }
+            }
+        }
+    }
+    if (results.searchIn.isNotEmpty()) {
+        item(key = "search_in_header") { SectionHeader(stringResource(R.string.ios_spotlight_section_search_in_apps)) }
+        item(key = "search_in") {
+            SpotlightCard {
+                results.searchIn.forEachIndexed { index, target ->
+                    key(target.target.flattenToShortString()) {
+                        if (index > 0) RowSeparator()
+                        ResultRow(onClick = { actions.searchInApp(target, query) }) {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null,
+                                tint = PlaceholderText,
+                                modifier = Modifier.size(TileSize),
+                            )
+                            Spacer(Modifier.width(RowLeadingGap))
+                            RowTexts(
+                                title = stringResource(R.string.ios_spotlight_search_in_app, target.title),
+                                subtitle = query,
+                            )
+                        }
                     }
                 }
             }
@@ -915,6 +1011,21 @@ private fun RowSeparator(start: Dp = RowHorizontalPadding + TileSize + RowLeadin
             .height(0.5.dp)
             .background(SeparatorColor),
     )
+}
+
+/** The picture an app gave its conversation or shortcut, loaded off the main thread. */
+@Composable
+private fun ShortcutIcon(shortcut: SpotlightShortcut, size: Dp) {
+    val context = LocalContext.current
+    val icon by produceState(SpotlightShortcuts.cachedIcon(shortcut.key), shortcut.key) {
+        if (value == null) value = withContext(Dispatchers.IO) { SpotlightShortcuts.loadIcon(context, shortcut) }
+    }
+    val bitmap = icon
+    if (bitmap != null) {
+        Image(bitmap = bitmap, contentDescription = null, modifier = Modifier.size(size))
+    } else {
+        Box(Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)))
+    }
 }
 
 /** A full-width tappable row with the reference grey press highlight. */

@@ -262,6 +262,7 @@ class LockCoverActivity : ComponentActivity() {
         val prefs = PreferenceManager.getInstance(this)
         state.showNotifications = prefs.iosLockScreenNotifications.get()
         state.showQuickActions = prefs.iosLockScreenQuickActions.get()
+        state.swipeCamera = prefs.iosLockScreenSwipeCamera.get()
         state.torchAvailable = torch.cameraId != null
         state.now = System.currentTimeMillis()
         statusSignals?.start()

@@ -300,6 +300,8 @@ internal object IosOverlayPrewarm {
     private object NoSpotlightActions : SpotlightActions {
         override fun launchApp(app: AppInfo, iconBounds: Rect?) = Unit
         override fun openSetting(setting: SpotlightSetting) = Unit
+        override fun openShortcut(shortcut: app.lawnchair.ios.spotlight.SpotlightShortcut) = Unit
+        override fun searchInApp(target: app.lawnchair.ios.spotlight.SpotlightSearchableApp, query: String) = Unit
         override fun openContact(contact: SpotlightContact) = Unit
         override fun callContact(contact: SpotlightContact) = Unit
         override fun messageContact(contact: SpotlightContact) = Unit

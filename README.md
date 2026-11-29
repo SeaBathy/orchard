@@ -21,7 +21,8 @@ Lawnchair team.
   every app stays in the App Library.
 - **Orchard icons** for the common apps, with light and dark versions.
 - **Search** pill that opens Spotlight-style search: apps, contacts (if you allow it), settings,
-  calculations and unit conversions, and web search.
+  calculations and unit conversions, the conversations and shortcuts apps share with the Home
+  Screen, "Search in" rows that pass your text to an app's own search, and web search.
 - **App Library** with apps grouped by category and its own search. Touch and hold an app and
   drag it onto another group to move it there, or to the side of the screen to put it on the
   Home Screen.
@@ -35,6 +36,8 @@ Lawnchair team.
   Android widgets in one gallery.
 - **Edit mode** ("jiggle mode"), folders, touch-and-hold menus and dialogs.
 - **Its own status bar** on the Home Screen, a frosted-glass Dock and "Liquid Glass" surfaces.
+- **Locked Apps**: chosen apps ask for your fingerprint, face or screen lock before Orchard
+  opens them.
 - **Optional Orchard lock screen**, shown on top of Android's own. Your PIN, pattern,
   password, fingerprint or face unlock keep protecting the phone: unlocking always goes through
   Android.

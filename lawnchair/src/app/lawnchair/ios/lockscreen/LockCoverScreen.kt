@@ -15,6 +15,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -121,6 +122,9 @@ private val TextShadow = Shadow(color = Color.Black.copy(alpha = 0.22f), offset 
 private const val UNLOCK_DISTANCE_FRACTION = 0.18f
 private const val UNLOCK_VELOCITY_DP = 900f
 
+/** A swipe left past this share of the screen width opens the camera. */
+private const val CAMERA_SWIPE_FRACTION = 0.33f
+
 /** More app groups than this collapse into one "N Notifications" stack, like the reference design. */
 private const val STACK_ALL_THRESHOLD = 3
 
@@ -144,11 +148,17 @@ internal fun LockCoverScreen(
     val scope = rememberCoroutineScope()
     val currentActions by rememberUpdatedState(actions)
     val offset = remember { Animatable(0f) }
+    // Sideways travel of a swipe left (towards the camera).
+    val side = remember { Animatable(0f) }
+    var widthPx by remember { mutableFloatStateOf(1f) }
     var heightPx by remember { mutableFloatStateOf(1f) }
     val velocityTracker = remember { VelocityTracker() }
 
     // Back down when an unlock is abandoned (bouncer cancelled), snapped back after sleep.
-    LaunchedEffect(state.resetGeneration) { offset.snapTo(0f) }
+    LaunchedEffect(state.resetGeneration) {
+        offset.snapTo(0f)
+        side.snapTo(0f)
+    }
     LaunchedEffect(state.unlocking) {
         if (!state.unlocking) {
             offset.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow))
@@ -158,7 +168,30 @@ internal fun LockCoverScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .onSizeChanged { heightPx = it.height.toFloat().coerceAtLeast(1f) }
+            .onSizeChanged {
+                heightPx = it.height.toFloat().coerceAtLeast(1f)
+                widthPx = it.width.toFloat().coerceAtLeast(1f)
+            }
+            // Swipe left for the camera: the screen follows the finger and, past a third of the
+            // way, the camera opens (in its lock screen mode while the phone is locked).
+            .pointerInput(state.swipeCamera) {
+                if (!state.swipeCamera) return@pointerInput
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        val far = side.value < -widthPx * CAMERA_SWIPE_FRACTION
+                        scope.launch { side.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMedium)) }
+                        if (far && !state.unlocking) currentActions.onOpenCamera()
+                    },
+                    onDragCancel = { scope.launch { side.animateTo(0f, spring()) } },
+                    onHorizontalDrag = { change, dragAmount ->
+                        if (!state.unlocking) {
+                            change.consume()
+                            val target = (side.value + dragAmount).coerceIn(-widthPx, 0f)
+                            scope.launch { side.snapTo(target) }
+                        }
+                    },
+                )
+            }
             .pointerInput(Unit) {
                 detectTapGestures(onTap = { currentActions.onShowHint(LockHint.SWIPE_UP) })
             }
@@ -196,7 +229,9 @@ internal fun LockCoverScreen(
                 .fillMaxSize()
                 .graphicsLayer {
                     translationY = offset.value
-                    alpha = 1f - (-offset.value / (heightPx * 0.4f)).coerceIn(0f, 1f)
+                    translationX = side.value
+                    alpha = (1f - (-offset.value / (heightPx * 0.4f)).coerceIn(0f, 1f)) *
+                        (1f - (-side.value / (widthPx * 0.6f)).coerceIn(0f, 1f))
                 }
                 .background(
                     Brush.verticalGradient(

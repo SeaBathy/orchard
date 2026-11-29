@@ -82,6 +82,22 @@
     <string name="ios_hub_new_apps_footer">When off, new apps appear only in the App Library.</string>
     <string name="ios_hub_app_library_heading">App Library</string>
     <string name="ios_hub_app_library_swipe">Open by Swiping Past the Last Page</string>
+    <!-- Search options on the Home Screen & App Library page -->
+    <string name="ios_hub_search_heading">Search</string>
+    <string name="ios_hub_search_app_shortcuts">Conversations and Shortcuts from Apps</string>
+    <string name="ios_hub_search_in_apps">Offer to Search in Apps</string>
+    <string name="ios_hub_search_footer">Search can list the conversations and shortcuts that apps share with the Home Screen, and offer to pass what you typed to an app\'s own search. Orchard cannot read your messages or an app\'s contacts.</string>
+    <!-- Widgets -->
+    <string name="ios_hub_widgets_heading">Widgets</string>
+    <string name="ios_hub_widget_remove_badge">Remove Button While Editing</string>
+    <string name="ios_hub_widget_remove_badge_footer">Shows a "−" button on each Home Screen widget while you edit the Home Screen. When off, remove a widget from its touch-and-hold menu.</string>
+    <!-- Locked apps (app.lawnchair.ios.IosAppLock) -->
+    <string name="ios_app_lock_heading">Locked Apps</string>
+    <string name="ios_app_lock_title">Locked Apps</string>
+    <string name="ios_app_lock_title_with_count">Locked Apps (%1$d)</string>
+    <string name="ios_app_lock_footer">Locked apps ask for your fingerprint, face or screen lock before Orchard opens them. This covers opening them from the Home Screen, Dock, App Library and Search. An app that is already open, or opened from a notification or Android\'s recent apps, is not asked again.</string>
+    <string name="ios_app_lock_prompt_title">Unlock %1$s</string>
+    <string name="ios_app_lock_prompt_title_generic">Unlock App</string>
     <string name="ios_hub_app_library_swipe_footer">When on, swiping left past the last Home Screen page opens the App Library. When off, the last page just bounces and nothing opens; swiping up on the Home Screen still opens the App Library.</string>
     <string name="ios_hub_advanced">Show Advanced Options</string>
     <string name="ios_hub_advanced_footer">Extra layout options for the Home Screen, App Library, Dock and Folders. Most people never need these, and some change Orchard\'s look.</string>

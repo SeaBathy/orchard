@@ -1138,6 +1138,7 @@ private fun ControlButton(
             if (!actions.toggleSystem(app.lawnchair.ios.system.OrchardToggles.Kind.AIRPLANE, !state.airplane, refresh)) launch(actions::openAirplane)
         }
         CcControl.SWITCH_USER -> CcCircleButton(size, control.icon(), false) { launch(actions::openUsers) }
+        CcControl.SOUND_OUTPUT -> CcCircleButton(size, control.icon(), false) { launch(actions::openSoundOutput) }
         CcControl.QUICK_SETTINGS -> CcCircleButton(size, control.icon(), false) {
             closeThen {
                 OrchardSystem.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)

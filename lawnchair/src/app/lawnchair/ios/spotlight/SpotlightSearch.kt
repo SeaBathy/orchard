@@ -73,6 +73,10 @@ internal data class SpotlightResults(
     val apps: List<AppInfo> = emptyList(),
     val settings: List<SpotlightSetting> = emptyList(),
     val contacts: List<SpotlightContact> = emptyList(),
+    /** Conversations and shortcuts published by apps (see [SpotlightShortcuts]). */
+    val shortcuts: List<SpotlightShortcut> = emptyList(),
+    /** Apps offered as "Search in <app>" for this query (see [SpotlightInAppSearch]). */
+    val searchIn: List<SpotlightSearchableApp> = emptyList(),
     val webSuggestions: List<String> = emptyList(),
 ) {
     /** Every contact shown (the Top Hit one included), to carry over while the next query runs. */
@@ -441,6 +445,8 @@ internal class SpotlightSearch(private val launcher: Launcher) {
         const val MAX_APPS = 8
         const val MAX_SETTINGS = 4
         const val MAX_CONTACTS = 4
+        const val MAX_SHORTCUTS = 5
+        const val MAX_SEARCH_IN = 4
         const val MAX_WEB_SUGGESTIONS = 3
 
         /** A contact can be the Top Hit from this many typed characters on. */

@@ -54,6 +54,12 @@ internal interface SpotlightActions {
     fun launchApp(app: AppInfo, iconBounds: Rect?)
     fun openSetting(setting: SpotlightSetting)
 
+    /** Opens a conversation or runs a shortcut an app published (see [SpotlightShortcuts]). */
+    fun openShortcut(shortcut: SpotlightShortcut)
+
+    /** Hands [query] to the app's own search (see [SpotlightInAppSearch]). */
+    fun searchInApp(target: SpotlightSearchableApp, query: String)
+
     /** Opens the contact's card in the contacts app. */
     fun openContact(contact: SpotlightContact)
 
@@ -158,6 +164,9 @@ class SpotlightView private constructor(private val launcher: Launcher) : Abstra
     private val actions = object : SpotlightActions {
         override fun launchApp(app: AppInfo, iconBounds: Rect?) = this@SpotlightView.launchApp(app, iconBounds)
         override fun openSetting(setting: SpotlightSetting) = this@SpotlightView.openSetting(setting)
+        override fun openShortcut(shortcut: SpotlightShortcut) = this@SpotlightView.openShortcut(shortcut)
+        override fun searchInApp(target: SpotlightSearchableApp, query: String) =
+            startIntent(SpotlightInAppSearch.intent(target, query))
         override fun openContact(contact: SpotlightContact) = this@SpotlightView.openContact(contact)
         override fun callContact(contact: SpotlightContact) = this@SpotlightView.callContact(contact)
         override fun messageContact(contact: SpotlightContact) = this@SpotlightView.messageContact(contact)
@@ -574,6 +583,15 @@ class SpotlightView private constructor(private val launcher: Launcher) : Abstra
         val browser = url?.let { runCatching { Intent(Intent.ACTION_VIEW, Uri.parse(it)) }.getOrNull() }
         val webSearch = Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, text)
         if ((browser == null || !tryStart(browser)) && !tryStart(webSearch)) {
+            Toast.makeText(launcher, R.string.activity_not_found, Toast.LENGTH_SHORT).show()
+            onLaunchFailed()
+        }
+    }
+
+    private fun openShortcut(shortcut: SpotlightShortcut) {
+        if (!mIsOpen) return
+        onLaunching()
+        if (!SpotlightShortcuts.open(launcher, shortcut)) {
             Toast.makeText(launcher, R.string.activity_not_found, Toast.LENGTH_SHORT).show()
             onLaunchFailed()
         }

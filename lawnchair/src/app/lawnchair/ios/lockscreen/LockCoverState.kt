@@ -58,6 +58,9 @@ internal class LockCoverState {
     var torchAvailable by mutableStateOf(false)
     var showNotifications by mutableStateOf(true)
     var showQuickActions by mutableStateOf(true)
+
+    /** Swiping left opens the camera. */
+    var swipeCamera by mutableStateOf(true)
     var hint by mutableStateOf<LockHint?>(null)
 
     /** Bumped when the screen turns off: the UI snaps back and collapses its stacks. */

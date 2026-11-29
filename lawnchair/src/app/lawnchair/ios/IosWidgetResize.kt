@@ -278,7 +278,13 @@ internal class IosWidgetResizeHandles(private val launcher: Launcher) {
             }
         }
         removeBadges.keys.filter { it !in all }.forEach { view -> removeBadges.remove(view)?.remove() }
-        all.filter { it !in removeBadges }.forEach { view -> removeBadges[view] = RemoveBadge(view).also { it.add() } }
+        if (!app.lawnchair.preferences.PreferenceManager.getInstance(launcher).iosWidgetRemoveBadge.get()) {
+            // Turned off in Settings: widgets are removed from their touch-and-hold menu only.
+            removeBadges.values.forEach { it.remove() }
+            removeBadges.clear()
+        } else {
+            all.filter { it !in removeBadges }.forEach { view -> removeBadges[view] = RemoveBadge(view).also { it.add() } }
+        }
         handles.keys.filter { it !in current }.forEach { view -> handles.remove(view)?.remove() }
         current.filter { it !in handles }.forEach { view -> handles[view] = Handle(view).also { it.add() } }
     }

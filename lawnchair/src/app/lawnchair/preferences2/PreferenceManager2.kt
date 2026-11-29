@@ -243,6 +243,12 @@ class PreferenceManager2 private constructor(private val context: Context) :
         onSet = { reloadHelper.reloadGrid() },
     )
 
+    // Apps that ask for the fingerprint / screen lock before Orchard opens them (IosAppLock).
+    val lockedApps = preference(
+        key = stringSetPreferencesKey(name = "ios_locked_apps"),
+        defaultValue = setOf(),
+    )
+
     val roundedWidgets = preference(
         key = booleanPreferencesKey(name = "rounded_widgets"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_rounded_widgets),

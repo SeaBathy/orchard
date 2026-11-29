@@ -2227,6 +2227,11 @@ public class Launcher extends StatefulActivity<LauncherState>
             return result;
         }
 
+        // Orchard: apps the user locked ask for the fingerprint / screen lock first.
+        if (app.lawnchair.ios.IosAppLock.intercept(this, v, intent, item)) {
+            return null;
+        }
+
         RunnableList result = super.startActivitySafely(v, intent, item);
         if (result != null && v instanceof BubbleTextView) {
             // This is set to the view that launched the activity that navigated the user

@@ -14,6 +14,11 @@
     <string name="ios_spotlight_section_top_hit">Top Hit</string>
     <string name="ios_spotlight_section_applications">Applications</string>
     <string name="ios_spotlight_section_settings">Settings</string>
+    <!-- Conversations and shortcuts that apps publish to the home app. -->
+    <string name="ios_spotlight_section_in_apps">In Apps</string>
+    <!-- Rows that hand the typed text to an app's own search. %1$s is the app's name. -->
+    <string name="ios_spotlight_section_search_in_apps">Search in Apps</string>
+    <string name="ios_spotlight_search_in_app">Search in %1$s</string>
     <string name="ios_spotlight_section_contacts">Contacts</string>
     <string name="ios_spotlight_section_search_web">Search Web</string>
 

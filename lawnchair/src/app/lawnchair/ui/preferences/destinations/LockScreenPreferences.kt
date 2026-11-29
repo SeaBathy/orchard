@@ -136,6 +136,12 @@ fun LockScreenPreferences(
                 description = stringResource(id = R.string.ios_lock_settings_quick_actions_desc),
                 enabled = enabled,
             )
+            SwitchPreference(
+                adapter = prefs.iosLockScreenSwipeCamera.getAdapter(),
+                label = stringResource(id = R.string.ios_lock_settings_swipe_camera),
+                description = stringResource(id = R.string.ios_lock_settings_swipe_camera_desc),
+                enabled = enabled,
+            )
         }
 
         PreferenceGroup(

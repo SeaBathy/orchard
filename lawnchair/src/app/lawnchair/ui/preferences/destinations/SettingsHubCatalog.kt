@@ -503,6 +503,17 @@ internal fun hubSearchOnlyEntries(links: SystemLinks, conditions: HubConditions)
                 parent = R.string.app_drawer_label,
             ),
         )
+        add(
+            HubEntry(
+                key = "launcher_locked_apps",
+                title = R.string.ios_app_lock_title,
+                icon = hubResource(R.drawable.ic_app_drawer),
+                color = IosColors.Purple,
+                target = hubScreen(app.lawnchair.ui.preferences.navigation.LockedApps),
+                keywords = "lock apps fingerprint face private password",
+                parent = R.string.ios_hub_home_screen_app_library,
+            ),
+        )
     }
     add(
         HubEntry(

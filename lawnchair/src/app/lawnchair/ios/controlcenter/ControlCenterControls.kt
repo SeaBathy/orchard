@@ -15,6 +15,7 @@ import androidx.compose.material.icons.rounded.NearMe
 import androidx.compose.material.icons.rounded.Nfc
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.SignalCellularAlt
+import androidx.compose.material.icons.rounded.Speaker
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material.icons.rounded.FlashlightOn
@@ -76,6 +77,9 @@ enum class CcControl(
     MOBILE_DATA("mobile_data", R.string.ios_cc_control_mobile_data, Color(0xFF34C759)),
     AIRPLANE("airplane", R.string.ios_cc_control_airplane, Color(0xFFFF9500)),
 
+    /** Android's own "where does sound play" sheet: phone speaker, Bluetooth, cast devices. */
+    SOUND_OUTPUT("sound_output", R.string.ios_cc_control_sound_output, Color(0xFF007AFF)),
+
     /** Phones with several users or profiles (GrapheneOS...): opens Android's Users page to switch. */
     SWITCH_USER("switch_user", R.string.ios_cc_control_switch_user, Color(0xFF007AFF)),
 
@@ -113,6 +117,7 @@ enum class CcControl(
         AIRPLANE -> Icons.Rounded.AirplanemodeActive
         QUICK_SETTINGS -> Icons.Rounded.Tune
         SWITCH_USER -> Icons.Rounded.AccountCircle
+        SOUND_OUTPUT -> Icons.Rounded.Speaker
     }
 
     /** The glyph in the settings list (the reference design shows Silent Mode as bell.slash there). */

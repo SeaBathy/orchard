@@ -402,8 +402,21 @@ internal object OrchardTopEdgePanels {
                 }
 
                 MotionEvent.ACTION_UP -> {
+                    // A very quick flick can end before any of its movement was delivered: the
+                    // finger is lifted well below where it went down and this is the first we
+                    // hear of it. It is still a swipe (Android's own top-edge watcher treats it
+                    // as one and brings its shade down), not a tap.
+                    val flicked = state == State.DECIDING
+                    if (flicked) decide(event.rawX - downX, event.rawY - downY)
                     val current = drag
-                    OrchardEdgeLog.add("strip " + panel.name + ": up while " + state.name)
+                    if (flicked && state == State.DRAGGING && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && isInteractive()) {
+                        if (overlayDrag) {
+                            OverlayPanelHost.keepOverShade()
+                            OverlayPanelHost.coverShade()
+                        }
+                        dismissShadeSoon(force = !overlayDrag)
+                    }
+                    OrchardEdgeLog.add("strip " + panel.name + ": up while " + state.name + (if (flicked) " (quick flick)" else ""))
                     if (state == State.DECIDING && event.eventTime - downTime < TAP_MAX_MS) {
                         // Not a swipe: a tap on whatever Android shows there (a phone call...).
                         OrchardEdgeGestures.passTapThrough(event.rawX, event.rawY)
