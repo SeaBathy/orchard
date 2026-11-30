@@ -15,8 +15,19 @@ local.properties
 build
 .DS_Store
 keystore.properties
+# Signing keys and secrets: never commit them, wherever they end up in the project
 *.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
 __pycache__
 .vscode
 .fleet
 lawnWithQuickstep/release
+
+# Build output of the Orchard Switches helper (orchard-switches/README.md)
+orchard-switches/out/

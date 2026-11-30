@@ -147,8 +147,11 @@ Some files that come from Lawnchair carry **GNU GPL version 3 or later** headers
 `lawnchair/src/app/lawnchair/flowerpot/*`, `font/FontCache.kt`,
 `font/googlefonts/GoogleFontsListing.kt`, `icons/shape/IconShape*.kt` and a few drawables and
 layouts). Those files are compiled into the app, so **the Orchard app (the APK) as a whole is
-distributed under the terms of the GPL v3 or later**. You may use, study, share and change
+distributed under the terms of the GPL v3 or later** (full text in [COPYING](COPYING)). You may use, study, share and change
 Orchard; if you distribute the APK, or a modified one, you must also offer its complete source
 code under the same terms.
+
+The Inter typeface in `lawnchair/res/font/` is under the SIL Open Font License 1.1
+([LICENSE-Inter-OFL.txt](LICENSE-Inter-OFL.txt)).
 
 Orchard comes with no warranty, to the extent permitted by law.
