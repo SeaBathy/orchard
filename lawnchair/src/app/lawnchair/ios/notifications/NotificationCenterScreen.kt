@@ -720,6 +720,7 @@ private fun CardItem(
                         { if (expanded) ui.longPressedKey = null else expand() }
                     },
                     onCutOff = { cutOff = it },
+                    onCopy = { ui.actions.copyCode(it) },
                     onClick = {
                         when {
                             ui.revealedKey == swipeKey -> {
@@ -766,6 +767,7 @@ private fun NotificationCard(
     now: Long,
     onToggle: (() -> Unit)?,
     onCutOff: (Boolean) -> Unit,
+    onCopy: (String) -> Unit,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
@@ -825,6 +827,20 @@ private fun NotificationCard(
                     maxLines = if (expanded) EXPANDED_BODY_LINES else BODY_LINES,
                     overflow = TextOverflow.Ellipsis,
                     onTextLayout = { if (!expanded) onCutOff(it.hasVisualOverflow) },
+                )
+            }
+            item.code?.let { code ->
+                // One tap copies the code, without opening the message.
+                Text(
+                    text = stringResource(R.string.ios_code_copy_button, code),
+                    style = TitleStyle.copy(color = colors.title),
+                    maxLines = 1,
+                    modifier = Modifier
+                        .padding(top = 6.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.secondary.copy(alpha = 0.2f))
+                        .clickable(role = Role.Button) { onCopy(code) }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
             if (more > 0 && !expanded) {

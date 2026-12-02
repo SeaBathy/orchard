@@ -257,6 +257,7 @@ public class NotificationListener extends NotificationListenerService {
         if (sbn != null) {
             mWorkerHandler.obtainMessage(MSG_NOTIFICATION_POSTED, sbn).sendToTarget();
             mNotificationManager.onNotificationPosted(sbn);
+            app.lawnchair.ios.notifications.CodeCopier.onPosted(this, sbn);
         }
     }
 
@@ -265,6 +266,7 @@ public class NotificationListener extends NotificationListenerService {
         if (sbn != null) {
             mWorkerHandler.obtainMessage(MSG_NOTIFICATION_REMOVED, sbn).sendToTarget();
             mNotificationManager.onNotificationRemoved(sbn);
+            app.lawnchair.ios.notifications.CodeCopier.onRemoved(this, sbn);
         }
     }
 

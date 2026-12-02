@@ -117,6 +117,8 @@ fun HomeScreenAndAppLibraryPreferences(
             }
         }
 
+        VerificationCodePreferences()
+
         // The reference design "Customize": Small | Large icons, Light / Dark / Automatic / Tinted / Clear.
         IosIconCustomizePreferences()
 

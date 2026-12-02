@@ -46,6 +46,7 @@ reads stays on your phone. This is every permission in the app's merged manifest
 | `REQUEST_DELETE_PACKAGES` | *Remove App*: opens Android's uninstall confirmation. |
 | `EXPAND_STATUS_BAR` | Opening Android's notification shade / quick settings from gestures. |
 | `VIBRATE` | Haptic feedback. |
+| `POST_NOTIFICATIONS` | *Verification Codes*: Orchard's own small "Copy" banner when a message with a code arrives. Asked only when you turn the banner on. |
 | `USE_BIOMETRIC` | *Locked Apps*: showing Android's own fingerprint, face or screen lock prompt before a locked app opens. Orchard never sees your fingerprint or PIN; Android only reports whether it matched. |
 | `RECEIVE_BOOT_COMPLETED` | Launcher3: re-checks apps installed on an SD card after a restart. |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | The crash-report upload you started, so Android doesn't stop it halfway. |

@@ -174,6 +174,11 @@ class PreferenceManager private constructor(private val context: Context) :
     // Notification Center and lock screen (app.lawnchair.ios.IosAppLock).
     val iosAppLockHideNotifications = BoolPref("pref_ios_app_lock_hide_notifications", true)
 
+    // Verification codes (app.lawnchair.ios.notifications.CodeCopier): a "Copy" banner when a code
+    // arrives, and a Copy button on Notification Center cards.
+    val iosCodeBanner = BoolPref("pref_ios_code_banner", true)
+    val iosCodeCopyButton = BoolPref("pref_ios_code_copy_button", true)
+
     // Locked Apps, both off by default and both need Orchard's accessibility service:
     // ask also when a locked app is opened from outside Orchard, and put Android's Settings and
     // the uninstall dialog behind the same lock (app.lawnchair.ios.IosAppLockGuard).

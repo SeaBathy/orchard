@@ -74,6 +74,8 @@ internal data class NcNotification(
     val contentIntent: PendingIntent?,
     val actions: List<NcAction>,
     val channelId: String?,
+    /** A verification code in the text, offered with a Copy button (CodeCopier). */
+    val code: String? = null,
 )
 
 /** The notifications of one app, newest first: shown as a stack like the reference design. */
@@ -362,6 +364,9 @@ internal class NotificationCenterStore(
     /** Packages whose notification text is not shown (see app.lawnchair.ios.IosAppLock). */
     private var hiddenPackages: Set<String> = emptySet()
 
+    /** Cards with a verification code get a Copy button (a setting). */
+    private var copyButtonEnabled = true
+
     @WorkerThread
     private fun build(list: List<StatusBarNotification>, hiddenKeys: Set<String>): List<NcStack> {
         if (list.isEmpty()) return emptyList()
@@ -373,6 +378,9 @@ internal class NotificationCenterStore(
         // Locked Apps: their notifications are listed without their text.
         hiddenPackages = runCatching { app.lawnchair.ios.IosAppLock.packagesWithHiddenNotifications(context) }
             .getOrDefault(emptySet())
+        copyButtonEnabled = runCatching {
+            app.lawnchair.preferences.PreferenceManager.getInstance(context).iosCodeCopyButton.get()
+        }.getOrDefault(true)
         // Groups whose children are posted: their summary isn't shown (the children are).
         val groupsWithChildren = HashSet<String>()
         list.forEach { sbn ->
@@ -476,6 +484,7 @@ internal class NotificationCenterStore(
             contentIntent = n.contentIntent,
             actions = actions,
             channelId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) n.channelId else null,
+            code = if (redacted || !copyButtonEnabled) null else runCatching { CodeCopier.codeOf(source) }.getOrNull(),
         )
     }
 

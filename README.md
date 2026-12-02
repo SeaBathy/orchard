@@ -40,6 +40,8 @@ Lawnchair team.
   opens them, or for a PIN you choose in Orchard (one for all, or a different one per app).
   Optionally they also ask when opened from outside Orchard, and Android's Settings and
   uninstalling can be put behind the same lock.
+- **Verification codes**: when a message with a code arrives, one tap on Orchard's small banner
+  (or on the card in Notification Center) copies it.
 - **Optional Orchard lock screen**, shown on top of Android's own. Your PIN, pattern,
   password, fingerprint or face unlock keep protecting the phone: unlocking always goes through
   Android.

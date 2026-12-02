@@ -130,6 +130,17 @@
         <item name="android:navigationBarColor">@android:color/black</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <string name="ios_code_heading">Verification Codes</string>
+    <string name="ios_code_banner_setting">Copy Banner</string>
+    <string name="ios_code_button_setting">Copy Button in Notification Center</string>
+    <string name="ios_code_footer">When a message with a code arrives, Orchard shows a small banner of its own: tap it to copy the code. Orchard finds the code on your phone and doesn\'t keep it.</string>
+    <string name="ios_code_channel">Verification codes</string>
+    <string name="ios_code_banner_title">Copy %1$s</string>
+    <string name="ios_code_banner_public">Verification code</string>
+    <string name="ios_code_copy">Copy</string>
+    <string name="ios_code_copy_button">Copy %1$s</string>
+    <string name="ios_code_copied">Code copied</string>
+    <string name="ios_code_clip_label">Verification code</string>
     <string name="ios_app_lock_hide_notifications">Hide Their Notification Text</string>
     <string name="ios_hub_app_library_swipe_footer">When on, swiping left past the last Home Screen page opens the App Library. When off, the last page just bounces and nothing opens; swiping up on the Home Screen still opens the App Library.</string>
     <string name="ios_hub_advanced">Show Advanced Options</string>

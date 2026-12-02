@@ -56,6 +56,9 @@ internal interface NotificationCenterActions {
     /** The user's drag on the panel ended with [velocity] px/s. */
     fun dragEnd(velocity: Float)
 
+    /** Copies a verification code from a card. */
+    fun copyCode(code: String) {}
+
     /**
      * Whether a reply action shows the inline reply field. Not over other apps: the keyboard's
      * window is below Orchard's overlay window, so a reply action opens the notification instead.
@@ -134,6 +137,7 @@ internal class NotificationCenterPanel(
         override fun requestClose() = host.requestClose(true)
         override fun dragBy(delta: Float): Float = userDragBy(delta)
         override fun dragEnd(velocity: Float) = userDragEnd(velocity)
+        override fun copyCode(code: String) = CodeCopier.copy(context, code)
         override val supportsInlineReply: Boolean get() = host.supportsInlineReply
     }
 

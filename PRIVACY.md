@@ -43,6 +43,7 @@ the developers or anyone else:
 | Files and media | File results in search | Only if you turn this on and allow it |
 | Accessibility | Showing Orchard's lock screen, edge gestures, double-tap to lock | Only if you turn the service on. It receives no events and can't read your screen or what you type |
 | Which app is in front | *Lock From Everywhere* and *Lock Settings and Uninstalling* for Locked Apps | Only while you have one of those two settings on (both are off by default). The accessibility service is then told which app comes to the front, never what is in it. Nothing is stored |
+| Verification codes | The "Copy" banner and button | Found in notification text Orchard already receives. The code is only kept in Orchard's banner, which goes away with the message or after ten minutes. Copied codes are marked sensitive, so Android hides them in its clipboard preview |
 | PINs for Locked Apps | Checking the PIN you chose | Only if you set one. The PIN itself is not stored, only a salted hash, in Orchard's private storage |
 
 None of this leaves your phone, except as described in the next section.
